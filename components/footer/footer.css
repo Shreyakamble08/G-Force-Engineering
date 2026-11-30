@@ -1,0 +1,13 @@
+#site-footer{background:linear-gradient(180deg,#06214a,#082a5c);color:#fff}
+.footer-brand{font:italic 800 1.6rem/1 Montserrat,sans-serif}
+.footer-brand small{display:block;font:700 .5rem/2 Inter,sans-serif;letter-spacing:.06em}
+#site-footer h2{font-size:.95rem;font-weight:700;margin-bottom:14px}
+#site-footer ul{display:grid;gap:8px;font-size:.82rem;color:#dbeafe}
+#site-footer a{transition:.2s}
+#site-footer ul a:hover{color:#6fb6ff}
+.footer-social{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:#06214a}
+.footer-social:hover{transform:translateY(-3px)}
+.footer-form input,.footer-form select{width:100%;min-height:42px;border-radius:8px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);padding:8px 12px;font-size:.85rem;color:#fff}
+.footer-form option{color:#0b2a55}
+.footer-form ::placeholder{color:#bfdbfe}
+.footer-form [aria-invalid="true"]{border-color:#fca5a5}

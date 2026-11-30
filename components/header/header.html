@@ -1,0 +1,31 @@
+<!-- Shared header. data-href / data-src are resolved from the site root by js/components.js -->
+<div class="topbar hidden md:block text-xs text-navy"><div class="wrap flex justify-between py-2">
+  <div class="flex gap-5"><span><i class="fa-solid fa-location-dot mr-2"></i>Jalna, Maharashtra</span><a href="tel:+919001947003"><i class="fa-solid fa-phone mr-2"></i>+91 9001947003</a></div>
+  <div class="flex gap-4"><span class="hidden lg:inline">Trusted Engineering Partner for a Stronger Tomorrow</span><a href="mailto:shirsathengineering2021@gmail.com" aria-label="Email us"><i class="fa-solid fa-envelope"></i></a><a href="https://wa.me/919001947003" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a></div>
+</div></div>
+<div class="wrap pt-1.5">
+  <nav class="nav-pill flex items-center justify-between gap-4" aria-label="Main">
+    <a data-href="index.html" class="brand" aria-label="G-FORCE home"><img data-src="assets/images/logo/logo-mark.png" alt="G-FORCE logo" class="h-12 w-auto"><span><span class="brand-name">G-FORCE</span><span class="brand-tag">STRENGTH • INNOVATION • RELIABILITY</span></span></a>
+    <button id="menu-toggle" type="button" class="xl:hidden h-11 w-11 shrink-0 rounded-full bg-navy text-white" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu"><i class="fa-solid fa-bars"></i></button>
+    <div id="nav-menu" class="nav-menu">
+      <ul class="nav-list">
+        <li><a class="nav-link" data-nav="home" data-href="index.html">Home</a></li>
+        <li><a class="nav-link" data-nav="about" data-href="pages/about.html">About Us</a></li>
+        <li class="has-dropdown">
+          <div class="flex items-center justify-between"><a class="nav-link" data-nav="services" data-href="pages/services.html">Services</a><button type="button" class="drop-toggle" aria-label="Show service pages" aria-expanded="false"><i class="fa-solid fa-chevron-down text-[10px]"></i></button></div>
+          <ul class="dropdown">
+            <li><a data-href="pages/construction.html"><i class="fa-solid fa-building"></i>Construction Services</a></li>
+            <li><a data-href="pages/gfrp-frp.html"><i class="fa-solid fa-layer-group"></i>Composite Materials (GFRP / FRP)</a></li>
+            <li><a data-href="pages/precast.html"><i class="fa-solid fa-cubes"></i>Precast Cement Products</a></li>
+            <li><a data-href="pages/solar.html"><i class="fa-solid fa-solar-panel"></i>Solar Systems</a></li>
+            <li><a data-href="pages/consultancy.html"><i class="fa-solid fa-compass-drafting"></i>Project Management &amp; Consultancy</a></li>
+          </ul>
+        </li>
+        <li><a class="nav-link" data-nav="projects" data-href="pages/projects.html">Projects</a></li>
+        <li><a class="nav-link" data-nav="clients" data-href="index.html#clients">Clients</a></li>
+        <li><a class="nav-link" data-nav="contact" data-href="pages/contact.html">Contact Us</a></li>
+      </ul>
+      <a data-href="pages/contact.html#enquiry" class="btn btn-primary">Get a Quote <i class="fa-solid fa-arrow-right"></i></a>
+    </div>
+  </nav>
+</div>

@@ -1,0 +1,12 @@
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal[data-reveal="left"]{transform:translateX(-34px)}
+.reveal[data-reveal="right"]{transform:translateX(34px)}
+.reveal.in-view{opacity:1;transform:none}
+.reveal.lift.in-view:hover{transform:translateY(-6px)}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.05)}}
+@keyframes float{50%{transform:translateY(-6px)}}
+.rise{animation:rise .8s ease both}
+.drift{animation:drift 14s ease-in-out infinite alternate}
+.float{animation:float 4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
