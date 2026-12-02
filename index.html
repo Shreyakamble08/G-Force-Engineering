@@ -18,7 +18,7 @@
   <link rel="stylesheet" href="css/responsive.css">
   <link rel="stylesheet" href="components/header/header.css">
   <link rel="stylesheet" href="components/footer/footer.css">
-  
+
 </head>
 
 
@@ -26,11 +26,9 @@
   <a href="#main" class="sr-only focus:not-sr-only">Skip to content</a>
   <header id="site-header"></header>
 
- <script src="components/header/header.js"></script>
-  <script src="components/footer/footer.js"></script>
-  <script src="js/components.js"></script>
-
   <main id="main">
+
+    <!-- Hero Section -->
     <section class="hero">
       <div class="hero-media"><img src="assets/images/hero/hero-main.png"
           alt="Illustration of an RCC building, tower crane and solar panels" class="drift" fetchpriority="high">
@@ -75,23 +73,38 @@
         </div>
       </div>
     </section>
-    <section class="navy-bg" aria-label="Company overview">
-      <ul class="wrap grid grid-cols-2 lg:grid-cols-4 gap-5 py-6 text-center" data-stagger>
-        <li>
-          <p class="display text-lg font-extrabold">Engineering</p>
-          <p class="text-xs text-blue-200 mt-1">Planning and consultancy</p>
+
+    <!-- Company Overview Section -->
+    <section class="navy-bg" aria-label="Company services">
+      <ul class="wrap grid grid-cols-2 gap-x-4 gap-y-5 py-5 sm:grid-cols-3 lg:grid-cols-6 lg:gap-3" data-stagger>
+        <li class="flex flex-col items-center text-center">
+          <i class="fa-solid fa-helmet-safety mb-2 text-xl text-blue-200" aria-hidden="true"></i>
+          <p class="text-sm font-bold text-white">Construction Services</p>
         </li>
-        <li>
-          <p class="display text-lg font-extrabold">Construction</p>
-          <p class="text-xs text-blue-200 mt-1">Civil, RCC and industrial</p>
+
+        <li class="flex flex-col items-center text-center">
+          <i class="fa-solid fa-layer-group mb-2 text-xl text-blue-200" aria-hidden="true"></i>
+          <p class="text-sm font-bold text-white">Composite &amp; GFRP</p>
         </li>
-        <li>
-          <p class="display text-lg font-extrabold">Manufacturing</p>
-          <p class="text-xs text-blue-200 mt-1">Precast cement products</p>
+
+        <li class="flex flex-col items-center text-center">
+          <i class="fa-solid fa-cubes-stacked mb-2 text-xl text-blue-200" aria-hidden="true"></i>
+          <p class="text-sm font-bold text-white">Precast Products</p>
         </li>
-        <li>
-          <p class="display text-lg font-extrabold">Solar</p>
-          <p class="text-xs text-blue-200 mt-1">Residential to industrial</p>
+
+        <li class="flex flex-col items-center text-center">
+          <i class="fa-solid fa-solar-panel mb-2 text-xl text-blue-200" aria-hidden="true"></i>
+          <p class="text-sm font-bold text-white">Solar Systems</p>
+        </li>
+
+        <li class="flex flex-col items-center text-center">
+          <i class="fa-solid fa-wind mb-2 text-xl text-blue-200" aria-hidden="true"></i>
+          <p class="text-sm font-bold text-white">Wind Energy</p>
+        </li>
+
+        <li class="flex flex-col items-center text-center">
+          <i class="fa-solid fa-compass-drafting mb-2 text-xl text-blue-200" aria-hidden="true"></i>
+          <p class="text-sm font-bold text-white">Project Consultancy</p>
         </li>
       </ul>
     </section>
@@ -737,7 +750,9 @@
         <div
           class="relative overflow-hidden navy-bg rounded-[2rem] px-7 py-9 lg:px-12 flex flex-col xl:flex-row xl:items-center gap-6 shadow-xl"
           data-reveal>
-          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMb148ybbq4x1JKgO3TVH8eMMfX94w966ly9RsWUKbAw&s=10" alt=""
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMb148ybbq4x1JKgO3TVH8eMMfX94w966ly9RsWUKbAw&s=10"
+            alt=""
             class="absolute right-0 bottom-0 h-full w-2/3 object-cover opacity-40 [mask-image:linear-gradient(90deg,transparent,#000_40%)]"
             loading="lazy">
           <div class="relative flex-1">
@@ -755,11 +770,14 @@
 
   <footer id="site-footer"></footer>
 
-  
- <script src="js/contact-form.js"></script>
+
+  <script src="js/contact-form.js"></script>
+  <script src="components/header/header.js"></script>
+  <script src="components/footer/footer.js"></script>
+  <script src="js/components.js"></script>
   <script src="js/animations.js"></script>
   <script src="js/main.js"></script>
- 
+
 </body>
 
 </html>
