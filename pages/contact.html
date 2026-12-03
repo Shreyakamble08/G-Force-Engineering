@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,65 +7,461 @@
   <title>Contact Us | G-FORCE – Shirsath Engineering Services Pvt. Ltd.</title>
   <meta name="description" content="Contact A. Shirsath, Director, G-FORCE, Jalna.">
   <link rel="icon" href="../assets/images/logo/logo-mark.png">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,700;0,800;1,800&display=swap">
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <style type="text/tailwindcss">@theme { --color-navy: #0b2a55; --color-brand: #1766c2; }</style>
+
+  <style type="text/tailwindcss">
+    @theme {
+      --color-navy: #0b2a55;
+      --color-brand: #1766c2;
+    }
+  </style>
+
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/animations.css">
   <link rel="stylesheet" href="../css/responsive.css">
   <link rel="stylesheet" href="../components/header/header.css">
   <link rel="stylesheet" href="../components/footer/footer.css">
+
+  <style>
+    .contact-page {
+      color: #172b45;
+    }
+
+    .contact-hero {
+      background: #0b1f3a;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .contact-hero::after {
+      content: "";
+      position: absolute;
+      width: 360px;
+      height: 360px;
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 50%;
+      right: -100px;
+      top: -190px;
+      z-index: -1;
+      box-shadow: 0 0 0 45px rgba(255,255,255,.025),
+                  0 0 0 90px rgba(255,255,255,.02);
+    }
+
+    .contact-info {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-width: 0;
+    }
+
+    .contact-icon {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      display: grid;
+      place-items: center;
+      background: #edf4fc;
+      color: #1766c2;
+      border-radius: 10px;
+      font-size: 16px;
+    }
+
+    .contact-field {
+      width: 100%;
+      min-width: 0;
+      border: 1px solid #dce4ee;
+      background: #fff;
+      border-radius: 7px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 400;
+      color: #172b45;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .contact-field:focus {
+      border-color: #1766c2;
+      box-shadow: 0 0 0 3px rgba(23,102,194,.09);
+    }
+
+    .contact-field::placeholder {
+      color: #9aa8b8;
+    }
+
+    .contact-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #33465f;
+      margin-bottom: 6px;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 205px;
+      border: 0;
+      display: block;
+      filter: saturate(.8);
+    }
+
+    @media (max-width: 640px) {
+      .contact-hero::after {
+        right: -220px;
+      }
+
+      .map-frame {
+        height: 185px;
+      }
+    }
+  </style>
 </head>
+
 <body data-page="contact">
   <a href="#main" class="sr-only focus:not-sr-only">Skip to content</a>
   <header id="site-header"></header>
 
-  <main id="main">
-<section class="page-hero">
-<img src="../assets/images/general/cta-skyline.jpg" alt="" class="drift">
-<div class="wrap py-16 md:py-24 rise">
-<nav aria-label="Breadcrumb" class="text-xs text-blue-200 mb-4"><a href="../index.html">Home</a> / Contact Us</nav>
-<h1 class="text-3xl md:text-5xl font-extrabold max-w-2xl leading-tight">Contact Us</h1>
-<p class="mt-4 max-w-xl text-blue-100">Tell us about your requirement.</p>
-<div class="mt-7 flex flex-wrap gap-3"><a class="btn btn-white" href="#enquiry">Go to Enquiry Form <i class="fa-solid fa-arrow-right"></i></a><a class="btn btn-blue" href="tel:+919001947003"><i class="fa-solid fa-phone"></i> Call Now</a></div>
-</div>
-</section>
+  <main id="main" class="contact-page">
 
-<section class="py-14 diagonal-bg">
-<div class="wrap">
-<div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
-<article class="card lift p-6 text-center"><span class="icon-badge mx-auto"><i class="fa-solid fa-user-tie"></i></span><h2 class="font-bold mt-3">Contact Person</h2><p class="text-sm mt-1 break-all">A. Shirsath<br>Director</p></article>
-<article class="card lift p-6 text-center"><span class="icon-badge mx-auto"><i class="fa-solid fa-phone"></i></span><h2 class="font-bold mt-3">Phone</h2><p class="text-sm mt-1 break-all">+91 9001947003</p><a class="btn btn-primary mt-4" href="tel:+919001947003">Call</a></article>
-<article class="card lift p-6 text-center"><span class="icon-badge mx-auto"><i class="fa-solid fa-envelope"></i></span><h2 class="font-bold mt-3">Email</h2><p class="text-sm mt-1 break-all">shirsathengineering2021@gmail.com</p><a class="btn btn-primary mt-4" href="mailto:shirsathengineering2021@gmail.com">Email</a></article>
-<article class="card lift p-6 text-center"><span class="icon-badge mx-auto"><i class="fa-brands fa-whatsapp"></i></span><h2 class="font-bold mt-3">WhatsApp</h2><p class="text-sm mt-1 break-all">+91 9001947003</p><a class="btn btn-wa mt-4" href="https://wa.me/919001947003" target="_blank" rel="noopener">WhatsApp</a></article>
-</div>
-</div>
-</section>
+    <!-- Compact Hero -->
+    <section class="contact-hero text-white">
+      <div class="wrap py-9 md:py-12 relative z-10">
+        <nav aria-label="Breadcrumb" class="text-xs text-blue-200 mb-3">
+          <a href="../index.html" class="hover:text-white">Home</a>
+          <span class="mx-2 opacity-60">/</span>
+          Contact Us
+        </nav>
 
-<section id="enquiry" class="py-14 bg-white">
-<div class="wrap">
-<div class="grid gap-8 lg:grid-cols-2"><div><p class="eyebrow">Enquiry</p><h2 class="title mb-5">Send Your Requirement</h2>
-<form data-enquiry novalidate class="card p-6 md:p-8 grid gap-4 sm:grid-cols-2">
-<label class="text-sm font-semibold">Name *<input class="field mt-1" name="name" autocomplete="name" required></label>
-<label class="text-sm font-semibold">Phone number *<input class="field mt-1" name="phone" type="tel" autocomplete="tel" required></label>
-<label class="text-sm font-semibold">Email *<input class="field mt-1" name="email" type="email" autocomplete="email" required></label>
-<label class="text-sm font-semibold">Service interest *<select class="field mt-1" name="service" required><option value="">Select a service</option><option>Construction</option><option>Solar</option><option>Precast</option><option>GFRP / FRP</option><option>Project Management &amp; Consultancy</option><option>Other</option></select></label>
-<label class="text-sm font-semibold sm:col-span-2">Message *<textarea class="field mt-1" name="message" rows="5" required></textarea></label>
-<div class="sm:col-span-2"><button class="btn btn-primary" type="submit">Prepare Enquiry <i class="fa-solid fa-arrow-right"></i></button><p class="text-xs text-slate-500 mt-2">You will choose email or WhatsApp to send it. See our <a class="underline" href="privacy.html">Privacy Policy</a>.</p><div class="form-status" role="status" aria-live="polite"></div></div>
-</form></div>
-<div class="flex flex-col"><p class="eyebrow">Location</p><h2 class="title mb-5">Jalna, Maharashtra</h2><iframe title="Map of Jalna, Maharashtra" src="https://www.google.com/maps?q=Jalna,+Maharashtra&amp;output=embed" class="w-full flex-1 min-h-96 rounded-2xl border-0 shadow-lg" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe><p class="text-sm mt-3">The map shows Jalna city. <span class="tag">Exact office / factory address to be confirmed</span></p></div></div>
-</div>
-</section>
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5">
+          <div>
+            <p class="text-[11px] uppercase tracking-[.2em] text-blue-300 font-semibold mb-2">
+              Get in Touch
+            </p>
+            <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">
+              Let's Discuss Your Project.
+            </h1>
+            <p class="text-sm text-blue-100 mt-2 max-w-lg">
+              Have a requirement or project in mind? Share the details with our team.
+            </p>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <a href="#enquiry" class="btn btn-white">
+              Send Enquiry <i class="fa-solid fa-arrow-right ml-1"></i>
+            </a>
+            <a href="tel:+919001947003" class="btn btn-blue">
+              <i class="fa-solid fa-phone mr-1"></i> Call Now
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Information -->
+    <section class="bg-white border-b border-slate-200">
+      <div class="wrap py-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 lg:gap-7">
+
+          <div class="contact-info">
+            <span class="contact-icon">
+              <i class="fa-solid fa-user-tie"></i>
+            </span>
+            <div class="min-w-0">
+              <p class="text-[11px] text-slate-500 font-medium uppercase tracking-wider">Contact Person</p>
+              <p class="text-sm font-bold mt-0.5">A. Shirsath</p>
+              <p class="text-xs text-slate-500">Director</p>
+            </div>
+          </div>
+
+          <div class="contact-info">
+            <span class="contact-icon">
+              <i class="fa-solid fa-phone"></i>
+            </span>
+            <div class="min-w-0">
+              <p class="text-[11px] text-slate-500 font-medium uppercase tracking-wider">Phone</p>
+              <a href="tel:+919001947003" class="text-sm font-bold mt-0.5 block hover:text-blue-700">
+                +91 9001947003
+              </a>
+              <p class="text-xs text-slate-500">Call for enquiries</p>
+            </div>
+          </div>
+
+          <div class="contact-info">
+            <span class="contact-icon">
+              <i class="fa-solid fa-envelope"></i>
+            </span>
+            <div class="min-w-0">
+              <p class="text-[11px] text-slate-500 font-medium uppercase tracking-wider">Email</p>
+              <a href="mailto:shirsathengineering2021@gmail.com" class="text-sm font-bold mt-0.5 block break-all hover:text-blue-700">
+                shirsathengineering2021@gmail.com
+              </a>
+              <p class="text-xs text-slate-500">Write to us</p>
+            </div>
+          </div>
+
+          <div class="contact-info">
+            <span class="contact-icon">
+              <i class="fa-brands fa-whatsapp"></i>
+            </span>
+            <div class="min-w-0">
+              <p class="text-[11px] text-slate-500 font-medium uppercase tracking-wider">WhatsApp</p>
+              <a href="https://wa.me/919001947003" target="_blank" rel="noopener" class="text-sm font-bold mt-0.5 block hover:text-blue-700">
+                +91 9001947003
+              </a>
+              <p class="text-xs text-slate-500">Quick communication</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Enquiry + Location -->
+    <section id="enquiry" class="py-9 md:py-12 bg-[#f5f8fc]">
+      <div class="wrap">
+
+        <div class="grid lg:grid-cols-[1.15fr_.85fr] gap-6 lg:gap-8 items-start">
+
+          <!-- Enquiry Form -->
+          <div class="bg-white border border-slate-200 rounded-xl p-5 md:p-7 shadow-sm">
+
+            <div class="flex items-start justify-between gap-4 mb-5">
+              <div>
+                <p class="text-[11px] uppercase tracking-[.17em] text-blue-700 font-bold">
+                  Project Enquiry
+                </p>
+                <h2 class="text-xl md:text-2xl font-extrabold text-[#0b2a55] mt-1">
+                  Tell Us What You Need
+                </h2>
+                <p class="text-xs text-slate-500 mt-1">
+                  Fill in your details and continue directly to WhatsApp.
+                </p>
+              </div>
+
+              <span class="hidden sm:grid w-11 h-11 rounded-lg bg-blue-50 text-blue-700 place-items-center text-lg">
+                <i class="fa-regular fa-paper-plane"></i>
+              </span>
+            </div>
+
+            <form id="whatsappEnquiryForm" class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-3">
+
+              <div>
+                <label for="name" class="contact-label">Full Name *</label>
+                <input
+                  class="contact-field"
+                  type="text"
+                  id="name"
+                  name="name"
+                  placeholder="Enter your name"
+                  autocomplete="name"
+                  required>
+              </div>
+
+              <div>
+                <label for="phone" class="contact-label">Phone Number *</label>
+                <input
+                  class="contact-field"
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  placeholder="Enter phone number"
+                  autocomplete="tel"
+                  pattern="[0-9+\-\s()]{10,18}"
+                  required>
+              </div>
+
+              <div>
+                <label for="email" class="contact-label">Email Address *</label>
+                <input
+                  class="contact-field"
+                  type="email"
+                  id="email"
+                  name="email"
+                  placeholder="Enter email address"
+                  autocomplete="email"
+                  required>
+              </div>
+
+              <div>
+                <label for="service" class="contact-label">Service Interest *</label>
+                <select class="contact-field" id="service" name="service" required>
+                  <option value="">Select a service</option>
+                  <option value="Construction">Construction</option>
+                  <option value="Solar">Solar</option>
+                  <option value="Precast">Precast</option>
+                  <option value="GFRP / FRP">GFRP / FRP</option>
+                  <option value="Project Management & Consultancy">Project Management & Consultancy</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+
+              <div class="sm:col-span-2">
+                <label for="message" class="contact-label">Your Requirement *</label>
+                <textarea
+                  class="contact-field resize-y"
+                  id="message"
+                  name="message"
+                  rows="4"
+                  placeholder="Briefly describe your project or requirement..."
+                  required></textarea>
+              </div>
+
+              <div class="sm:col-span-2 pt-1">
+                <button
+                  type="submit"
+                  class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#1766c2] hover:bg-[#0b2a55] text-white text-sm font-semibold px-6 py-3 rounded-lg transition-colors">
+                  <i class="fa-brands fa-whatsapp text-base"></i>
+                  Send Enquiry on WhatsApp
+                  <i class="fa-solid fa-arrow-right text-xs ml-1"></i>
+                </button>
+
+                <p class="text-[11px] text-slate-500 mt-3 leading-relaxed">
+                  Your enquiry will open in WhatsApp with the details filled in.
+                  You can review and send the message from there.
+                  By submitting, you agree to our
+                  <a href="privacy.html" class="text-blue-700 underline">Privacy Policy</a>.
+                </p>
+
+                <p id="formStatus" class="text-xs text-red-600 mt-2" role="status" aria-live="polite"></p>
+              </div>
+
+            </form>
+          </div>
+
+          <!-- Location + Quick Contact -->
+          <div class="space-y-5">
+
+            <div class="bg-[#0b2a55] text-white rounded-xl p-5 md:p-6">
+              <p class="text-[11px] uppercase tracking-[.18em] text-blue-200 font-semibold">
+                Let's Connect
+              </p>
+
+              <h2 class="text-xl font-bold mt-2">
+                Have a Project in Mind?
+              </h2>
+
+              <p class="text-sm text-blue-100 mt-2 leading-relaxed">
+                Connect with G-FORCE to discuss your construction, solar, precast or consultancy requirements.
+              </p>
+
+              <div class="flex flex-wrap gap-2 mt-5">
+                <a href="tel:+919001947003" class="inline-flex items-center gap-2 bg-white text-[#0b2a55] text-xs font-bold px-4 py-2.5 rounded-md hover:bg-blue-50 transition">
+                  <i class="fa-solid fa-phone"></i> Call Us
+                </a>
+
+                <a href="https://wa.me/919001947003" target="_blank" rel="noopener" class="inline-flex items-center gap-2 border border-white/30 text-white text-xs font-semibold px-4 py-2.5 rounded-md hover:bg-white/10 transition">
+                  <i class="fa-brands fa-whatsapp"></i> WhatsApp
+                </a>
+              </div>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
+              <div class="px-5 py-4 flex items-center justify-between gap-3">
+                <div>
+                  <p class="text-[11px] uppercase tracking-[.16em] text-blue-700 font-bold">
+                    Our Location
+                  </p>
+                  <h2 class="text-lg font-extrabold text-[#0b2a55] mt-1">
+                    Jalna, Maharashtra
+                  </h2>
+                </div>
+
+                <span class="w-9 h-9 rounded-lg bg-blue-50 text-blue-700 grid place-items-center">
+                  <i class="fa-solid fa-location-dot"></i>
+                </span>
+              </div>
+
+              <iframe
+                title="Map of Jalna, Maharashtra"
+                src="https://www.google.com/maps?q=Jalna,+Maharashtra&output=embed"
+                class="map-frame"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+
+              <div class="px-5 py-3 border-t border-slate-100">
+                <p class="text-[11px] text-slate-500">
+                  <i class="fa-solid fa-circle-info text-blue-600 mr-1"></i>
+                  Map shows Jalna city. Exact office / factory address to be confirmed.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
   </main>
 
   <footer id="site-footer"></footer>
 
-  <script src="../js/contact-form.js"></script>
+  <!-- Shared Components -->
   <script src="../components/header/header.js"></script>
   <script src="../components/footer/footer.js"></script>
   <script src="../js/components.js"></script>
   <script src="../js/animations.js"></script>
   <script src="../js/main.js"></script>
+
+  <!-- WhatsApp Enquiry Form -->
+  <script>
+    document.getElementById("whatsappEnquiryForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const form = this;
+      const status = document.getElementById("formStatus");
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const name = form.elements["name"].value.trim();
+      const phone = form.elements["phone"].value.trim();
+      const email = form.elements["email"].value.trim();
+      const service = form.elements["service"].value;
+      const message = form.elements["message"].value.trim();
+
+      if (!name || !phone || !email || !service || !message) {
+        status.textContent = "Please complete all required fields.";
+        return;
+      }
+
+      const whatsappNumber = "919001947003";
+
+      const whatsappMessage =
+`Hello G-FORCE Team,
+
+I would like to enquire about your services.
+
+*Contact Details*
+Name: ${name}
+Phone: ${phone}
+Email: ${email}
+
+*Service Required*
+${service}
+
+*Project Requirement*
+${message}
+
+Please contact me to discuss this further.
+
+Thank you.`;
+
+      const whatsappURL =
+        "https://wa.me/" + whatsappNumber +
+        "?text=" + encodeURIComponent(whatsappMessage);
+
+      status.textContent = "";
+
+      window.open(whatsappURL, "_blank", "noopener,noreferrer");
+    });
+  </script>
+
 </body>
 </html>
