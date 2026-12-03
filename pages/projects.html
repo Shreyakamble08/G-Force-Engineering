@@ -1,75 +1,712 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projects &amp; Portfolio | G-FORCE – Shirsath Engineering Services Pvt. Ltd.</title>
   <meta name="description" content="G-FORCE project categories. Portfolio under development.">
   <link rel="icon" href="../assets/images/logo/logo-mark.png">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,700;0,800;1,800&display=swap">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,700;0,800;1,800&display=swap">
+
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <style type="text/tailwindcss">@theme { --color-navy: #0b2a55; --color-brand: #1766c2; }</style>
+
+  <style type="text/tailwindcss">
+    @theme {
+      --color-navy: #0b2a55;
+      --color-brand: #1766c2;
+    }
+  </style>
+
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/animations.css">
   <link rel="stylesheet" href="../css/responsive.css">
   <link rel="stylesheet" href="../components/header/header.css">
   <link rel="stylesheet" href="../components/footer/footer.css">
+
+  <style>
+    /* Project image carousel */
+    .project-carousel {
+      position: relative;
+      height: 240px;
+      overflow: hidden;
+      background: #dce5ef;
+    }
+
+    .project-carousel .carousel-image {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      visibility: hidden;
+      transform: scale(1.025);
+      transition: opacity .4s ease, transform .65s ease, visibility .4s;
+    }
+
+    .project-carousel .carousel-image.active {
+      opacity: 1;
+      visibility: visible;
+      transform: scale(1);
+    }
+
+    .project-carousel::after {
+      content: "";
+      position: absolute;
+      inset: 45% 0 0;
+      pointer-events: none;
+      background: linear-gradient(to bottom, transparent, rgba(5, 20, 39, .35));
+    }
+
+    .carousel-nav {
+      position: absolute;
+      z-index: 3;
+      top: 50%;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0 12px;
+      transform: translateY(-50%);
+      pointer-events: none;
+    }
+
+    .carousel-nav button {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.5);
+      border-radius: 50%;
+      color: white;
+      background: rgba(7, 24, 45, .65);
+      backdrop-filter: blur(6px);
+      pointer-events: auto;
+      transition: background .25s, transform .25s;
+    }
+
+    .carousel-nav button:hover {
+      background: #1766c2;
+      transform: scale(1.08);
+    }
+
+    .carousel-count {
+      position: absolute;
+      z-index: 3;
+      right: 13px;
+      bottom: 12px;
+      padding: 5px 9px;
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      background: rgba(7, 24, 45, .7);
+      backdrop-filter: blur(6px);
+    }
+
+    .carousel-indicators {
+      position: absolute;
+      z-index: 3;
+      left: 13px;
+      bottom: 16px;
+      display: flex;
+      gap: 5px;
+    }
+
+    .carousel-indicators span {
+      width: 6px;
+      height: 6px;
+      border-radius: 10px;
+      background: rgba(255,255,255,.55);
+      transition: width .3s, background .3s;
+    }
+
+    .carousel-indicators span.active {
+      width: 19px;
+      background: white;
+    }
+
+    @media (min-width: 768px) {
+      .project-carousel {
+        height: 250px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .project-carousel .carousel-image,
+      .carousel-nav button,
+      .carousel-indicators span {
+        transition: none;
+      }
+    }
+  </style>
 </head>
+
 <body data-page="projects">
+
   <a href="#main" class="sr-only focus:not-sr-only">Skip to content</a>
+
   <header id="site-header"></header>
 
   <main id="main">
-<section class="page-hero">
-<img src="../assets/images/projects/industrial.jpg" alt="" class="drift">
-<div class="wrap py-16 md:py-24 rise">
-<nav aria-label="Breadcrumb" class="text-xs text-blue-200 mb-4"><a href="../index.html">Home</a> / Projects</nav>
-<h1 class="text-3xl md:text-5xl font-extrabold max-w-2xl leading-tight">Projects &amp; Portfolio</h1>
-<p class="mt-4 max-w-xl text-blue-100">Our portfolio is under development.</p>
-<div class="mt-7 flex flex-wrap gap-3"><a class="btn btn-white" href="contact.html#enquiry">Discuss Your Project <i class="fa-solid fa-arrow-right"></i></a><a class="btn btn-blue" href="tel:+919001947003"><i class="fa-solid fa-phone"></i> Call Now</a></div>
-</div>
-</section>
 
-<section class="py-14 diagonal-bg">
-<div class="wrap">
-<div class="text-center mx-auto max-w-3xl mb-8" data-reveal>
-<p class="eyebrow eyebrow-lines">Portfolio Under Development</p>
-<h2 class="title mt-2">Browse by Category</h2>
-<p class="mt-3 text-slate-600">These images illustrate each category. They are not photographs of completed G-FORCE projects.</p>
-</div>
-<div class="flex flex-wrap justify-center gap-3 mb-8" role="group" aria-label="Filter projects"><button type="button" class="btn btn-outline aria-pressed:!bg-navy aria-pressed:!text-white" data-filter="all" aria-pressed="true">All</button><button type="button" class="btn btn-outline aria-pressed:!bg-navy aria-pressed:!text-white" data-filter="industrial" aria-pressed="false">Industrial Civil &amp; RCC</button><button type="button" class="btn btn-outline aria-pressed:!bg-navy aria-pressed:!text-white" data-filter="construction" aria-pressed="false">Construction</button><button type="button" class="btn btn-outline aria-pressed:!bg-navy aria-pressed:!text-white" data-filter="precast" aria-pressed="false">Precast Products</button><button type="button" class="btn btn-outline aria-pressed:!bg-navy aria-pressed:!text-white" data-filter="solar" aria-pressed="false">Solar Systems</button><button type="button" class="btn btn-outline aria-pressed:!bg-navy aria-pressed:!text-white" data-filter="gfrp" aria-pressed="false">GFRP / FRP Solutions</button></div>
-<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-<article class="card lift overflow-hidden" data-category="industrial"><div class="zoom relative"><img src="../assets/images/projects/industrial.jpg" alt="Illustrative image: Industrial Civil &amp; RCC" class="w-full h-56 object-cover" loading="lazy"><span class="tag absolute left-3 top-3">Illustrative image</span></div>
-<div class="p-5"><p class="eyebrow">Industrial Civil &amp; RCC</p><h2 class="font-bold text-lg mt-1">Project details coming soon</h2><p class="text-sm text-slate-600 mt-2">Verified project information will be published here.</p><details class="mt-3 text-sm"><summary class="cursor-pointer font-bold text-brand">Project details</summary><dl class="mt-2 grid grid-cols-2 gap-1"><dt>Client</dt><dd>To be added</dd><dt>Location</dt><dd>To be added</dd><dt>Scope</dt><dd>To be added</dd><dt>Year</dt><dd>To be added</dd></dl></details></div></article>
-<article class="card lift overflow-hidden" data-category="construction"><div class="zoom relative"><img src="../assets/images/projects/construction.jpg" alt="Illustrative image: Construction" class="w-full h-56 object-cover" loading="lazy"><span class="tag absolute left-3 top-3">Illustrative image</span></div>
-<div class="p-5"><p class="eyebrow">Construction</p><h2 class="font-bold text-lg mt-1">Project details coming soon</h2><p class="text-sm text-slate-600 mt-2">Verified project information will be published here.</p><details class="mt-3 text-sm"><summary class="cursor-pointer font-bold text-brand">Project details</summary><dl class="mt-2 grid grid-cols-2 gap-1"><dt>Client</dt><dd>To be added</dd><dt>Location</dt><dd>To be added</dd><dt>Scope</dt><dd>To be added</dd><dt>Year</dt><dd>To be added</dd></dl></details></div></article>
-<article class="card lift overflow-hidden" data-category="precast"><div class="zoom relative"><img src="../assets/images/projects/precast.jpg" alt="Illustrative image: Precast Products" class="w-full h-56 object-cover" loading="lazy"><span class="tag absolute left-3 top-3">Illustrative image</span></div>
-<div class="p-5"><p class="eyebrow">Precast Products</p><h2 class="font-bold text-lg mt-1">Project details coming soon</h2><p class="text-sm text-slate-600 mt-2">Verified project information will be published here.</p><details class="mt-3 text-sm"><summary class="cursor-pointer font-bold text-brand">Project details</summary><dl class="mt-2 grid grid-cols-2 gap-1"><dt>Client</dt><dd>To be added</dd><dt>Location</dt><dd>To be added</dd><dt>Scope</dt><dd>To be added</dd><dt>Year</dt><dd>To be added</dd></dl></details></div></article>
-<article class="card lift overflow-hidden" data-category="solar"><div class="zoom relative"><img src="../assets/images/projects/solar.jpg" alt="Illustrative image: Solar Systems" class="w-full h-56 object-cover" loading="lazy"><span class="tag absolute left-3 top-3">Illustrative image</span></div>
-<div class="p-5"><p class="eyebrow">Solar Systems</p><h2 class="font-bold text-lg mt-1">Project details coming soon</h2><p class="text-sm text-slate-600 mt-2">Verified project information will be published here.</p><details class="mt-3 text-sm"><summary class="cursor-pointer font-bold text-brand">Project details</summary><dl class="mt-2 grid grid-cols-2 gap-1"><dt>Client</dt><dd>To be added</dd><dt>Location</dt><dd>To be added</dd><dt>Scope</dt><dd>To be added</dd><dt>Year</dt><dd>To be added</dd></dl></details></div></article>
-<article class="card lift overflow-hidden" data-category="gfrp"><div class="zoom relative"><img src="../assets/images/gfrp/card.jpg" alt="Illustrative image: GFRP / FRP Solutions" class="w-full h-56 object-cover" loading="lazy"><span class="tag absolute left-3 top-3">Illustrative image</span></div>
-<div class="p-5"><p class="eyebrow">GFRP / FRP Solutions</p><h2 class="font-bold text-lg mt-1">Project details coming soon</h2><p class="text-sm text-slate-600 mt-2">Verified project information will be published here.</p><details class="mt-3 text-sm"><summary class="cursor-pointer font-bold text-brand">Project details</summary><dl class="mt-2 grid grid-cols-2 gap-1"><dt>Client</dt><dd>To be added</dd><dt>Location</dt><dd>To be added</dd><dt>Scope</dt><dd>To be added</dd><dt>Year</dt><dd>To be added</dd></dl></details></div></article>
-</div>
-</div>
-</section>
+    <!-- HERO -->
+    <section class="page-hero">
+      <img src="../assets/images/projects/industrial.jpg" alt="" class="drift">
 
-<section class="py-6">
-<div class="wrap"><div class="relative overflow-hidden navy-bg rounded-[2rem] px-7 py-9 lg:px-12 flex flex-col xl:flex-row xl:items-center gap-6 shadow-xl" data-reveal>
-<img src="../assets/images/general/cta-skyline.jpg" alt="" class="absolute right-0 bottom-0 h-full w-2/3 object-cover opacity-40 [mask-image:linear-gradient(90deg,transparent,#000_40%)]" loading="lazy">
-<div class="relative flex-1"><h2 class="text-2xl font-extrabold">Let’s Build Something Great Together</h2><p class="text-blue-100 mt-1">Get in touch for your project requirements or expert consultation.</p></div>
-<div class="relative flex flex-wrap gap-3"><a class="btn btn-white" href="contact.html#enquiry">Get a Quote <i class="fa-solid fa-arrow-right"></i></a><a class="btn btn-blue" href="tel:+919001947003"><i class="fa-solid fa-phone"></i> Call Now</a><a class="btn btn-wa" href="https://wa.me/919001947003" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp Us</a></div>
-</div></div>
-</section>
+      <div class="wrap py-16 md:py-24 rise">
+
+        <nav aria-label="Breadcrumb" class="text-xs text-blue-200 mb-4">
+          <a href="../index.html">Home</a> / Projects
+        </nav>
+
+        <h1 class="text-3xl md:text-5xl font-extrabold max-w-2xl leading-tight">
+          Projects &amp; Portfolio
+        </h1>
+
+        <p class="mt-4 max-w-xl text-blue-100">
+          Our portfolio is under development.
+        </p>
+
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a class="btn btn-white" href="contact.html#enquiry">
+            Discuss Your Project
+            <i class="fa-solid fa-arrow-right"></i>
+          </a>
+
+          <a class="btn btn-blue" href="tel:+919001947003">
+            <i class="fa-solid fa-phone"></i>
+            Call Now
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- PROJECTS SECTION -->
+    <section class="py-10 md:py-12 diagonal-bg">
+
+      <div class="wrap">
+
+        <!-- Heading -->
+        <div class="text-center mx-auto max-w-3xl mb-7" data-reveal>
+
+          <p class="eyebrow eyebrow-lines">
+            Portfolio Under Development
+          </p>
+
+          <h2 class="title mt-2">
+            Browse by Category
+          </h2>
+
+          <p class="mt-3 text-sm text-slate-600">
+            These images illustrate each category. They are not photographs of completed
+            G-FORCE projects.
+          </p>
+
+        </div>
+
+
+        <!-- FILTERS -->
+        <div class="flex flex-wrap justify-center gap-2 mb-7"
+          role="group" aria-label="Filter projects">
+
+          <button type="button"
+            class="btn btn-outline aria-pressed:!bg-navy aria-pressed:!text-white"
+            data-filter="all" aria-pressed="true">
+            All
+          </button>
+
+          <button type="button"
+            class="btn btn-outline aria-pressed:!bg-navy aria-pressed:!text-white"
+            data-filter="industrial" aria-pressed="false">
+            Industrial Civil &amp; RCC
+          </button>
+
+          <button type="button"
+            class="btn btn-outline aria-pressed:!bg-navy aria-pressed:!text-white"
+            data-filter="construction" aria-pressed="false">
+            Construction
+          </button>
+
+          <button type="button"
+            class="btn btn-outline aria-pressed:!bg-navy aria-pressed:!text-white"
+            data-filter="precast" aria-pressed="false">
+            Precast Products
+          </button>
+
+          <button type="button"
+            class="btn btn-outline aria-pressed:!bg-navy aria-pressed:!text-white"
+            data-filter="solar" aria-pressed="false">
+            Solar Systems
+          </button>
+
+          <button type="button"
+            class="btn btn-outline aria-pressed:!bg-navy aria-pressed:!text-white"
+            data-filter="gfrp" aria-pressed="false">
+            GFRP / FRP Solutions
+          </button>
+
+        </div>
+
+
+        <!-- CATEGORY CARDS -->
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+
+          <!-- 01 INDUSTRIAL CIVIL & RCC -->
+          <article class="card lift overflow-hidden" data-category="industrial">
+
+            <!-- IMAGE CAROUSEL -->
+            <div class="project-carousel" data-carousel>
+
+              <img src="../assets/images/projects/industrial.jpg"
+                alt="Illustrative image: Industrial Civil and RCC"
+                class="carousel-image active"
+                loading="lazy">
+
+              <img src="../assets/images/projects/industrial-2.jpg"
+                alt="Illustrative industrial civil construction"
+                class="carousel-image"
+                loading="lazy">
+
+              <img src="../assets/images/projects/industrial-3.jpg"
+                alt="Illustrative industrial RCC construction"
+                class="carousel-image"
+                loading="lazy">
+
+              <span class="tag absolute left-3 top-3 z-[3]">
+                Illustrative images
+              </span>
+
+              <div class="carousel-nav">
+
+                <button type="button" data-prev aria-label="Previous industrial image">
+                  <i class="fa-solid fa-chevron-left text-xs"></i>
+                </button>
+
+                <button type="button" data-next aria-label="Next industrial image">
+                  <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+
+              </div>
+
+              <div class="carousel-indicators" aria-hidden="true">
+                <span class="active"></span>
+                <span></span>
+                <span></span>
+              </div>
+
+              <span class="carousel-count" aria-live="polite">
+                01 / 03
+              </span>
+
+            </div>
+
+            <!-- INFORMATION -->
+            <div class="p-5">
+
+              <p class="eyebrow">
+                Industrial Civil &amp; RCC
+              </p>
+
+              <h2 class="font-bold text-lg mt-1">
+                Project details coming soon
+              </h2>
+
+              <p class="text-sm text-slate-600 mt-2">
+                Verified project information will be published here.
+              </p>
+
+            </div>
+
+          </article>
+
+
+          <!-- 02 CONSTRUCTION -->
+          <article class="card lift overflow-hidden" data-category="construction">
+
+            <div class="project-carousel" data-carousel>
+
+              <img src="../assets/images/projects/construction.jpg"
+                alt="Illustrative image: Construction"
+                class="carousel-image active"
+                loading="lazy">
+
+              <img src="../assets/images/projects/construction-2.jpg"
+                alt="Illustrative construction site"
+                class="carousel-image"
+                loading="lazy">
+
+              <img src="../assets/images/projects/construction-3.jpg"
+                alt="Illustrative civil construction work"
+                class="carousel-image"
+                loading="lazy">
+
+              <span class="tag absolute left-3 top-3 z-[3]">
+                Illustrative images
+              </span>
+
+              <div class="carousel-nav">
+
+                <button type="button" data-prev aria-label="Previous construction image">
+                  <i class="fa-solid fa-chevron-left text-xs"></i>
+                </button>
+
+                <button type="button" data-next aria-label="Next construction image">
+                  <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+
+              </div>
+
+              <div class="carousel-indicators" aria-hidden="true">
+                <span class="active"></span>
+                <span></span>
+                <span></span>
+              </div>
+
+              <span class="carousel-count" aria-live="polite">
+                01 / 03
+              </span>
+
+            </div>
+
+            <div class="p-5">
+
+              <p class="eyebrow">
+                Construction
+              </p>
+
+              <h2 class="font-bold text-lg mt-1">
+                Project details coming soon
+              </h2>
+
+              <p class="text-sm text-slate-600 mt-2">
+                Verified project information will be published here.
+              </p>
+
+            </div>
+
+          </article>
+
+
+          <!-- 03 PRECAST PRODUCTS -->
+          <article class="card lift overflow-hidden" data-category="precast">
+
+            <div class="project-carousel" data-carousel>
+
+              <img src="../assets/images/projects/precast.jpg"
+                alt="Illustrative image: Precast Products"
+                class="carousel-image active"
+                loading="lazy">
+
+              <img src="../assets/images/projects/precast-2.jpg"
+                alt="Illustrative precast cement products"
+                class="carousel-image"
+                loading="lazy">
+
+              <img src="../assets/images/projects/precast-3.jpg"
+                alt="Illustrative precast infrastructure products"
+                class="carousel-image"
+                loading="lazy">
+
+              <span class="tag absolute left-3 top-3 z-[3]">
+                Illustrative images
+              </span>
+
+              <div class="carousel-nav">
+
+                <button type="button" data-prev aria-label="Previous precast image">
+                  <i class="fa-solid fa-chevron-left text-xs"></i>
+                </button>
+
+                <button type="button" data-next aria-label="Next precast image">
+                  <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+
+              </div>
+
+              <div class="carousel-indicators" aria-hidden="true">
+                <span class="active"></span>
+                <span></span>
+                <span></span>
+              </div>
+
+              <span class="carousel-count" aria-live="polite">
+                01 / 03
+              </span>
+
+            </div>
+
+            <div class="p-5">
+
+              <p class="eyebrow">
+                Precast Products
+              </p>
+
+              <h2 class="font-bold text-lg mt-1">
+                Project details coming soon
+              </h2>
+
+              <p class="text-sm text-slate-600 mt-2">
+                Verified project information will be published here.
+              </p>
+
+            </div>
+
+          </article>
+
+
+          <!-- 04 SOLAR SYSTEMS -->
+          <article class="card lift overflow-hidden" data-category="solar">
+
+            <div class="project-carousel" data-carousel>
+
+              <img src="../assets/images/projects/solar.jpg"
+                alt="Illustrative image: Solar Systems"
+                class="carousel-image active"
+                loading="lazy">
+
+              <img src="../assets/images/projects/solar-2.jpg"
+                alt="Illustrative solar panel installation"
+                class="carousel-image"
+                loading="lazy">
+
+              <img src="../assets/images/projects/solar-3.jpg"
+                alt="Illustrative solar energy system"
+                class="carousel-image"
+                loading="lazy">
+
+              <span class="tag absolute left-3 top-3 z-[3]">
+                Illustrative images
+              </span>
+
+              <div class="carousel-nav">
+
+                <button type="button" data-prev aria-label="Previous solar image">
+                  <i class="fa-solid fa-chevron-left text-xs"></i>
+                </button>
+
+                <button type="button" data-next aria-label="Next solar image">
+                  <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+
+              </div>
+
+              <div class="carousel-indicators" aria-hidden="true">
+                <span class="active"></span>
+                <span></span>
+                <span></span>
+              </div>
+
+              <span class="carousel-count" aria-live="polite">
+                01 / 03
+              </span>
+
+            </div>
+
+            <div class="p-5">
+
+              <p class="eyebrow">
+                Solar Systems
+              </p>
+
+              <h2 class="font-bold text-lg mt-1">
+                Project details coming soon
+              </h2>
+
+              <p class="text-sm text-slate-600 mt-2">
+                Verified project information will be published here.
+              </p>
+
+            </div>
+
+          </article>
+
+
+          <!-- 05 GFRP / FRP -->
+          <article class="card lift overflow-hidden" data-category="gfrp">
+
+            <div class="project-carousel" data-carousel>
+
+              <img src="../assets/images/gfrp/card.jpg"
+                alt="Illustrative image: GFRP and FRP Solutions"
+                class="carousel-image active"
+                loading="lazy">
+
+              <img src="../assets/images/gfrp/card-2.jpg"
+                alt="Illustrative GFRP material"
+                class="carousel-image"
+                loading="lazy">
+
+              <img src="../assets/images/gfrp/card-3.jpg"
+                alt="Illustrative FRP construction products"
+                class="carousel-image"
+                loading="lazy">
+
+              <span class="tag absolute left-3 top-3 z-[3]">
+                Illustrative images
+              </span>
+
+              <div class="carousel-nav">
+
+                <button type="button" data-prev aria-label="Previous GFRP image">
+                  <i class="fa-solid fa-chevron-left text-xs"></i>
+                </button>
+
+                <button type="button" data-next aria-label="Next GFRP image">
+                  <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+
+              </div>
+
+              <div class="carousel-indicators" aria-hidden="true">
+                <span class="active"></span>
+                <span></span>
+                <span></span>
+              </div>
+
+              <span class="carousel-count" aria-live="polite">
+                01 / 03
+              </span>
+
+            </div>
+
+            <div class="p-5">
+
+              <p class="eyebrow">
+                GFRP / FRP Solutions
+              </p>
+
+              <h2 class="font-bold text-lg mt-1">
+                Project details coming soon
+              </h2>
+
+              <p class="text-sm text-slate-600 mt-2">
+                Verified project information will be published here.
+              </p>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- CTA SECTION -->
+    <section class="py-6">
+
+      <div class="wrap">
+
+        <div
+          class="relative overflow-hidden navy-bg rounded-[2rem] px-7 py-9 lg:px-12 flex flex-col xl:flex-row xl:items-center gap-6 shadow-xl"
+          data-reveal>
+
+          <img src="../assets/images/general/cta-skyline.jpg"
+            alt=""
+            class="absolute right-0 bottom-0 h-full w-2/3 object-cover opacity-40 [mask-image:linear-gradient(90deg,transparent,#000_40%)]"
+            loading="lazy">
+
+          <div class="relative flex-1">
+
+            <h2 class="text-2xl font-extrabold">
+              Let’s Build Something Great Together
+            </h2>
+
+            <p class="text-blue-100 mt-1">
+              Get in touch for your project requirements or expert consultation.
+            </p>
+
+          </div>
+
+          <div class="relative flex flex-wrap gap-3">
+
+            <a class="btn btn-white" href="contact.html#enquiry">
+              Get a Quote
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <a class="btn btn-blue" href="tel:+919001947003">
+              <i class="fa-solid fa-phone"></i>
+              Call Now
+            </a>
+
+            <a class="btn btn-wa" href="https://wa.me/919001947003"
+              target="_blank" rel="noopener">
+              <i class="fa-brands fa-whatsapp"></i>
+              WhatsApp Us
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
   </main>
+
 
   <footer id="site-footer"></footer>
 
+
+  <!-- CAROUSEL NAVIGATION -->
+  <script>
+    document.querySelectorAll("[data-carousel]").forEach((carousel) => {
+
+      const images = [...carousel.querySelectorAll(".carousel-image")];
+      const indicators = [...carousel.querySelectorAll(".carousel-indicators span")];
+      const counter = carousel.querySelector(".carousel-count");
+
+      let currentIndex = 0;
+
+      function showImage(index) {
+
+        currentIndex = (index + images.length) % images.length;
+
+        images.forEach((image, i) => {
+          image.classList.toggle("active", i === currentIndex);
+        });
+
+        indicators.forEach((indicator, i) => {
+          indicator.classList.toggle("active", i === currentIndex);
+        });
+
+        counter.textContent =
+          `${String(currentIndex + 1).padStart(2, "0")} / ${String(images.length).padStart(2, "0")}`;
+      }
+
+      carousel.querySelector("[data-prev]").addEventListener("click", () => {
+        showImage(currentIndex - 1);
+      });
+
+      carousel.querySelector("[data-next]").addEventListener("click", () => {
+        showImage(currentIndex + 1);
+      });
+
+    });
+  </script>
+
+
+  <!-- EXISTING SCRIPTS -->
   <script src="../js/contact-form.js"></script>
   <script src="../components/header/header.js"></script>
   <script src="../components/footer/footer.js"></script>
   <script src="../js/components.js"></script>
   <script src="../js/animations.js"></script>
   <script src="../js/main.js"></script>
+
 </body>
 </html>
