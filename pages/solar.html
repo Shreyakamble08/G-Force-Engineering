@@ -346,152 +346,231 @@
     </section>
 
 
-  <section id="solar-enquiry" class="py-7 md:py-9 bg-white">
-  <div class="wrap">
-    <div class="grid lg:grid-cols-[1.3fr_0.85fr] gap-5 items-stretch">
+    <section id="solar-enquiry" class="py-7 md:py-9 bg-white">
+      <div class="wrap">
+        <div class="grid lg:grid-cols-[1.3fr_0.85fr] gap-5 items-stretch">
 
-      <!-- LEFT: ENQUIRY FORM -->
-      <div data-reveal>
-        <div class="mb-4">
-          <p class="eyebrow eyebrow-lines">Project Enquiry</p>
-          <h2 class="title mt-1">Request a Solar Consultation</h2>
-          <p class="text-xs text-slate-600 mt-1">
-            Share your requirements and our team will get in touch.
-          </p>
-        </div>
+          <!-- LEFT: ENQUIRY FORM -->
+          <div data-reveal>
+            <div class="mb-4">
+              <p class="eyebrow eyebrow-lines">Project Enquiry</p>
+              <h2 class="title mt-1">Request a Solar Consultation</h2>
+              <p class="text-xs text-slate-600 mt-1">
+                Share your requirements and connect with our team directly on WhatsApp.
+              </p>
+            </div>
 
-        <form data-enquiry novalidate class="card p-4 md:p-5 grid gap-3 sm:grid-cols-2">
+            <form id="solarWhatsAppForm" class="card p-4 md:p-5 grid gap-3 sm:grid-cols-2">
 
-          <label class="text-xs font-semibold">
-            Name *
-            <input class="field mt-1" name="name" autocomplete="name" required>
-          </label>
+              <label class="text-xs font-semibold">
+                Name *
+                <input class="field mt-1" name="name" type="text" placeholder="Enter your name" autocomplete="name"
+                  required>
+              </label>
 
-          <label class="text-xs font-semibold">
-            Phone Number *
-            <input class="field mt-1" name="phone" type="tel" autocomplete="tel" required>
-          </label>
+              <label class="text-xs font-semibold">
+                Phone Number *
+                <input class="field mt-1" name="phone" type="tel" placeholder="Enter phone number" autocomplete="tel"
+                  pattern="[0-9+\-\s()]{10,18}" required>
+              </label>
 
-          <label class="text-xs font-semibold">
-            Email *
-            <input class="field mt-1" name="email" type="email" autocomplete="email" required>
-          </label>
+              <label class="text-xs font-semibold">
+                Email *
+                <input class="field mt-1" name="email" type="email" placeholder="Enter email address"
+                  autocomplete="email" required>
+              </label>
 
-          <label class="text-xs font-semibold">
-            Service Interest *
-            <select class="field mt-1" name="service" required>
-              <option value="">Select a service</option>
-              <option>Construction</option>
-              <option selected>Solar</option>
-              <option>Precast</option>
-              <option>GFRP / FRP</option>
-              <option>Project Management &amp; Consultancy</option>
-              <option>Other</option>
-            </select>
-          </label>
+              <label class="text-xs font-semibold">
+                Service Interest *
+                <select class="field mt-1" name="service" required>
+                  <option value="">Select a service</option>
+                  <option>Construction</option>
+                  <option selected>Solar</option>
+                  <option>Precast</option>
+                  <option>GFRP / FRP</option>
+                  <option>Project Management &amp; Consultancy</option>
+                  <option>Other</option>
+                </select>
+              </label>
 
-          <label class="text-xs font-semibold sm:col-span-2">
-            Message *
-            <textarea class="field mt-1" name="message" rows="4"
-              placeholder="Tell us about your project requirements..." required></textarea>
-          </label>
+              <label class="text-xs font-semibold sm:col-span-2">
+                Message *
+                <textarea class="field mt-1" name="message" rows="4"
+                  placeholder="Tell us about your solar project, location, energy requirements or monthly electricity consumption..."
+                  required></textarea>
+              </label>
 
-          <div class="sm:col-span-2">
-            <button class="btn btn-primary" type="submit">
-              Prepare Enquiry <i class="fa-solid fa-arrow-right ml-1"></i>
-            </button>
-            <p class="text-[11px] text-slate-500 mt-2">
-              Choose email or WhatsApp to send your enquiry.
-              <a class="underline" href="privacy.html">Privacy Policy</a>
-            </p>
-            <div class="form-status" role="status" aria-live="polite"></div>
+              <div class="sm:col-span-2">
+                <button
+                  class="inline-flex items-center justify-center gap-2 rounded-lg bg-[#1766c2] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#0b2a55]"
+                  type="submit">
+                  <i class="fa-brands fa-whatsapp text-base"></i>
+                  Send Enquiry on WhatsApp
+                  <i class="fa-solid fa-arrow-right ml-1 text-xs"></i>
+                </button>
+
+                <p class="text-[11px] text-slate-500 mt-2">
+                  Your enquiry will open in WhatsApp with the details filled in.
+                  You can review and send it from there.
+                  <a class="underline" href="privacy.html">Privacy Policy</a>
+                </p>
+
+                <p id="solarFormStatus" class="text-xs text-red-600 mt-2" role="status" aria-live="polite">
+                </p>
+              </div>
+
+            </form>
           </div>
-        </form>
+
+          <!-- RIGHT: SOLAR INFORMATION PANEL -->
+          <aside class="relative overflow-hidden navy-bg rounded-xl p-5 md:p-6 flex flex-col justify-between"
+            data-reveal>
+
+            <div class="absolute -right-16 -top-16 w-56 h-56 rounded-full border border-white/10"></div>
+            <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full border border-white/10"></div>
+
+            <div class="relative z-10">
+              <p class="text-[10px] uppercase tracking-[0.18em] text-blue-200 font-bold">
+                Explore Solar Solutions
+              </p>
+
+              <h2 class="text-xl md:text-2xl font-bold text-white mt-3 leading-snug">
+                Powering Your<br>Future With Solar.
+              </h2>
+
+              <p class="text-xs text-blue-100 mt-2 leading-relaxed">
+                Explore solar possibilities for different properties, energy requirements and project scales.
+              </p>
+
+              <div class="mt-6 space-y-3">
+
+                <div class="flex items-center gap-3 border-b border-white/15 pb-3">
+                  <span class="w-9 h-9 shrink-0 bg-white/10 rounded-lg flex items-center justify-center text-blue-200">
+                    <i class="fa-solid fa-house"></i>
+                  </span>
+                  <div>
+                    <h3 class="text-sm font-semibold text-white">Residential Solar</h3>
+                    <p class="text-[11px] text-blue-100">Rooftop solutions for homes.</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3 border-b border-white/15 pb-3">
+                  <span class="w-9 h-9 shrink-0 bg-white/10 rounded-lg flex items-center justify-center text-blue-200">
+                    <i class="fa-solid fa-building"></i>
+                  </span>
+                  <div>
+                    <h3 class="text-sm font-semibold text-white">Commercial Solar</h3>
+                    <p class="text-[11px] text-blue-100">Energy solutions for business spaces.</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3 border-b border-white/15 pb-3">
+                  <span class="w-9 h-9 shrink-0 bg-white/10 rounded-lg flex items-center justify-center text-blue-200">
+                    <i class="fa-solid fa-industry"></i>
+                  </span>
+                  <div>
+                    <h3 class="text-sm font-semibold text-white">Industrial Solar</h3>
+                    <p class="text-[11px] text-blue-100">Solutions for industrial facilities.</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                  <span class="w-9 h-9 shrink-0 bg-white/10 rounded-lg flex items-center justify-center text-blue-200">
+                    <i class="fa-solid fa-solar-panel"></i>
+                  </span>
+                  <div>
+                    <h3 class="text-sm font-semibold text-white">Solar Components</h3>
+                    <p class="text-[11px] text-blue-100">Panels, inverters and battery systems.</p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <div class="relative z-10 mt-6 pt-4 border-t border-white/20">
+              <p class="text-[10px] uppercase tracking-widest text-blue-200 mb-3">
+                Speak With Our Team
+              </p>
+
+              <a href="tel:+919001947003" class="flex items-center gap-3 text-white hover:text-blue-200 transition">
+                <i class="fa-solid fa-phone text-sm"></i>
+                <span class="text-sm font-semibold">+91 9001947003</span>
+              </a>
+
+              <a href="https://wa.me/919001947003" target="_blank" rel="noopener"
+                class="flex items-center gap-3 text-white hover:text-blue-200 transition mt-3">
+                <i class="fa-brands fa-whatsapp text-base"></i>
+                <span class="text-sm font-semibold">Chat on WhatsApp</span>
+              </a>
+            </div>
+
+          </aside>
+        </div>
       </div>
+    </section>
 
-      <!-- RIGHT: SOLAR INFORMATION PANEL -->
-      <aside class="relative overflow-hidden navy-bg rounded-xl p-5 md:p-6 flex flex-col justify-between"
-        data-reveal>
-
-        <div class="absolute -right-16 -top-16 w-56 h-56 rounded-full border border-white/10"></div>
-        <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full border border-white/10"></div>
-
-        <div class="relative z-10">
-          <p class="text-[10px] uppercase tracking-[0.18em] text-blue-200 font-bold">
-            Explore Solar Solutions
-          </p>
-
-          <h2 class="text-xl md:text-2xl font-bold text-white mt-3 leading-snug">
-            Powering Your<br>Future With Solar.
-          </h2>
-
-          <p class="text-xs text-blue-100 mt-2 leading-relaxed">
-            Explore solar possibilities for different properties, energy requirements and project scales.
-          </p>
-
-          <!-- SOLAR CATEGORIES -->
-          <div class="mt-6 space-y-3">
-
-            <div class="flex items-center gap-3 border-b border-white/15 pb-3">
-              <span class="w-9 h-9 shrink-0 bg-white/10 rounded-lg flex items-center justify-center text-blue-200">
-                <i class="fa-solid fa-house"></i>
-              </span>
-              <div>
-                <h3 class="text-sm font-semibold text-white">Residential Solar</h3>
-                <p class="text-[11px] text-blue-100">Rooftop solutions for homes.</p>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 border-b border-white/15 pb-3">
-              <span class="w-9 h-9 shrink-0 bg-white/10 rounded-lg flex items-center justify-center text-blue-200">
-                <i class="fa-solid fa-building"></i>
-              </span>
-              <div>
-                <h3 class="text-sm font-semibold text-white">Commercial Solar</h3>
-                <p class="text-[11px] text-blue-100">Energy solutions for business spaces.</p>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3 border-b border-white/15 pb-3">
-              <span class="w-9 h-9 shrink-0 bg-white/10 rounded-lg flex items-center justify-center text-blue-200">
-                <i class="fa-solid fa-industry"></i>
-              </span>
-              <div>
-                <h3 class="text-sm font-semibold text-white">Industrial Solar</h3>
-                <p class="text-[11px] text-blue-100">Solutions for industrial facilities.</p>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-3">
-              <span class="w-9 h-9 shrink-0 bg-white/10 rounded-lg flex items-center justify-center text-blue-200">
-                <i class="fa-solid fa-solar-panel"></i>
-              </span>
-              <div>
-                <h3 class="text-sm font-semibold text-white">Solar Components</h3>
-                <p class="text-[11px] text-blue-100">Panels, inverters and battery systems.</p>
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- CONTACT DETAILS -->
-        <div class="relative z-10 mt-6 pt-4 border-t border-white/20">
-          <p class="text-[10px] uppercase tracking-widest text-blue-200 mb-3">
-            Speak With Our Team
-          </p>
-
-        </div>
-
-      </aside>
-    </div>
-  </div>
-</section>
   </main>
 
   <footer id="site-footer"></footer>
 
-  <script src="../js/contact-form.js"></script>
+
+
+  <script>
+    document.getElementById("solarWhatsAppForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const form = this;
+      const status = document.getElementById("solarFormStatus");
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      const name = form.elements["name"].value.trim();
+      const phone = form.elements["phone"].value.trim();
+      const email = form.elements["email"].value.trim();
+      const service = form.elements["service"].value;
+      const message = form.elements["message"].value.trim();
+
+      if (!name || !phone || !email || !service || !message) {
+        status.textContent = "Please complete all required fields.";
+        return;
+      }
+
+      const whatsappNumber = "919001947003";
+
+      const whatsappMessage =
+        `Hello G-FORCE Team,
+
+I am interested in your solar solutions and would like to request a consultation.
+
+*CONTACT DETAILS*
+Name: ${name}
+Phone: ${phone}
+Email: ${email}
+
+*SERVICE INTEREST*
+${service}
+
+*SOLAR PROJECT REQUIREMENT*
+${message}
+
+Please contact me to discuss the project details and next steps.
+
+Thank you.`;
+
+      const whatsappURL =
+        "https://wa.me/" + whatsappNumber +
+        "?text=" + encodeURIComponent(whatsappMessage);
+
+      status.textContent = "";
+
+      window.open(whatsappURL, "_blank", "noopener,noreferrer");
+    });
+  </script>
+
+
   <script src="../components/header/header.js"></script>
   <script src="../components/footer/footer.js"></script>
   <script src="../js/components.js"></script>
