@@ -26,45 +26,58 @@
   <main id="main">
 
     <!-- Hero Section -->
-    <section class="page-hero relative overflow-hidden">
-      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHgJBdSOiyLrcP5-cTdCQXnLcaOX-LYYqipq2q7ZmJMQ&s=10"
-        alt="Precast cement products" class="drift">
+    <section class="page-hero relative isolate min-h-[360px] overflow-hidden text-white md:min-h-[440px]">
+      <!-- Full background image -->
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR79AnRkY5UFZDxG6LiobzTuMayfq11k2jq9od4T9r0Eg&s=10"
+        alt="Precast cement products" class="drift absolute inset-0 h-full w-full object-cover" />
 
-      <div class="wrap relative py-9 md:py-12">
-        <nav aria-label="Breadcrumb" class="mb-5 text-xs text-blue-200">
-          <a href="../index.html" class="hover:text-white">Home</a>
-          <span class="mx-2 opacity-60">/</span>
-          <span class="text-white">Precast Products</span>
-        </nav>
+      <!-- Soft black gradient focused behind text -->
+      <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-transparent"></div>
 
-        <div class="grid items-end gap-6 md:grid-cols-[1fr_auto] md:gap-10">
-          <div class="rise">
-            <p class="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-blue-200">
+      <!-- Very light overall dark tint -->
+      <div class="absolute inset-0 bg-black/5"></div>
+
+      <div class="wrap relative flex min-h-[360px] items-center py-8 md:min-h-[440px] md:py-10">
+        <div class="w-full">
+          <nav aria-label="Breadcrumb" class="mb-4 text-xs text-white/75">
+            <a href="../index.html" class="transition hover:text-white">Home</a>
+            <span class="mx-2 text-white/50">/</span>
+            <span class="text-white">Precast Products</span>
+          </nav>
+
+          <div class="max-w-2xl rise">
+            <p class="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-slate-200">
               Precast Solutions
             </p>
-            <h1 class="max-w-2xl text-3xl font-extrabold leading-tight md:text-5xl">
+
+            <h1 class="max-w-2xl text-3xl font-extrabold leading-tight md:text-4xl lg:text-5xl">
               Precast Cement Products
             </h1>
-            <p class="mt-3 max-w-lg text-sm leading-6 text-blue-100">
+
+            <p class="mt-3 max-w-lg text-sm leading-6 text-white/85 md:text-base">
               Cement products for building, infrastructure and site work.
             </p>
-          </div>
 
-          <div class="flex flex-wrap gap-2 md:justify-end">
-            <a class="btn btn-white" href="contact.html#enquiry">
-              Product Enquiry <i class="fa-solid fa-arrow-right ml-2"></i>
-            </a>
-            <a class="btn btn-blue" href="tel:+919001947003">
-              <i class="fa-solid fa-phone mr-2"></i> Call Now
-            </a>
+            <div class="mt-5 flex flex-wrap gap-3">
+              <a class="btn btn-white" href="contact.html#enquiry">
+                Product Enquiry <i class="fa-solid fa-arrow-right ml-2"></i>
+              </a>
+              <a class="btn btn-blue" href="tel:+919001947003">
+                <i class="fa-solid fa-phone mr-2"></i> Call Now
+              </a>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Precast Product Catalogue Section -->
+
+
+    <!-- Precast Product Catalogue -->
     <section class="py-10 md:py-12 diagonal-bg">
       <div class="wrap">
+
+        <!-- Section Heading -->
         <div class="mb-6 flex flex-wrap items-end justify-between gap-4" data-reveal>
           <div>
             <p class="eyebrow eyebrow-lines">Product Catalogue</p>
@@ -75,137 +88,176 @@
           </p>
         </div>
 
-        <div class="overflow-hidden border border-slate-200 bg-white" data-stagger>
+        <!-- Catalogue -->
+        <div class="overflow-hidden border border-slate-200 bg-white shadow-sm" data-stagger>
+
+          <!-- Catalogue Header -->
           <div
             class="grid grid-cols-[1fr_auto] items-center gap-4 bg-[#102b4b] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-white">
-            <span>Product</span>
+            <span>Product Details</span>
             <span>Enquiry</span>
           </div>
 
-          <div class="grid gap-x-8 px-5 md:grid-cols-2">
-            <!-- 01 -->
-            <article class="grid grid-cols-[38px_1fr] gap-3 border-b border-slate-200 py-4">
+          <!-- Product Grid -->
+          <div class="grid gap-x-7 px-4 md:grid-cols-2 md:px-5">
+
+            <!-- 01 Fly Ash Bricks -->
+            <article class="flex gap-3 border-b border-slate-200 py-4">
               <span class="pt-1 text-xs font-bold text-blue-700">01</span>
-              <div>
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqIPTKD-7Wek2noAhuS3Lat_Dtc-yWERUSFnEaODkILg&s=10" alt="Fly ash bricks and concrete blocks"
+                loading="lazy" class="h-24 w-28 shrink-0 rounded-sm object-cover md:h-28 md:w-36">
+              <div class="min-w-0 flex-1">
                 <h3 class="font-bold text-slate-900">Fly Ash Bricks</h3>
                 <p class="mt-1 text-sm text-slate-600">Bricks made using fly ash for masonry work.</p>
                 <p class="mt-2 text-xs text-slate-500">
                   <strong class="text-slate-700">Applications:</strong> Walls in homes and industrial buildings
                 </p>
-                <a href="contact.html#enquiry" class="mt-2 inline-flex items-center gap-2 text-xs font-bold text-brand">
+                <a href="contact.html#enquiry"
+                  class="mt-2 inline-flex items-center gap-2 text-xs font-bold text-blue-700 hover:text-blue-900">
                   Enquire <i class="fa-solid fa-arrow-right"></i>
                 </a>
               </div>
             </article>
 
-            <!-- 02 -->
-            <article class="grid grid-cols-[38px_1fr] gap-3 border-b border-slate-200 py-4">
+            <!-- 02 Interlocking Pavers -->
+            <article class="flex gap-3 border-b border-slate-200 py-4">
               <span class="pt-1 text-xs font-bold text-blue-700">02</span>
-              <div>
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1Gx12wkYAvh1qrfcA32z8TDj6XybC9bB6NkGUQRMPAw&s=10"
+                alt="Interlocking concrete paver blocks" loading="lazy"
+                class="h-24 w-28 shrink-0 rounded-sm object-cover md:h-28 md:w-36">
+              <div class="min-w-0 flex-1">
                 <h3 class="font-bold text-slate-900">Interlocking Pavers</h3>
                 <p class="mt-1 text-sm text-slate-600">Shaped blocks that lock together into a paved surface.</p>
                 <p class="mt-2 text-xs text-slate-500">
                   <strong class="text-slate-700">Applications:</strong> Walkways, parking, yards
                 </p>
-                <a href="contact.html#enquiry" class="mt-2 inline-flex items-center gap-2 text-xs font-bold text-brand">
+                <a href="contact.html#enquiry"
+                  class="mt-2 inline-flex items-center gap-2 text-xs font-bold text-blue-700 hover:text-blue-900">
                   Enquire <i class="fa-solid fa-arrow-right"></i>
                 </a>
               </div>
             </article>
 
-            <!-- 03 -->
-            <article class="grid grid-cols-[38px_1fr] gap-3 border-b border-slate-200 py-4">
+            <!-- 03 Compound Walls -->
+            <article class="flex gap-3 border-b border-slate-200 py-4">
               <span class="pt-1 text-xs font-bold text-blue-700">03</span>
-              <div>
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOO_H2nejcH1E-RH8YP4FQF6LoF4eadmMYhTdId2y-jg&s=10"
+                alt="Precast concrete compound wall" loading="lazy"
+                class="h-24 w-28 shrink-0 rounded-sm object-cover md:h-28 md:w-36">
+              <div class="min-w-0 flex-1">
                 <h3 class="font-bold text-slate-900">Precast Compound Walls</h3>
                 <p class="mt-1 text-sm text-slate-600">Panel-and-post boundary wall systems.</p>
                 <p class="mt-2 text-xs text-slate-500">
                   <strong class="text-slate-700">Applications:</strong> Plots, factories, campuses
                 </p>
-                <a href="contact.html#enquiry" class="mt-2 inline-flex items-center gap-2 text-xs font-bold text-brand">
+                <a href="contact.html#enquiry"
+                  class="mt-2 inline-flex items-center gap-2 text-xs font-bold text-blue-700 hover:text-blue-900">
                   Enquire <i class="fa-solid fa-arrow-right"></i>
                 </a>
               </div>
             </article>
 
-            <!-- 04 -->
-            <article class="grid grid-cols-[38px_1fr] gap-3 border-b border-slate-200 py-4">
+            <!-- 04 Fencing Poles -->
+            <article class="flex gap-3 border-b border-slate-200 py-4">
               <span class="pt-1 text-xs font-bold text-blue-700">04</span>
-              <div>
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoEnuaa8gjYx5wCu7Cbp3Qak5Klx_btWKuaVSOFnlGXA&s=10"
+                alt="Precast concrete fencing poles" loading="lazy"
+                class="h-24 w-28 shrink-0 rounded-sm object-cover md:h-28 md:w-36">
+              <div class="min-w-0 flex-1">
                 <h3 class="font-bold text-slate-900">Fencing / Marking Poles</h3>
                 <p class="mt-1 text-sm text-slate-600">Cement poles for fencing and demarcation.</p>
                 <p class="mt-2 text-xs text-slate-500">
                   <strong class="text-slate-700">Applications:</strong> Farms, boundaries, land marking
                 </p>
-                <a href="contact.html#enquiry" class="mt-2 inline-flex items-center gap-2 text-xs font-bold text-brand">
+                <a href="contact.html#enquiry"
+                  class="mt-2 inline-flex items-center gap-2 text-xs font-bold text-blue-700 hover:text-blue-900">
                   Enquire <i class="fa-solid fa-arrow-right"></i>
                 </a>
               </div>
             </article>
 
-            <!-- 05 -->
-            <article class="grid grid-cols-[38px_1fr] gap-3 border-b border-slate-200 py-4">
+            <!-- 05 RCC Benches -->
+            <article class="flex gap-3 border-b border-slate-200 py-4">
               <span class="pt-1 text-xs font-bold text-blue-700">05</span>
-              <div>
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSa9LUMGa0oWmfd9po_tgCevMwnhG4bXpfmWEySrhTZsg&s=10" alt="Precast concrete garden bench" loading="lazy"
+                class="h-24 w-28 shrink-0 rounded-sm object-cover md:h-28 md:w-36">
+              <div class="min-w-0 flex-1">
                 <h3 class="font-bold text-slate-900">RCC Benches</h3>
                 <p class="mt-1 text-sm text-slate-600">Outdoor seating in reinforced concrete.</p>
                 <p class="mt-2 text-xs text-slate-500">
                   <strong class="text-slate-700">Applications:</strong> Gardens, institutions, public places
                 </p>
-                <a href="contact.html#enquiry" class="mt-2 inline-flex items-center gap-2 text-xs font-bold text-brand">
+                <a href="contact.html#enquiry"
+                  class="mt-2 inline-flex items-center gap-2 text-xs font-bold text-blue-700 hover:text-blue-900">
                   Enquire <i class="fa-solid fa-arrow-right"></i>
                 </a>
               </div>
             </article>
 
-            <!-- 06 -->
-            <article class="grid grid-cols-[38px_1fr] gap-3 border-b border-slate-200 py-4">
+            <!-- 06 Chambers -->
+            <article class="flex gap-3 border-b border-slate-200 py-4">
               <span class="pt-1 text-xs font-bold text-blue-700">06</span>
-              <div>
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgAhMzho0ppTziGbu6rEfbbM4er28KZ6NWLn_k9OgkGg&s=10"
+                alt="Precast concrete inspection chambers" loading="lazy"
+                class="h-24 w-28 shrink-0 rounded-sm object-cover md:h-28 md:w-36">
+              <div class="min-w-0 flex-1">
                 <h3 class="font-bold text-slate-900">Chambers</h3>
                 <p class="mt-1 text-sm text-slate-600">Precast chambers for access and inspection.</p>
                 <p class="mt-2 text-xs text-slate-500">
                   <strong class="text-slate-700">Applications:</strong> Drainage, cabling, water lines
                 </p>
-                <a href="contact.html#enquiry" class="mt-2 inline-flex items-center gap-2 text-xs font-bold text-brand">
+                <a href="contact.html#enquiry"
+                  class="mt-2 inline-flex items-center gap-2 text-xs font-bold text-blue-700 hover:text-blue-900">
                   Enquire <i class="fa-solid fa-arrow-right"></i>
                 </a>
               </div>
             </article>
 
-            <!-- 07 -->
-            <article class="grid grid-cols-[38px_1fr] gap-3 border-b border-slate-200 py-4">
+            <!-- 07 Toilet Blocks -->
+            <article class="flex gap-3 border-b border-slate-200 py-4">
               <span class="pt-1 text-xs font-bold text-blue-700">07</span>
-              <div>
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT84VIj8mMgRYzKUACJ2VC9HwlWwRZBXpVufICdAyXRfA&s"
+                alt="Precast concrete product range" loading="lazy"
+                class="h-24 w-28 shrink-0 rounded-sm object-cover md:h-28 md:w-36">
+              <div class="min-w-0 flex-1">
                 <h3 class="font-bold text-slate-900">Toilet Blocks</h3>
                 <p class="mt-1 text-sm text-slate-600">Precast toilet units assembled on site.</p>
                 <p class="mt-2 text-xs text-slate-500">
                   <strong class="text-slate-700">Applications:</strong> Sites, schools, public facilities
                 </p>
-                <a href="contact.html#enquiry" class="mt-2 inline-flex items-center gap-2 text-xs font-bold text-brand">
+                <a href="contact.html#enquiry"
+                  class="mt-2 inline-flex items-center gap-2 text-xs font-bold text-blue-700 hover:text-blue-900">
                   Enquire <i class="fa-solid fa-arrow-right"></i>
                 </a>
               </div>
             </article>
 
-            <!-- 08 -->
-            <article class="grid grid-cols-[38px_1fr] gap-3 border-b border-slate-200 py-4">
+            <!-- 08 Custom Products -->
+            <article class="flex gap-3 border-b border-slate-200 py-4">
               <span class="pt-1 text-xs font-bold text-blue-700">08</span>
-              <div>
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHgJBdSOiyLrcP5-cTdCQXnLcaOX-LYYqipq2q7ZmJMQ&s=10"
+                alt="Custom precast concrete products" loading="lazy"
+                class="h-24 w-28 shrink-0 rounded-sm object-cover md:h-28 md:w-36">
+              <div class="min-w-0 flex-1">
                 <h3 class="font-bold text-slate-900">Custom Precast Products</h3>
                 <p class="mt-1 text-sm text-slate-600">Items made to your drawing or sample, subject to feasibility.</p>
                 <p class="mt-2 text-xs text-slate-500">
                   <strong class="text-slate-700">Applications:</strong> Project-specific needs
                 </p>
-                <a href="contact.html#enquiry" class="mt-2 inline-flex items-center gap-2 text-xs font-bold text-brand">
+                <a href="contact.html#enquiry"
+                  class="mt-2 inline-flex items-center gap-2 text-xs font-bold text-blue-700 hover:text-blue-900">
                   Enquire <i class="fa-solid fa-arrow-right"></i>
                 </a>
               </div>
             </article>
+
           </div>
         </div>
+
       </div>
     </section>
+
 
 
     <!-- Custom Enquiry Section -->

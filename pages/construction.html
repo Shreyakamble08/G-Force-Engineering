@@ -26,38 +26,46 @@
   <main id="main">
 
     <!-- Hero Section -->
-    <section class="relative isolate overflow-hidden bg-[#0b1f3a] text-white">
-      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_bboIu5uVS-e1dOryx1cIl3ky_9RpP1RhM-StWCR7Ag&s=10"
-        alt="Construction project" class="absolute inset-0 h-full w-full object-cover opacity-30">
-      <div class="absolute inset-0 bg-gradient-to-r from-[#07172b] via-[#07172b]/90 to-[#07172b]/45"></div>
+    <section class="relative isolate min-h-[300px] overflow-hidden bg-[#0b1f3a] text-white md:min-h-[400px]">
+      <!-- Background image -->
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGfoh1yYuPrXL54DJmRf4aB7B6vfu3fIJEWh3OIsx-AA&s=10"
+        alt="Construction project" class="absolute inset-0 h-full w-full object-cover" />
 
-      <div class="wrap relative py-8 md:py-10">
-        <nav aria-label="Breadcrumb" class="mb-3 text-xs text-blue-200/80">
-          <a href="../index.html" class="hover:text-white">Home</a>
-          <span class="mx-2 text-orange-400">/</span>
-          <span class="text-white">Construction Services</span>
-        </nav>
+      <!-- Gradient concentrated behind the content -->
+      <div class="absolute inset-0 bg-gradient-to-r from-[#07172b]/95 via-[#07172b]/75 to-transparent"></div>
 
-        <div class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p class="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-orange-300">
+      <!-- Extra subtle fade at the bottom -->
+      <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#07172b]/35 to-transparent"></div>
+
+      <div class="wrap relative flex min-h-[300px] items-center py-12 md:min-h-[500px] md:py-16">
+        <div class="w-full">
+          <nav aria-label="Breadcrumb" class="mb-5 text-xs text-blue-200/80">
+            <a href="../index.html" class="hover:text-white">Home</a>
+            <span class="mx-2 text-blue-300/70">/</span>
+            <span class="text-white">Construction Services</span>
+          </nav>
+
+          <div class="max-w-2xl">
+            <p class="mb-3 text-[10px] font-bold uppercase tracking-[0.2em] text-blue-300">
               Construction Division
             </p>
-            <h1 class="text-3xl font-extrabold leading-tight md:text-4xl">
+
+            <h1 class="text-4xl font-extrabold leading-tight md:text-5xl lg:text-6xl">
               Construction Services
             </h1>
-            <p class="mt-2 max-w-xl text-sm leading-6 text-blue-100">
+
+            <p class="mt-4 max-w-xl text-sm leading-6 text-blue-100 md:text-base">
               Civil and RCC work for industrial, commercial and institutional requirements.
             </p>
-          </div>
 
-          <div class="flex shrink-0 flex-wrap gap-2">
-            <a class="btn btn-white" href="contact.html#enquiry">
-              Send an Enquiry <i class="fa-solid fa-arrow-right ml-2"></i>
-            </a>
-            <a class="btn btn-blue" href="tel:+919001947003">
-              <i class="fa-solid fa-phone mr-2"></i> Call Now
-            </a>
+            <div class="mt-7 flex flex-wrap gap-3">
+              <a class="btn btn-white" href="contact.html#enquiry">
+                Send an Enquiry <i class="fa-solid fa-arrow-right ml-2"></i>
+              </a>
+              <a class="btn btn-blue" href="tel:+919001947003">
+                <i class="fa-solid fa-phone mr-2"></i> Call Now
+              </a>
+            </div>
           </div>
         </div>
       </div>

@@ -26,52 +26,56 @@
   <main id="main">
 
     <!-- Hero Section -->
+
     <section class="relative isolate overflow-hidden bg-[#0b1f3a] text-white">
-      <div class="grid md:min-h-[270px] md:grid-cols-[1fr_32%]">
-        <div class="relative flex flex-col justify-center px-5 py-8 md:px-10 lg:px-16">
-          <div class="absolute left-0 top-0 h-full w-1 bg-blue-500"></div>
+      <div class="grid md:min-h-[340px] md:grid-cols-[1fr_44%] lg:grid-cols-[1fr_48%]">
+
+        <!-- Text content -->
+        <div class="relative flex flex-col justify-center px-5 py-8 md:px-8 lg:px-14">
+          <div class="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-sky-300 via-blue-500 to-[#0b1f3a]"></div>
 
           <nav aria-label="Breadcrumb" class="mb-4 text-xs text-blue-200/80">
-            <a href="../index.html" class="hover:text-white">Home</a>
-            <span class="mx-2 text-blue-400">/</span>
-            <span>GFRP / FRP</span>
+            <a href="../index.html" class="transition hover:text-white">Home</a>
+            <span class="mx-2 text-sky-300/70">/</span>
+            <span class="text-white">GFRP / FRP</span>
           </nav>
 
-          <p class="mb-2 text-[10px] font-bold uppercase tracking-[0.2em] text-sky-300">
-            Composite & Advanced Materials
+          <p class="mb-3 text-[10px] font-bold uppercase tracking-[0.2em] text-sky-300">
+            Composite &amp; Advanced Materials
           </p>
 
           <h1 class="max-w-2xl text-3xl font-extrabold leading-tight md:text-4xl lg:text-5xl">
-            Composite &amp; Advanced Materials
+            GFRP, FRP &amp;
+            <span class="text-sky-200">Advanced Materials</span>
           </h1>
 
-          <div class="mt-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <p class="max-w-lg text-sm leading-6 text-blue-100">
-              GFRP and FRP products for construction and industrial use.
-            </p>
+          <p class="mt-3 max-w-lg text-sm leading-6 text-blue-100/85">
+            High-performance composite products for construction and industrial
+            applications—designed for strength, durability and lightweight performance.
+          </p>
 
-            <div class="flex shrink-0 flex-wrap gap-2">
-              <a class="btn btn-white" href="contact.html#enquiry">
-                Product Enquiry <i class="fa-solid fa-arrow-right ml-2"></i>
-              </a>
-              <a class="btn btn-blue" href="tel:+919001947003">
-                <i class="fa-solid fa-phone mr-2"></i> Call Now
-              </a>
-            </div>
+          <div class="mt-5 flex flex-wrap gap-2">
+            <a class="btn btn-white" href="contact.html#enquiry">
+              Product Enquiry <i class="fa-solid fa-arrow-right ml-2"></i>
+            </a>
+            <a class="btn btn-blue" href="tel:+919001947003">
+              <i class="fa-solid fa-phone mr-2"></i> Call Now
+            </a>
           </div>
         </div>
 
-        <div class="relative hidden md:block">
+        <!-- Banner image -->
+        <div class="relative min-h-[190px] overflow-hidden md:min-h-full">
           <img
-            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMvru-3DSsZP7-bCKnbKpe_VwI8i65JetuUbHu8cV-zrnaAiGQJOf5loY&s=10"
-            alt="GFRP and FRP products" class="absolute inset-0 h-full w-full object-cover">
-          <div class="absolute inset-0 bg-gradient-to-r from-[#0b1f3a]/40 to-transparent"></div>
-          <div class="absolute bottom-0 right-0 h-14 w-14 border-b-4 border-r-4 border-blue-400"></div>
-        </div>
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQj4gicQ0j0OX_5_9gEn2AwWHoTKc6kNzuiU_N3sDfVmw&s=10"
+            alt="G-FORCE composite, GFRP and advanced construction materials"
+            class="absolute inset-0 h-full w-full object-cover object-center" />
 
-        <div class="relative h-24 md:hidden">
-          <img src="../assets/images/gfrp/card.jpg" alt="GFRP and FRP products"
-            class="absolute inset-0 h-full w-full object-cover">
+          <!-- Blend image into the navy content area -->
+          <div class="absolute inset-0 bg-gradient-to-r from-[#0b1f3a]/45 via-transparent to-transparent"></div>
+
+          <!-- Image edge accent -->
+          <div class="absolute bottom-0 right-0 h-12 w-12 border-b-4 border-r-4 border-sky-400"></div>
         </div>
       </div>
     </section>
