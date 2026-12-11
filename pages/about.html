@@ -8,7 +8,7 @@
   <meta name="description" content="About G-FORCE and Shirsath Engineering Services Pvt. Ltd., Jalna." />
   <link rel="icon" href="../assets/images/logo/logo-mark.png" />
   <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,700;0,800;1,800&display=swap" />
+    href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Allerta+Stencil&family=Fjalla+One&display=swap" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <style type="text/tailwindcss">
@@ -22,6 +22,12 @@
   <link rel="stylesheet" href="../css/responsive.css" />
   <link rel="stylesheet" href="../components/header/header.css" />
   <link rel="stylesheet" href="../components/footer/footer.css" />
+  <style>
+    /* Font roles: Fira Sans = everything, Allerta Stencil = branding only, Fjalla One = selected hero headings only */
+    body { font-family: "Fira Sans", ui-sans-serif, system-ui, sans-serif; }
+    .font-brand { font-family: "Allerta Stencil", "Fira Sans", sans-serif; }
+    .font-hero  { font-family: "Fjalla One", "Fira Sans", sans-serif; font-weight: 400; }
+  </style>
 </head>
 
 <body data-page="about">
@@ -64,7 +70,7 @@
               Engineering Excellence
             </div>
 
-            <h1 class="max-w-2xl text-4xl font-extrabold leading-[1.05] tracking-tight md:text-5xl lg:text-6xl">
+            <h1 class="font-hero max-w-2xl text-4xl leading-[1.05] tracking-tight md:text-5xl lg:text-6xl">
               Strength.
               <span class="text-blue-200">Innovation.</span>
               <br class="hidden sm:block" />
@@ -93,7 +99,7 @@
 
           <!-- Compact image caption / brand marker -->
           <div class="hidden border-l border-white/30 pl-5 md:block">
-            <p class="text-[10px] font-semibold uppercase tracking-[0.22em] text-blue-200">
+            <p class="font-brand text-[10px] uppercase tracking-[0.22em] text-blue-200">
               G-FORCE
             </p>
             <p class="mt-2 max-w-[170px] text-sm font-semibold leading-snug text-white">

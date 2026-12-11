@@ -5,18 +5,384 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Construction Services | G-FORCE – Shirsath Engineering Services Pvt. Ltd.</title>
-  <meta name="description" content="RCC, foundations, industrial sheds, flooring, paving and compound walls.">
+  <meta name="description"
+    content="RCC, foundations, industrial sheds, flooring, paving and compound walls. 12 construction service categories with detailed scope.">
   <link rel="icon" href="../assets/images/logo/logo-mark.png">
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,700;0,800;1,800&display=swap">
+
+  <!-- Google Fonts: Website Typography (matches homepage) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Allerta+Stencil&family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fjalla+One&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <style type="text/tailwindcss">@theme { --color-navy: #0b2a55; --color-brand: #1766c2; }</style>
+
+  <style type="text/tailwindcss">
+    @theme {
+      --color-navy: #0b2a55;
+      --color-brand: #1766c2;
+    }
+  </style>
+
+  <!-- Website CSS -->
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/animations.css">
   <link rel="stylesheet" href="../css/responsive.css">
   <link rel="stylesheet" href="../components/header/header.css">
   <link rel="stylesheet" href="../components/footer/footer.css">
+
+  <!-- =========================================
+       GLOBAL TYPOGRAPHY (matches homepage)
+       ========================================= -->
+  <style>
+    html,
+    body,
+    body * {
+      font-family: 'Fira Sans', sans-serif;
+    }
+
+    .brand-name,
+    #site-header .brand-name {
+      font-family: 'Allerta Stencil', sans-serif !important;
+      font-weight: 400;
+    }
+
+    .hero h1,
+    .hero h1 .hero-heading,
+    .hero-heading {
+      font-family: 'Fjalla One', sans-serif !important;
+      font-weight: 400;
+    }
+
+    .hero h1 .hero-brand,
+    .hero-brand {
+      font-family: 'Allerta Stencil', sans-serif !important;
+      font-weight: 900 !important;
+      font-style: italic !important;
+    }
+
+    i[class^="fa-"],
+    i[class*=" fa-"] {
+      font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands" !important;
+    }
+
+    i.fa-brands {
+      font-family: "Font Awesome 6 Brands" !important;
+    }
+  </style>
+
+  <!-- =========================================
+       SERVICE CARD + OVERLAY STYLES
+       ========================================= -->
+  <style>
+    /* ---- Service card grid ---- */
+    .svc-card {
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+
+    .svc-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px -12px rgba(11, 42, 85, .25);
+      border-color: #bfdbfe;
+    }
+
+    .svc-card__media {
+      position: relative;
+      height: 9rem;
+      overflow: hidden;
+    }
+
+    .svc-card__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+
+    .svc-card:hover .svc-card__media img {
+      transform: scale(1.06);
+    }
+
+    .svc-card__media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11, 35, 69, .55), transparent 60%);
+    }
+
+    .svc-card__icon {
+      position: absolute;
+      left: .75rem;
+      bottom: .75rem;
+      z-index: 2;
+      width: 2.5rem;
+      height: 2.5rem;
+      display: grid;
+      place-items: center;
+      background: #fff;
+      color: #2563eb;
+      border-radius: .5rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, .15);
+    }
+
+    .svc-card__body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 1rem;
+    }
+
+    .svc-card__title {
+      font-weight: 700;
+      color: #0B2345;
+      font-size: .95rem;
+      line-height: 1.35;
+      margin-bottom: .4rem;
+    }
+
+    .svc-card__desc {
+      font-size: .8rem;
+      line-height: 1.55;
+      color: #64748b;
+      flex: 1;
+    }
+
+    .svc-card__btn {
+      margin-top: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      width: 100%;
+      padding: .55rem .85rem;
+      background: #0B2345;
+      color: #fff;
+      font-size: .75rem;
+      font-weight: 600;
+      border-radius: .4rem;
+      border: none;
+      cursor: pointer;
+      transition: background .2s ease;
+    }
+
+    .svc-card__btn:hover,
+    .svc-card__btn:focus-visible {
+      background: #2563eb;
+      outline: none;
+    }
+
+    .svc-card__btn i {
+      font-size: .65rem;
+      transition: transform .2s ease;
+    }
+
+    .svc-card__btn:hover i {
+      transform: translateX(3px);
+    }
+
+    /* ---- Overlay / Modal ---- */
+    .svc-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .svc-overlay.is-open {
+      display: flex;
+    }
+
+    .svc-overlay__backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(7, 23, 43, .72);
+      backdrop-filter: blur(3px);
+      opacity: 0;
+      transition: opacity .25s ease;
+    }
+
+    .svc-overlay.is-open .svc-overlay__backdrop {
+      opacity: 1;
+    }
+
+    .svc-overlay__panel {
+      position: relative;
+      z-index: 2;
+      background: #fff;
+      width: 100%;
+      max-width: 640px;
+      max-height: min(88vh, 720px);
+      border-radius: 1rem;
+      box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .45);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(14px) scale(.98);
+      opacity: 0;
+      transition: transform .28s cubic-bezier(.22, .8, .3, 1), opacity .22s ease;
+    }
+
+    .svc-overlay.is-open .svc-overlay__panel {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .svc-overlay__header {
+      position: relative;
+      padding: 1.15rem 3.2rem 1.05rem 1.25rem;
+      background: linear-gradient(135deg, #0B2345, #194B70);
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .svc-overlay__header .svc-overlay__eyebrow {
+      display: inline-block;
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #fdba74;
+      margin-bottom: .35rem;
+    }
+
+    .svc-overlay__header h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    .svc-overlay__close {
+      position: absolute;
+      top: .85rem;
+      right: .85rem;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .35);
+      background: rgba(255, 255, 255, .1);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: .95rem;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .svc-overlay__close:hover,
+    .svc-overlay__close:focus-visible {
+      background: rgba(255, 255, 255, .25);
+      transform: rotate(90deg);
+      outline: none;
+    }
+
+    .svc-overlay__body {
+      padding: 1.25rem;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+    }
+
+    .svc-overlay__body ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: .55rem;
+    }
+
+    .svc-overlay__body li {
+      display: flex;
+      align-items: flex-start;
+      gap: .6rem;
+      font-size: .88rem;
+      line-height: 1.45;
+      color: #334155;
+      padding: .55rem .7rem;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: .45rem;
+    }
+
+    .svc-overlay__body li i {
+      color: #2563eb;
+      font-size: .7rem;
+      margin-top: .3rem;
+      flex-shrink: 0;
+    }
+
+    .svc-overlay__footer {
+      padding: .85rem 1.25rem;
+      border-top: 1px solid #e2e8f0;
+      background: #f8fafc;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+
+    .svc-overlay__footer .btn {
+      font-size: .78rem;
+      padding: .55rem .95rem;
+    }
+
+    /* Prevent background scroll when overlay open */
+    body.svc-lock {
+      overflow: hidden;
+    }
+
+    /* Small-screen tweaks */
+    @media (max-width: 640px) {
+      .svc-overlay {
+        padding: .5rem;
+      }
+
+      .svc-overlay__panel {
+        max-height: 92vh;
+        border-radius: .75rem;
+      }
+
+      .svc-overlay__header {
+        padding: .95rem 2.9rem .9rem 1rem;
+      }
+
+      .svc-overlay__header h3 {
+        font-size: 1rem;
+      }
+
+      .svc-overlay__body {
+        padding: 1rem;
+      }
+
+      .svc-overlay__body li {
+        font-size: .84rem;
+      }
+
+      .svc-overlay__footer {
+        padding: .75rem 1rem;
+      }
+
+      .svc-overlay__footer .btn {
+        flex: 1;
+        justify-content: center;
+      }
+    }
+  </style>
 </head>
 
 <body data-page="construction">
@@ -25,16 +391,14 @@
 
   <main id="main">
 
-    <!-- Hero Section -->
+    <!-- =========================================
+         HERO SECTION
+         ========================================= -->
     <section class="relative isolate min-h-[300px] overflow-hidden bg-[#0b1f3a] text-white md:min-h-[400px]">
-      <!-- Background image -->
       <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGfoh1yYuPrXL54DJmRf4aB7B6vfu3fIJEWh3OIsx-AA&s=10"
         alt="Construction project" class="absolute inset-0 h-full w-full object-cover" />
 
-      <!-- Gradient concentrated behind the content -->
       <div class="absolute inset-0 bg-gradient-to-r from-[#07172b]/95 via-[#07172b]/75 to-transparent"></div>
-
-      <!-- Extra subtle fade at the bottom -->
       <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#07172b]/35 to-transparent"></div>
 
       <div class="wrap relative flex min-h-[300px] items-center py-12 md:min-h-[500px] md:py-16">
@@ -50,12 +414,15 @@
               Construction Division
             </p>
 
-            <h1 class="text-4xl font-extrabold leading-tight md:text-5xl lg:text-6xl">
+            <!-- Fjalla One hero heading (matches homepage pattern) -->
+            <h1 class="hero-heading text-4xl leading-tight md:text-5xl lg:text-6xl">
               Construction Services
             </h1>
 
             <p class="mt-4 max-w-xl text-sm leading-6 text-blue-100 md:text-base">
               Civil and RCC work for industrial, commercial and institutional requirements.
+              Residential &amp; commercial construction, PEB sheds, precast, waterproofing,
+              MEP, turnkey projects and material supply — all under one roof.
             </p>
 
             <div class="mt-7 flex flex-wrap gap-3">
@@ -71,12 +438,16 @@
       </div>
     </section>
 
-    <!-- Overview Section -->
+    <!-- =========================================
+         OVERVIEW SECTION (retained)
+         ========================================= -->
     <section class="py-14 bg-white">
       <div class="wrap">
         <div class="grid gap-10 lg:grid-cols-2 items-center">
-          <div class="zoom rounded-2xl shadow-xl " data-reveal="left"><img src="../assets/images/hero/hero-main.jpg"
-              alt="Illustrative RCC structure with tower crane" class="split-media" loading="lazy"></div>
+          <div class="zoom rounded-2xl shadow-xl" data-reveal="left">
+            <img src="../assets/images/hero/hero-main.jpg" alt="Illustrative RCC structure with tower crane"
+              class="split-media" loading="lazy">
+          </div>
           <div data-reveal>
             <p class="eyebrow">Overview</p>
             <h2 class="title mt-2">From Foundation to Finish</h2>
@@ -98,143 +469,243 @@
       </div>
     </section>
 
-    <!-- Services Section -->
-    <section class="diagonal-bg py-10 md:py-12">
+    <!-- =========================================
+         12 SERVICE CATEGORIES (new main grid)
+         ========================================= -->
+    <section id="service-categories" class="diagonal-bg py-10 md:py-12">
       <div class="wrap">
         <div
           class="mb-7 flex flex-col gap-3 border-b border-slate-300 pb-5 md:flex-row md:items-end md:justify-between">
           <div data-reveal>
-            <p class="eyebrow eyebrow-lines">What We Do</p>
-            <h2 class="title mt-2">Construction Services</h2>
+            <p class="eyebrow eyebrow-lines">G-FORCE GROUP</p>
+            <h2 class="title mt-2">CONSTRUCTION SERVICES &amp; CONTRACTORS</h2>
+            <p class="mt-2 text-sm font-semibold text-brand">Residential &amp; Commercial Construction</p>
           </div>
           <p class="max-w-sm text-sm leading-6 text-slate-600" data-reveal>
-            Civil construction solutions for industrial, commercial and institutional projects.
+            Twelve core service categories covering every stage of a construction project — from
+            residential builds to industrial infrastructure, MEP and material supply.
+            Select a card to view its full scope.
           </p>
         </div>
 
-        <div class="grid gap-x-10 md:grid-cols-2 lg:grid-cols-3" data-stagger>
-          <article class="group flex gap-4 border-b border-slate-200 py-4">
-            <span class="pt-1 text-xs font-bold tracking-widest text-orange-600">01</span>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-3">
-                <h3 class="font-bold text-[#102b4b]">RCC Works</h3>
-                <i class="fa-solid fa-building text-sm text-slate-400 transition group-hover:text-orange-600"></i>
-              </div>
-              <p class="mt-1 text-sm leading-5 text-slate-600">
-                Reinforced cement concrete structural work such as columns, beams and slabs.
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" data-stagger>
+
+          <!-- 1 -->
+          <article class="svc-card">
+            <div class="svc-card__media">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_e1SEFU1zORLZjk5NuI40pzJwuLnHkudB2J61wdITUA&s=10"
+                alt="Residential and commercial construction" loading="lazy">
+              <span class="svc-card__icon"><i class="fa-solid fa-house-chimney"></i></span>
+            </div>
+            <div class="svc-card__body">
+              <h3 class="svc-card__title">Residential &amp; Commercial Construction</h3>
+              <p class="svc-card__desc">Bungalows, row houses, apartments, offices, showrooms and hospitality builds.
               </p>
+              <button type="button" class="svc-card__btn" data-service="residential">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
             </div>
           </article>
 
-          <article class="group flex gap-4 border-b border-slate-200 py-4">
-            <span class="pt-1 text-xs font-bold tracking-widest text-orange-600">02</span>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-3">
-                <h3 class="font-bold text-[#102b4b]">Foundation Works</h3>
-                <i class="fa-solid fa-layer-group text-sm text-slate-400 transition group-hover:text-orange-600"></i>
-              </div>
-              <p class="mt-1 text-sm leading-5 text-slate-600">
-                Foundations for buildings and equipment bases.
-              </p>
+          <!-- 2 -->
+          <article class="svc-card">
+            <div class="svc-card__media">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRibsNjBvnTT_jCEVDyewGtPzD_z5vh7b_6fVfbjp2DcA&s=10"
+                alt="Industrial and factory building construction" loading="lazy">
+              <span class="svc-card__icon"><i class="fa-solid fa-industry"></i></span>
+            </div>
+            <div class="svc-card__body">
+              <h3 class="svc-card__title">Industrial &amp; Factory Building Construction</h3>
+              <p class="svc-card__desc">Factories, warehouses, cold storage, industrial flooring and security infra.</p>
+              <button type="button" class="svc-card__btn" data-service="industrial">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
             </div>
           </article>
 
-          <article class="group flex gap-4 border-b border-slate-200 py-4">
-            <span class="pt-1 text-xs font-bold tracking-widest text-orange-600">03</span>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-3">
-                <h3 class="font-bold text-[#102b4b]">Industrial Sheds</h3>
-                <i class="fa-solid fa-warehouse text-sm text-slate-400 transition group-hover:text-orange-600"></i>
-              </div>
-              <p class="mt-1 text-sm leading-5 text-slate-600">
-                Sheds for manufacturing, storage and workshop use.
-              </p>
+          <!-- 3 -->
+          <article class="svc-card">
+            <div class="svc-card__media">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGfoh1yYuPrXL54DJmRf4aB7B6vfu3fIJEWh3OIsx-AA&s=10"
+                alt="PEB shed and steel fabrication works" loading="lazy">
+              <span class="svc-card__icon"><i class="fa-solid fa-warehouse"></i></span>
+            </div>
+            <div class="svc-card__body">
+              <h3 class="svc-card__title">PEB Shed &amp; Steel Fabrication Works</h3>
+              <p class="svc-card__desc">Pre-engineered buildings, trusses, mezzanines and structural steel erection.</p>
+              <button type="button" class="svc-card__btn" data-service="peb">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
             </div>
           </article>
 
-          <article class="group flex gap-4 border-b border-slate-200 py-4">
-            <span class="pt-1 text-xs font-bold tracking-widest text-orange-600">04</span>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-3">
-                <h3 class="font-bold text-[#102b4b]">Tremix Flooring</h3>
-                <i class="fa-solid fa-border-all text-sm text-slate-400 transition group-hover:text-orange-600"></i>
-              </div>
-              <p class="mt-1 text-sm leading-5 text-slate-600">
-                Vacuum-dewatered concrete floors for heavy-use areas.
-              </p>
+          <!-- 4 -->
+          <article class="svc-card">
+            <div class="svc-card__media">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5-17Ov2oZlKckeqP8dr8Md2OyqCSlNgpTiGlnwmvNGQ&s=10"
+                alt="Civil and structural construction works" loading="lazy">
+              <span class="svc-card__icon"><i class="fa-solid fa-building"></i></span>
+            </div>
+            <div class="svc-card__body">
+              <h3 class="svc-card__title">Civil &amp; Structural Construction Works</h3>
+              <p class="svc-card__desc">Excavation, PCC &amp; RCC, brickwork, plastering, flooring and steel
+                reinforcement.</p>
+              <button type="button" class="svc-card__btn" data-service="civil">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
             </div>
           </article>
 
-          <article class="group flex gap-4 border-b border-slate-200 py-4">
-            <span class="pt-1 text-xs font-bold tracking-widest text-orange-600">05</span>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-3">
-                <h3 class="font-bold text-[#102b4b]">Paving Works</h3>
-                <i class="fa-solid fa-road text-sm text-slate-400 transition group-hover:text-orange-600"></i>
-              </div>
-              <p class="mt-1 text-sm leading-5 text-slate-600">
-                Paving for yards, internal roads and walkways.
-              </p>
+          <!-- 5 -->
+          <article class="svc-card">
+            <div class="svc-card__media">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRMb148ybbq4x1JKgO3TVH8eMMfX94w966ly9RsWUKbAw&s=10"
+                alt="Road and infrastructure development" loading="lazy">
+              <span class="svc-card__icon"><i class="fa-solid fa-road"></i></span>
+            </div>
+            <div class="svc-card__body">
+              <h3 class="svc-card__title">Road &amp; Infrastructure Development</h3>
+              <p class="svc-card__desc">Concrete, asphalt and paver roads, drainage, culverts and site levelling.</p>
+              <button type="button" class="svc-card__btn" data-service="road">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
             </div>
           </article>
 
-          <article class="group flex gap-4 border-b border-slate-200 py-4">
-            <span class="pt-1 text-xs font-bold tracking-widest text-orange-600">06</span>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-3">
-                <h3 class="font-bold text-[#102b4b]">Compound Walls</h3>
-                <i class="fa-solid fa-grip-lines text-sm text-slate-400 transition group-hover:text-orange-600"></i>
-              </div>
-              <p class="mt-1 text-sm leading-5 text-slate-600">
-                Boundary walls for plots, plants and campuses.
-              </p>
+          <!-- 6 -->
+          <article class="svc-card">
+            <div class="svc-card__media">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHgJBdSOiyLrcP5-cTdCQXnLcaOX-LYYqipq2q7ZmJMQ&s=10"
+                alt="Precast and advanced construction works" loading="lazy">
+              <span class="svc-card__icon"><i class="fa-solid fa-cubes-stacked"></i></span>
+            </div>
+            <div class="svc-card__body">
+              <h3 class="svc-card__title">Precast &amp; Advanced Construction Works</h3>
+              <p class="svc-card__desc">Precast walls, RCC elements, paver blocks, AAC, GFRP rebar and PUF panels.</p>
+              <button type="button" class="svc-card__btn" data-service="precast">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
             </div>
           </article>
 
-          <article class="group flex gap-4 border-b border-slate-200 py-4">
-            <span class="pt-1 text-xs font-bold tracking-widest text-orange-600">07</span>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-3">
-                <h3 class="font-bold text-[#102b4b]">Repair &amp; Renovation</h3>
-                <i
-                  class="fa-solid fa-screwdriver-wrench text-sm text-slate-400 transition group-hover:text-orange-600"></i>
-              </div>
-              <p class="mt-1 text-sm leading-5 text-slate-600">
-                Repairs and upgrades to existing structures.
-              </p>
+          <!-- 7 -->
+          <article class="svc-card">
+            <div class="svc-card__media">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ26gj33ek7IF-kqUOYpm-5LEneONFvKVQQ3q6vajospEtolCp3ULJUgQkd&s=10"
+                alt="PUF panel and roofing installation" loading="lazy">
+              <span class="svc-card__icon"><i class="fa-solid fa-house-chimney-window"></i></span>
+            </div>
+            <div class="svc-card__body">
+              <h3 class="svc-card__title">PUF Panel &amp; Roofing Installation</h3>
+              <p class="svc-card__desc">Insulated PUF panels, metal roofing sheets, cladding and container cabins.</p>
+              <button type="button" class="svc-card__btn" data-service="puf">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
             </div>
           </article>
 
-          <article class="group flex gap-4 border-b border-slate-200 py-4">
-            <span class="pt-1 text-xs font-bold tracking-widest text-orange-600">08</span>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-3">
-                <h3 class="font-bold text-[#102b4b]">Labour Contracts</h3>
-                <i class="fa-solid fa-people-group text-sm text-slate-400 transition group-hover:text-orange-600"></i>
-              </div>
-              <p class="mt-1 text-sm leading-5 text-slate-600">
-                You supply materials; we provide workforce and supervision.
+          <!-- 8 -->
+          <article class="svc-card">
+            <div class="svc-card__media">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRn95h6lDvtL6DcWGo9XZuLEOEOmClD2kSCSoSH6WG8g&s=10"
+                alt="Waterproofing and renovation works" loading="lazy">
+              <span class="svc-card__icon"><i class="fa-solid fa-droplet"></i></span>
+            </div>
+            <div class="svc-card__body">
+              <h3 class="svc-card__title">Waterproofing &amp; Renovation Works</h3>
+              <p class="svc-card__desc">Terrace, basement and bathroom waterproofing, structural repair and crack fixes.
               </p>
+              <button type="button" class="svc-card__btn" data-service="waterproofing">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
             </div>
           </article>
 
-          <article class="group flex gap-4 border-b border-slate-200 py-4">
-            <span class="pt-1 text-xs font-bold tracking-widest text-orange-600">09</span>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center justify-between gap-3">
-                <h3 class="font-bold text-[#102b4b]">Labour + Material Contracts</h3>
-                <i class="fa-solid fa-boxes-stacked text-sm text-slate-400 transition group-hover:text-orange-600"></i>
-              </div>
-              <p class="mt-1 text-sm leading-5 text-slate-600">
-                One contract covering both work and materials.
-              </p>
+          <!-- 9 -->
+          <article class="svc-card">
+            <div class="svc-card__media">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZLC-W1J4F6mAYFueF_MZK60k9JuptzBQVlSF2iBMZ0g&s=10"
+                alt="Electrical, plumbing and MEP works" loading="lazy">
+              <span class="svc-card__icon"><i class="fa-solid fa-bolt"></i></span>
+            </div>
+            <div class="svc-card__body">
+              <h3 class="svc-card__title">Electrical, Plumbing &amp; MEP Works</h3>
+              <p class="svc-card__desc">Internal/external electrification, sanitary, fire-fighting, HVAC and tanks.</p>
+              <button type="button" class="svc-card__btn" data-service="mep">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
             </div>
           </article>
+
+          <!-- 10 -->
+          <article class="svc-card">
+            <div class="svc-card__media">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRU7Vo_ccO9hbgBN1vfiF6gqmgAIbIGvODdaH-9PiC1ig&s=10"
+                alt="Labour and material contracts" loading="lazy">
+              <span class="svc-card__icon"><i class="fa-solid fa-people-group"></i></span>
+            </div>
+            <div class="svc-card__body">
+              <h3 class="svc-card__title">Labour &amp; Material Contracts</h3>
+              <p class="svc-card__desc">Trade-wise labour contracts, complete material contracts and subcontracting.</p>
+              <button type="button" class="svc-card__btn" data-service="contracts">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 11 -->
+          <article class="svc-card">
+            <div class="svc-card__media">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRc630pBZlFgmAorn_puPFrHBxdQ23OxpR5Qyselb619Q&s=10"
+                alt="Complete turnkey projects" loading="lazy">
+              <span class="svc-card__icon"><i class="fa-solid fa-compass-drafting"></i></span>
+            </div>
+            <div class="svc-card__body">
+              <h3 class="svc-card__title">Complete Turnkey Projects</h3>
+              <p class="svc-card__desc">Design &amp; build, residential, commercial and industrial turnkey execution.
+              </p>
+              <button type="button" class="svc-card__btn" data-service="turnkey">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 12 -->
+          <article class="svc-card">
+            <div class="svc-card__media">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQY5f1_UOpT7pZwsclv94FVMZpiN_6OThbRPb16RwWp8g&s=10"
+                alt="Construction material supply" loading="lazy">
+              <span class="svc-card__icon"><i class="fa-solid fa-truck-fast"></i></span>
+            </div>
+            <div class="svc-card__body">
+              <h3 class="svc-card__title">Construction Material Supply</h3>
+              <p class="svc-card__desc">Cement, steel, sand, RMC, blocks, roofing sheets, panels and equipment rental.
+              </p>
+              <button type="button" class="svc-card__btn" data-service="materials">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
         </div>
       </div>
     </section>
 
-    <!-- Work Approach Section -->
+    <!-- =========================================
+         WORK APPROACH SECTION (retained)
+         ========================================= -->
     <section class="bg-[#f3f6f9] py-10 md:py-12">
       <div class="wrap">
         <div class="mb-7 flex flex-col gap-3 md:flex-row md:items-end md:justify-between" data-reveal>
@@ -253,56 +724,43 @@
             <span class="absolute -left-[7px] top-4 h-3 w-3 rounded-full bg-orange-500 lg:-top-[7px] lg:left-0"></span>
             <span class="text-xs font-bold tracking-[0.18em] text-orange-600">01</span>
             <h3 class="mt-1 font-bold text-[#102b4b]">Discuss</h3>
-            <p class="mt-1 max-w-[210px] text-sm leading-5 text-slate-600">
-              Understand the site, drawings and needs.
-            </p>
+            <p class="mt-1 max-w-[210px] text-sm leading-5 text-slate-600">Understand the site, drawings and needs.</p>
           </li>
-
           <li
             class="relative border-l-2 border-slate-200 py-3 pl-5 sm:pl-6 lg:border-l-0 lg:border-t-2 lg:pl-0 lg:pt-5">
             <span class="absolute -left-[7px] top-4 h-3 w-3 rounded-full bg-orange-500 lg:-top-[7px] lg:left-0"></span>
             <span class="text-xs font-bold tracking-[0.18em] text-orange-600">02</span>
             <h3 class="mt-1 font-bold text-[#102b4b]">Estimate</h3>
-            <p class="mt-1 max-w-[210px] text-sm leading-5 text-slate-600">
-              Review the site and prepare an estimate.
-            </p>
+            <p class="mt-1 max-w-[210px] text-sm leading-5 text-slate-600">Review the site and prepare an estimate.</p>
           </li>
-
           <li
             class="relative border-l-2 border-slate-200 py-3 pl-5 sm:pl-6 lg:border-l-0 lg:border-t-2 lg:pl-0 lg:pt-5">
             <span class="absolute -left-[7px] top-4 h-3 w-3 rounded-full bg-orange-500 lg:-top-[7px] lg:left-0"></span>
             <span class="text-xs font-bold tracking-[0.18em] text-orange-600">03</span>
             <h3 class="mt-1 font-bold text-[#102b4b]">Agree</h3>
-            <p class="mt-1 max-w-[210px] text-sm leading-5 text-slate-600">
-              Fix scope, contract type and schedule.
-            </p>
+            <p class="mt-1 max-w-[210px] text-sm leading-5 text-slate-600">Fix scope, contract type and schedule.</p>
           </li>
-
           <li
             class="relative border-l-2 border-slate-200 py-3 pl-5 sm:pl-6 lg:border-l-0 lg:border-t-2 lg:pl-0 lg:pt-5">
             <span class="absolute -left-[7px] top-4 h-3 w-3 rounded-full bg-orange-500 lg:-top-[7px] lg:left-0"></span>
             <span class="text-xs font-bold tracking-[0.18em] text-orange-600">04</span>
             <h3 class="mt-1 font-bold text-[#102b4b]">Execute</h3>
-            <p class="mt-1 max-w-[210px] text-sm leading-5 text-slate-600">
-              Carry out work with supervision.
-            </p>
+            <p class="mt-1 max-w-[210px] text-sm leading-5 text-slate-600">Carry out work with supervision.</p>
           </li>
-
           <li
             class="relative border-l-2 border-slate-200 py-3 pl-5 sm:pl-6 lg:border-l-0 lg:border-t-2 lg:pl-0 lg:pt-5">
             <span class="absolute -left-[7px] top-4 h-3 w-3 rounded-full bg-orange-500 lg:-top-[7px] lg:left-0"></span>
             <span class="text-xs font-bold tracking-[0.18em] text-orange-600">05</span>
             <h3 class="mt-1 font-bold text-[#102b4b]">Hand Over</h3>
-            <p class="mt-1 max-w-[210px] text-sm leading-5 text-slate-600">
-              Inspect together and close open points.
-            </p>
+            <p class="mt-1 max-w-[210px] text-sm leading-5 text-slate-600">Inspect together and close open points.</p>
           </li>
         </ol>
       </div>
     </section>
 
-
-    <!-- Why Choose G-FORCE Section -->
+    <!-- =========================================
+         WHY CHOOSE G-FORCE (retained)
+         ========================================= -->
     <section class="diagonal-bg py-10 md:py-12">
       <div class="wrap">
         <div class="mb-7 flex flex-col gap-3 md:flex-row md:items-end md:justify-between" data-reveal>
@@ -322,9 +780,7 @@
               <i class="fa-solid fa-file-contract text-lg text-slate-400 transition group-hover:text-blue-700"></i>
             </div>
             <h3 class="mt-3 font-bold text-[#102b4b]">Flexible Contracts</h3>
-            <p class="mt-2 text-sm leading-6 text-slate-600">
-              Labour only, or labour with materials.
-            </p>
+            <p class="mt-2 text-sm leading-6 text-slate-600">Labour only, or labour with materials.</p>
           </article>
 
           <article class="group border-t-2 border-[#24466a] py-5 md:border-l md:px-7">
@@ -333,9 +789,7 @@
               <i class="fa-solid fa-cubes text-lg text-slate-400 transition group-hover:text-blue-700"></i>
             </div>
             <h3 class="mt-3 font-bold text-[#102b4b]">Related Products</h3>
-            <p class="mt-2 text-sm leading-6 text-slate-600">
-              Discuss precast and FRP items with the same team.
-            </p>
+            <p class="mt-2 text-sm leading-6 text-slate-600">Discuss precast and FRP items with the same team.</p>
           </article>
 
           <article class="group border-t-2 border-[#24466a] py-5 md:border-l md:pl-7">
@@ -344,16 +798,15 @@
               <i class="fa-solid fa-clock text-lg text-slate-400 transition group-hover:text-blue-700"></i>
             </div>
             <h3 class="mt-3 font-bold text-[#102b4b]">Schedule Focus</h3>
-            <p class="mt-2 text-sm leading-6 text-slate-600">
-              Timelines are agreed before work starts.
-            </p>
+            <p class="mt-2 text-sm leading-6 text-slate-600">Timelines are agreed before work starts.</p>
           </article>
         </div>
       </div>
     </section>
 
-
-    <!-- Call to Action Section -->
+    <!-- =========================================
+         CALL TO ACTION SECTION (retained)
+         ========================================= -->
     <section class="py-6">
       <div class="wrap">
         <div
@@ -366,16 +819,294 @@
             <h2 class="text-2xl font-extrabold">Have a Construction Requirement?</h2>
             <p class="text-blue-100 mt-1">Share your site details for a project discussion.</p>
           </div>
-          <div class="relative flex flex-wrap gap-3"><a class="btn btn-white" href="contact.html#enquiry">Send Project
-              Enquiry <i class="fa-solid fa-arrow-right"></i></a><a class="btn btn-blue" href="tel:+919001947003"><i
-                class="fa-solid fa-phone"></i> Call Now</a><a class="btn btn-wa" href="https://wa.me/919001947003"
-              target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp Us</a></div>
+          <div class="relative flex flex-wrap gap-3">
+            <a class="btn btn-white" href="contact.html#enquiry">Send Project Enquiry <i
+                class="fa-solid fa-arrow-right"></i></a>
+            <a class="btn btn-blue" href="tel:+919001947003"><i class="fa-solid fa-phone"></i> Call Now</a>
+            <a class="btn btn-wa" href="https://wa.me/919001947003" target="_blank" rel="noopener"><i
+                class="fa-brands fa-whatsapp"></i> WhatsApp Us</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer id="site-footer"></footer>
+
+  <!-- =========================================
+       SINGLE OVERLAY (populated by JS per card)
+       ========================================= -->
+  <div class="svc-overlay" id="serviceOverlay" role="dialog" aria-modal="true" aria-labelledby="serviceOverlayTitle"
+    aria-hidden="true">
+    <div class="svc-overlay__backdrop" data-close></div>
+    <div class="svc-overlay__panel" role="document">
+      <header class="svc-overlay__header">
+        <span class="svc-overlay__eyebrow">G-FORCE GROUP</span>
+        <h3 id="serviceOverlayTitle">Service Details</h3>
+        <button type="button" class="svc-overlay__close" data-close aria-label="Close service details">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </header>
+      <div class="svc-overlay__body">
+        <ul id="serviceOverlayList"></ul>
+      </div>
+      <footer class="svc-overlay__footer">
+        <a class="btn btn-blue" href="contact.html#enquiry">Send Enquiry <i class="fa-solid fa-arrow-right"></i></a>
+        <button type="button" class="btn btn-white" data-close>Close</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- =========================================
+       SERVICE DATA (12 categories, full sub-services)
+       ========================================= -->
+  <script>
+    const SERVICE_DATA = {
+      residential: {
+        title: "Residential & Commercial Construction",
+        items: [
+          "Individual Bungalow Construction",
+          "Row House Construction",
+          "Residential Building Construction",
+          "Apartment & Multi-Storey Building Construction",
+          "Farmhouse Construction",
+          "Duplex House Construction",
+          "House Renovation & Extension",
+          "Interior & Exterior Civil Works"
+        ]
+      },
+      industrial: {
+        title: "Industrial & Factory Building Construction",
+        items: [
+          "Factory Building Construction",
+          "Industrial Shed Construction",
+          "PEB Structure Construction",
+          "Warehouse & Godown Construction",
+          "Manufacturing Plant Construction",
+          "Cold Storage Construction",
+          "Industrial Flooring & Tremix Flooring",
+          "Compound Wall & Security Infrastructure"
+        ]
+      },
+      peb: {
+        title: "PEB Shed & Steel Fabrication Works",
+        items: [
+          "Pre-Engineered Building (PEB)",
+          "Conventional Steel Shed",
+          "Industrial Roof Structures",
+          "MS Fabrication Works",
+          "Truss Fabrication",
+          "Staircase Fabrication",
+          "Mezzanine Floor",
+          "Structural Steel Erection",
+          "Roofing & Cladding Works",
+          "Porta Cabin & Container Cabin Installation"
+        ]
+      },
+      civil: {
+        title: "Civil & Structural Construction Works",
+        items: [
+          "Excavation & Earthwork",
+          "PCC & RCC Works",
+          "Foundation & Footing Works",
+          "Column, Beam & Slab Construction",
+          "Brickwork & Blockwork",
+          "Plastering & Waterproofing",
+          "Flooring & Tiling Works",
+          "Painting & Finishing Works",
+          "Steel Reinforcement Works",
+          "Structural Fabrication & Erection"
+        ]
+      },
+      road: {
+        title: "Road & Infrastructure Development",
+        items: [
+          "Cement Concrete Road",
+          "Asphalt Road",
+          "Internal Road Development",
+          "Paver Block Road",
+          "Drainage & Sewerage Works",
+          "RCC Drain Construction",
+          "Storm Water Drainage",
+          "Culvert & Small Bridge Works",
+          "Kerb Stone Installation",
+          "Site Development & Land Levelling"
+        ]
+      },
+      precast: {
+        title: "Precast & Advanced Construction Works",
+        items: [
+          "Precast Compound Wall",
+          "Precast RCC Structures",
+          "Precast Toilet Blocks",
+          "Precast Slab Installation",
+          "Interlocking Paver Block Work",
+          "AAC Block Construction",
+          "Aerocon Panel Installation",
+          "GFRP Rebar Application",
+          "PUF Panel Installation",
+          "FRP Roofing & Cladding"
+        ]
+      },
+      puf: {
+        title: "PUF Panel & Roofing Installation",
+        items: [
+          "PUF Panel Roofing & Wall Installation",
+          "Insulated PUF Panel Structures",
+          "Metal Roofing Sheet Installation",
+          "Colour-Coated Roofing Sheets",
+          "Roof Cladding Works",
+          "Roof Insulation Services",
+          "Porta Cabin Roofing",
+          "Container Cabin Roofing"
+        ]
+      },
+      waterproofing: {
+        title: "Waterproofing & Renovation Works",
+        items: [
+          "Terrace Waterproofing",
+          "Basement Waterproofing",
+          "Bathroom Waterproofing",
+          "Industrial Waterproofing",
+          "Expansion Joint Treatment",
+          "Structural Repair & Rehabilitation",
+          "Crack Repair",
+          "Concrete Repair Works"
+        ]
+      },
+      mep: {
+        title: "Electrical, Plumbing & MEP Works",
+        items: [
+          "Internal Electrical Works",
+          "External Electrification",
+          "Plumbing & Sanitary Works",
+          "Fire Fighting System Installation",
+          "HVAC Installation Coordination",
+          "Water Supply Pipeline",
+          "Underground Water Tank",
+          "Septic Tank & Sewage Treatment Plant"
+        ]
+      },
+      contracts: {
+        title: "Labour & Material Contracts",
+        items: [
+          "Civil Labour Contract",
+          "RCC Labour Contract",
+          "Brickwork Labour Contract",
+          "Plaster Labour Contract",
+          "Flooring Labour Contract",
+          "Painting Labour Contract",
+          "Fabrication Labour Contract",
+          "Complete Material Contract",
+          "Labour with Material Contract",
+          "Subcontracting Services"
+        ]
+      },
+      turnkey: {
+        title: "Complete Turnkey Projects",
+        items: [
+          "Complete Turnkey Construction",
+          "Design & Build Projects",
+          "Residential Turnkey Projects",
+          "Commercial Turnkey Projects",
+          "Industrial Turnkey Projects",
+          "Factory Setup Projects",
+          "Resort & Hospitality Projects",
+          "Renovation & Remodeling Projects"
+        ]
+      },
+      materials: {
+        title: "Construction Material Supply",
+        items: [
+          "Cement & Steel Supply",
+          "Sand & Aggregate Supply",
+          "RMC & Concrete Supply",
+          "AAC Blocks & Bricks Supply",
+          "Paver Blocks Supply",
+          "Roofing Sheets Supply",
+          "PUF & Aerocon Panels Supply",
+          "Construction Machinery on Rental",
+          "Shuttering & Scaffolding",
+          "Fabrication Materials Supply"
+        ]
+      }
+    };
+
+    (function () {
+      const overlay = document.getElementById('serviceOverlay');
+      const titleEl = document.getElementById('serviceOverlayTitle');
+      const listEl = document.getElementById('serviceOverlayList');
+      const openBtns = document.querySelectorAll('[data-service]');
+      const closeEls = overlay.querySelectorAll('[data-close]');
+      let lastFocused = null;
+
+      function openOverlay(key) {
+        const data = SERVICE_DATA[key];
+        if (!data) return;
+
+        titleEl.textContent = data.title;
+        listEl.innerHTML = data.items
+          .map(item => `<li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>${item}</span></li>`)
+          .join('');
+
+        lastFocused = document.activeElement;
+        overlay.classList.add('is-open');
+        overlay.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('svc-lock');
+
+        // focus the close button for accessibility
+        const closeBtn = overlay.querySelector('.svc-overlay__close');
+        if (closeBtn) closeBtn.focus();
+
+        // reset scroll position of body list
+        const body = overlay.querySelector('.svc-overlay__body');
+        if (body) body.scrollTop = 0;
+      }
+
+      function closeOverlay() {
+        overlay.classList.remove('is-open');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('svc-lock');
+        if (lastFocused && typeof lastFocused.focus === 'function') {
+          lastFocused.focus();
+        }
+      }
+
+      openBtns.forEach(btn => {
+        btn.addEventListener('click', () => openOverlay(btn.dataset.service));
+      });
+
+      closeEls.forEach(el => {
+        el.addEventListener('click', closeOverlay);
+      });
+
+      // Escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.classList.contains('is-open')) {
+          closeOverlay();
+        }
+      });
+
+      // Click outside (backdrop handles this via data-close, but also guard panel)
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeOverlay();
+      });
+
+      // Simple focus trap
+      overlay.addEventListener('keydown', (e) => {
+        if (e.key !== 'Tab') return;
+        const focusables = overlay.querySelectorAll('a[href], button:not([disabled])');
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault(); last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault(); first.focus();
+        }
+      });
+    })();
+  </script>
 
   <script src="../js/contact-form.js"></script>
   <script src="../components/header/header.js"></script>
