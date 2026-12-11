@@ -1,493 +1,1357 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>
-      Precast Cement Products | G-FORCE – Shirsath Engineering Services Pvt.
-      Ltd.
-    </title>
-    <meta
-      name="description"
-      content="Fly ash bricks, pavers, precast walls, poles, benches, chambers and toilet blocks."
-    />
-    <link rel="icon" href="../assets/images/logo/logo-mark.png" />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,700;0,800;1,800&display=swap"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    />
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <style type="text/tailwindcss">
-      @theme {
-        --color-navy: #0b2a55;
-        --color-brand: #1766c2;
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Precast Cement Products | G-FORCE – Shirsath Engineering Services Pvt. Ltd.</title>
+  <meta name="description"
+    content="Fly ash bricks, interlocking pavers, precast compound walls, RCC poles, benches, chambers, toilet blocks, drains, hume pipes and more from G-FORCE GROUP." />
+  <link rel="icon" href="../assets/images/logo/logo-mark.png" />
+
+  <!-- Google Fonts: Website Typography (matches homepage) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Allerta+Stencil&family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fjalla+One&display=swap"
+    rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+  <style type="text/tailwindcss">
+    @theme {
+      --color-navy: #0b2a55;
+      --color-brand: #1766c2;
+    }
+  </style>
+
+  <!-- Website CSS -->
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/animations.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+  <link rel="stylesheet" href="../components/header/header.css" />
+  <link rel="stylesheet" href="../components/footer/footer.css" />
+
+  <!-- =========================================
+       GLOBAL TYPOGRAPHY (matches homepage)
+       ========================================= -->
+  <style>
+    html,
+    body,
+    body * {
+      font-family: 'Fira Sans', sans-serif;
+    }
+
+    .brand-name,
+    #site-header .brand-name {
+      font-family: 'Allerta Stencil', sans-serif !important;
+      font-weight: 400;
+    }
+
+    .hero h1,
+    .hero h1 .hero-heading,
+    .hero-heading {
+      font-family: 'Fjalla One', sans-serif !important;
+      font-weight: 400;
+    }
+
+    .hero h1 .hero-brand,
+    .hero-brand {
+      font-family: 'Allerta Stencil', sans-serif !important;
+      font-weight: 900 !important;
+      font-style: italic !important;
+    }
+
+    i[class^="fa-"],
+    i[class*=" fa-"] {
+      font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands" !important;
+    }
+
+    i.fa-brands {
+      font-family: "Font Awesome 6 Brands" !important;
+    }
+  </style>
+
+  <!-- =========================================
+       PRODUCT CARD + OVERLAY STYLES
+       ========================================= -->
+  <style>
+    .p-card {
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+
+    .p-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px -12px rgba(11, 42, 85, .25);
+      border-color: #bfdbfe;
+    }
+
+    .p-card__media {
+      position: relative;
+      height: 9.5rem;
+      overflow: hidden;
+      background: #f1f5f9;
+    }
+
+    .p-card__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+
+    .p-card:hover .p-card__media img {
+      transform: scale(1.06);
+    }
+
+    .p-card__media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11, 35, 69, .45), transparent 60%);
+    }
+
+    .p-card__icon {
+      position: absolute;
+      left: .75rem;
+      bottom: .75rem;
+      z-index: 2;
+      width: 2.35rem;
+      height: 2.35rem;
+      display: grid;
+      place-items: center;
+      background: #fff;
+      color: #2563eb;
+      border-radius: .5rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, .15);
+      font-size: .9rem;
+    }
+
+    .p-card__body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 1rem;
+    }
+
+    .p-card__title {
+      font-weight: 700;
+      color: #0B2345;
+      font-size: .95rem;
+      line-height: 1.35;
+      margin-bottom: .35rem;
+    }
+
+    .p-card__spec {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: .68rem;
+      font-weight: 600;
+      color: #1d4ed8;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: .18rem .5rem;
+      border-radius: 999px;
+      margin-bottom: .55rem;
+    }
+
+    .p-card__desc {
+      font-size: .8rem;
+      line-height: 1.55;
+      color: #64748b;
+      flex: 1;
+    }
+
+    .p-card__btn {
+      margin-top: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      width: 100%;
+      padding: .55rem .85rem;
+      background: #0B2345;
+      color: #fff;
+      font-size: .75rem;
+      font-weight: 600;
+      border-radius: .4rem;
+      border: none;
+      cursor: pointer;
+      transition: background .2s ease;
+    }
+
+    .p-card__btn:hover,
+    .p-card__btn:focus-visible {
+      background: #2563eb;
+      outline: none;
+    }
+
+    .p-card__btn i {
+      font-size: .65rem;
+      transition: transform .2s ease;
+    }
+
+    .p-card__btn:hover i {
+      transform: translateX(3px);
+    }
+
+    .p-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .p-overlay.is-open {
+      display: flex;
+    }
+
+    .p-overlay__backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(7, 23, 43, .72);
+      backdrop-filter: blur(3px);
+      opacity: 0;
+      transition: opacity .25s ease;
+    }
+
+    .p-overlay.is-open .p-overlay__backdrop {
+      opacity: 1;
+    }
+
+    .p-overlay__panel {
+      position: relative;
+      z-index: 2;
+      background: #fff;
+      width: 100%;
+      max-width: 680px;
+      max-height: min(90vh, 760px);
+      border-radius: 1rem;
+      box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .45);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(14px) scale(.98);
+      opacity: 0;
+      transition: transform .28s cubic-bezier(.22, .8, .3, 1), opacity .22s ease;
+    }
+
+    .p-overlay.is-open .p-overlay__panel {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .p-overlay__header {
+      position: relative;
+      padding: 1.15rem 3.2rem 1.05rem 1.25rem;
+      background: linear-gradient(135deg, #0B2345, #194B70);
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .p-overlay__header .p-overlay__eyebrow {
+      display: inline-block;
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #fdba74;
+      margin-bottom: .35rem;
+    }
+
+    .p-overlay__header h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0;
+    }
+
+    .p-overlay__header .p-overlay__spec {
+      margin-top: .5rem;
+      display: inline-block;
+      font-size: .72rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, .15);
+      border: 1px solid rgba(255, 255, 255, .25);
+      padding: .22rem .6rem;
+      border-radius: 999px;
+      color: #dbeafe;
+    }
+
+    .p-overlay__close {
+      position: absolute;
+      top: .85rem;
+      right: .85rem;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .35);
+      background: rgba(255, 255, 255, .1);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: .95rem;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .p-overlay__close:hover,
+    .p-overlay__close:focus-visible {
+      background: rgba(255, 255, 255, .25);
+      transform: rotate(90deg);
+      outline: none;
+    }
+
+    .p-overlay__body {
+      padding: 1.25rem;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+    }
+
+    .p-overlay__img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: .6rem;
+      margin-bottom: 1rem;
+      background: #f1f5f9;
+    }
+
+    .p-overlay__section {
+      margin-bottom: 1rem;
+    }
+
+    .p-overlay__section:last-child {
+      margin-bottom: 0;
+    }
+
+    .p-overlay__section h4 {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #2563eb;
+      margin-bottom: .4rem;
+    }
+
+    .p-overlay__section p {
+      font-size: .88rem;
+      line-height: 1.55;
+      color: #334155;
+      margin: 0;
+    }
+
+    .p-overlay__section ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: .4rem;
+    }
+
+    .p-overlay__section li {
+      display: flex;
+      align-items: flex-start;
+      gap: .55rem;
+      font-size: .85rem;
+      line-height: 1.45;
+      color: #334155;
+    }
+
+    .p-overlay__section li i {
+      color: #2563eb;
+      font-size: .65rem;
+      margin-top: .32rem;
+      flex-shrink: 0;
+    }
+
+    .p-overlay__footer {
+      padding: .85rem 1.25rem;
+      border-top: 1px solid #e2e8f0;
+      background: #f8fafc;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+
+    .p-overlay__footer .btn {
+      font-size: .78rem;
+      padding: .55rem .95rem;
+    }
+
+    body.p-lock {
+      overflow: hidden;
+    }
+
+    @media (max-width: 640px) {
+      .p-overlay {
+        padding: .5rem;
       }
-    </style>
-    <link rel="stylesheet" href="../css/style.css" />
-    <link rel="stylesheet" href="../css/animations.css" />
-    <link rel="stylesheet" href="../css/responsive.css" />
-    <link rel="stylesheet" href="../components/header/header.css" />
-    <link rel="stylesheet" href="../components/footer/footer.css" />
-  </head>
 
-  <body data-page="precast">
-    <a href="#main" class="sr-only focus:not-sr-only">Skip to content</a>
-    <header id="site-header"></header>
+      .p-overlay__panel {
+        max-height: 94vh;
+        border-radius: .75rem;
+      }
 
-    <main id="main">
-      <!-- Hero Section -->
-      <section
-        class="page-hero relative isolate min-h-[360px] overflow-hidden text-white md:min-h-[440px]"
-      >
-        <!-- Full background image -->
-        <img
-          src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR79AnRkY5UFZDxG6LiobzTuMayfq11k2jq9od4T9r0Eg&s=10"
-          alt="Precast cement products"
-          class="drift absolute inset-0 h-full w-full object-cover"
-        />
+      .p-overlay__header {
+        padding: .95rem 2.9rem .9rem 1rem;
+      }
 
-        <!-- Soft black gradient focused behind text -->
-        <div
-          class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-transparent"
-        ></div>
+      .p-overlay__header h3 {
+        font-size: 1rem;
+      }
 
-        <!-- Very light overall dark tint -->
-        <div class="absolute inset-0 bg-black/5"></div>
+      .p-overlay__body {
+        padding: 1rem;
+      }
 
-        <div
-          class="wrap relative flex min-h-[360px] items-center py-8 md:min-h-[440px] md:py-10"
-        >
-          <div class="w-full">
-            <nav aria-label="Breadcrumb" class="mb-4 text-xs text-white/75">
-              <a href="../index.html" class="transition hover:text-white"
-                >Home</a
-              >
-              <span class="mx-2 text-white/50">/</span>
-              <span class="text-white">Precast Products</span>
-            </nav>
+      .p-overlay__img {
+        height: 150px;
+      }
 
-            <div class="max-w-2xl rise">
-              <p
-                class="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-slate-200"
-              >
-                Precast Solutions
-              </p>
+      .p-overlay__footer {
+        padding: .75rem 1rem;
+      }
 
-              <h1
-                class="max-w-2xl text-3xl font-extrabold leading-tight md:text-4xl lg:text-5xl"
-              >
-                Precast Cement Products
-              </h1>
+      .p-overlay__footer .btn {
+        flex: 1;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
 
-              <p
-                class="mt-3 max-w-lg text-sm leading-6 text-white/85 md:text-base"
-              >
-                Cement products for building, infrastructure and site work.
-              </p>
+<body data-page="precast">
+  <a href="#main" class="sr-only focus:not-sr-only">Skip to content</a>
+  <header id="site-header"></header>
 
-              <div class="mt-5 flex flex-wrap gap-3">
-                <a class="btn btn-white" href="contact.html#enquiry">
-                  Product Enquiry <i class="fa-solid fa-arrow-right ml-2"></i>
-                </a>
-                <a class="btn btn-blue" href="tel:+919001947003">
-                  <i class="fa-solid fa-phone mr-2"></i> Call Now
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+  <main id="main">
 
-      <!-- Precast Product Catalogue -->
-      <section class="py-10 md:py-12 diagonal-bg">
-        <div class="wrap">
-          <!-- Section Heading -->
-          <div
-            class="mb-6 flex flex-wrap items-end justify-between gap-4"
-            data-reveal
-          >
-            <div>
-              <p class="eyebrow eyebrow-lines">Product Catalogue</p>
-              <h2 class="title mt-2">Our Precast Range</h2>
-            </div>
-            <p class="max-w-sm text-sm text-slate-600">
-              Dimensions, grades and pricing are shared on enquiry.
+    <!-- =========================================
+         HERO SECTION (preserved)
+         ========================================= -->
+    <section class="page-hero relative isolate min-h-[360px] overflow-hidden text-white md:min-h-[440px]">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR79AnRkY5UFZDxG6LiobzTuMayfq11k2jq9od4T9r0Eg&s=10"
+        alt="Precast cement products" class="drift absolute inset-0 h-full w-full object-cover" />
+
+      <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-transparent"></div>
+      <div class="absolute inset-0 bg-black/5"></div>
+
+      <div class="wrap relative flex min-h-[360px] items-center py-8 md:min-h-[440px] md:py-10">
+        <div class="w-full">
+          <nav aria-label="Breadcrumb" class="mb-4 text-xs text-white/75">
+            <a href="../index.html" class="transition hover:text-white">Home</a>
+            <span class="mx-2 text-white/50">/</span>
+            <span class="text-white">Precast Products</span>
+          </nav>
+
+          <div class="max-w-2xl rise">
+            <p class="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-slate-200">
+              Precast Solutions
             </p>
-          </div>
 
-          <!-- Catalogue -->
-          <div
-            class="overflow-hidden border border-slate-200 bg-white shadow-sm"
-            data-stagger
-          >
-            <!-- Catalogue Header -->
-            <div
-              class="grid grid-cols-[1fr_auto] items-center gap-4 bg-[#102b4b] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-white"
-            >
-              <span>Product Details</span>
-              <span>Enquiry</span>
-            </div>
+            <!-- Fjalla One hero heading -->
+            <h1 class="hero-heading max-w-2xl text-3xl leading-tight md:text-4xl lg:text-5xl">
+              Precast Cement Products
+            </h1>
 
-            <!-- Product Grid -->
-            <div class="grid gap-x-7 px-4 md:grid-cols-2 md:px-5">
-              <!-- 01 Fly Ash Bricks -->
-              <article class="flex gap-3 border-b border-slate-200 py-4">
-                <span class="pt-1 text-xs font-bold text-blue-700">01</span>
-                <img
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqIPTKD-7Wek2noAhuS3Lat_Dtc-yWERUSFnEaODkILg&s=10"
-                  alt="Fly ash bricks and concrete blocks"
-                  loading="lazy"
-                  class="h-24 w-28 shrink-0 rounded-sm object-cover md:h-28 md:w-36"
-                />
-                <div class="min-w-0 flex-1">
-                  <h3 class="font-bold text-slate-900">Fly Ash Bricks</h3>
-                  <p class="mt-1 text-sm text-slate-600">
-                    Bricks made using fly ash for masonry work.
-                  </p>
-                  <p class="mt-2 text-xs text-slate-500">
-                    <strong class="text-slate-700">Applications:</strong> Walls
-                    in homes and industrial buildings
-                  </p>
-                  <a
-                    href="contact.html#enquiry"
-                    class="mt-2 inline-flex items-center gap-2 text-xs font-bold text-blue-700 hover:text-blue-900"
-                  >
-                    Enquire <i class="fa-solid fa-arrow-right"></i>
-                  </a>
-                </div>
-              </article>
+            <p class="mt-3 max-w-lg text-sm leading-6 text-white/85 md:text-base">
+              Quality precast concrete &amp; RCC products for residential, commercial,
+              industrial and infrastructure applications.
+            </p>
 
-              <!-- 02 Interlocking Pavers -->
-              <article class="flex gap-3 border-b border-slate-200 py-4">
-                <span class="pt-1 text-xs font-bold text-blue-700">02</span>
-                <img
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1Gx12wkYAvh1qrfcA32z8TDj6XybC9bB6NkGUQRMPAw&s=10"
-                  alt="Interlocking concrete paver blocks"
-                  loading="lazy"
-                  class="h-24 w-28 shrink-0 rounded-sm object-cover md:h-28 md:w-36"
-                />
-                <div class="min-w-0 flex-1">
-                  <h3 class="font-bold text-slate-900">Interlocking Pavers</h3>
-                  <p class="mt-1 text-sm text-slate-600">
-                    Shaped blocks that lock together into a paved surface.
-                  </p>
-                  <p class="mt-2 text-xs text-slate-500">
-                    <strong class="text-slate-700">Applications:</strong>
-                    Walkways, parking, yards
-                  </p>
-                  <a
-                    href="contact.html#enquiry"
-                    class="mt-2 inline-flex items-center gap-2 text-xs font-bold text-blue-700 hover:text-blue-900"
-                  >
-                    Enquire <i class="fa-solid fa-arrow-right"></i>
-                  </a>
-                </div>
-              </article>
-
-              <!-- 03 Compound Walls -->
-              <article class="flex gap-3 border-b border-slate-200 py-4">
-                <span class="pt-1 text-xs font-bold text-blue-700">03</span>
-                <img
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOO_H2nejcH1E-RH8YP4FQF6LoF4eadmMYhTdId2y-jg&s=10"
-                  alt="Precast concrete compound wall"
-                  loading="lazy"
-                  class="h-24 w-28 shrink-0 rounded-sm object-cover md:h-28 md:w-36"
-                />
-                <div class="min-w-0 flex-1">
-                  <h3 class="font-bold text-slate-900">
-                    Precast Compound Walls
-                  </h3>
-                  <p class="mt-1 text-sm text-slate-600">
-                    Panel-and-post boundary wall systems.
-                  </p>
-                  <p class="mt-2 text-xs text-slate-500">
-                    <strong class="text-slate-700">Applications:</strong> Plots,
-                    factories, campuses
-                  </p>
-                  <a
-                    href="contact.html#enquiry"
-                    class="mt-2 inline-flex items-center gap-2 text-xs font-bold text-blue-700 hover:text-blue-900"
-                  >
-                    Enquire <i class="fa-solid fa-arrow-right"></i>
-                  </a>
-                </div>
-              </article>
-
-              <!-- 04 Fencing Poles -->
-              <article class="flex gap-3 border-b border-slate-200 py-4">
-                <span class="pt-1 text-xs font-bold text-blue-700">04</span>
-                <img
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoEnuaa8gjYx5wCu7Cbp3Qak5Klx_btWKuaVSOFnlGXA&s=10"
-                  alt="Precast concrete fencing poles"
-                  loading="lazy"
-                  class="h-24 w-28 shrink-0 rounded-sm object-cover md:h-28 md:w-36"
-                />
-                <div class="min-w-0 flex-1">
-                  <h3 class="font-bold text-slate-900">
-                    Fencing / Marking Poles
-                  </h3>
-                  <p class="mt-1 text-sm text-slate-600">
-                    Cement poles for fencing and demarcation.
-                  </p>
-                  <p class="mt-2 text-xs text-slate-500">
-                    <strong class="text-slate-700">Applications:</strong> Farms,
-                    boundaries, land marking
-                  </p>
-                  <a
-                    href="contact.html#enquiry"
-                    class="mt-2 inline-flex items-center gap-2 text-xs font-bold text-blue-700 hover:text-blue-900"
-                  >
-                    Enquire <i class="fa-solid fa-arrow-right"></i>
-                  </a>
-                </div>
-              </article>
-
-              <!-- 05 RCC Benches -->
-              <article class="flex gap-3 border-b border-slate-200 py-4">
-                <span class="pt-1 text-xs font-bold text-blue-700">05</span>
-                <img
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSa9LUMGa0oWmfd9po_tgCevMwnhG4bXpfmWEySrhTZsg&s=10"
-                  alt="Precast concrete garden bench"
-                  loading="lazy"
-                  class="h-24 w-28 shrink-0 rounded-sm object-cover md:h-28 md:w-36"
-                />
-                <div class="min-w-0 flex-1">
-                  <h3 class="font-bold text-slate-900">RCC Benches</h3>
-                  <p class="mt-1 text-sm text-slate-600">
-                    Outdoor seating in reinforced concrete.
-                  </p>
-                  <p class="mt-2 text-xs text-slate-500">
-                    <strong class="text-slate-700">Applications:</strong>
-                    Gardens, institutions, public places
-                  </p>
-                  <a
-                    href="contact.html#enquiry"
-                    class="mt-2 inline-flex items-center gap-2 text-xs font-bold text-blue-700 hover:text-blue-900"
-                  >
-                    Enquire <i class="fa-solid fa-arrow-right"></i>
-                  </a>
-                </div>
-              </article>
-
-              <!-- 06 Chambers -->
-              <article class="flex gap-3 border-b border-slate-200 py-4">
-                <span class="pt-1 text-xs font-bold text-blue-700">06</span>
-                <img
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgAhMzho0ppTziGbu6rEfbbM4er28KZ6NWLn_k9OgkGg&s=10"
-                  alt="Precast concrete inspection chambers"
-                  loading="lazy"
-                  class="h-24 w-28 shrink-0 rounded-sm object-cover md:h-28 md:w-36"
-                />
-                <div class="min-w-0 flex-1">
-                  <h3 class="font-bold text-slate-900">Chambers</h3>
-                  <p class="mt-1 text-sm text-slate-600">
-                    Precast chambers for access and inspection.
-                  </p>
-                  <p class="mt-2 text-xs text-slate-500">
-                    <strong class="text-slate-700">Applications:</strong>
-                    Drainage, cabling, water lines
-                  </p>
-                  <a
-                    href="contact.html#enquiry"
-                    class="mt-2 inline-flex items-center gap-2 text-xs font-bold text-blue-700 hover:text-blue-900"
-                  >
-                    Enquire <i class="fa-solid fa-arrow-right"></i>
-                  </a>
-                </div>
-              </article>
-
-              <!-- 07 Toilet Blocks -->
-              <article class="flex gap-3 border-b border-slate-200 py-4">
-                <span class="pt-1 text-xs font-bold text-blue-700">07</span>
-                <img
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT84VIj8mMgRYzKUACJ2VC9HwlWwRZBXpVufICdAyXRfA&s"
-                  alt="Precast concrete product range"
-                  loading="lazy"
-                  class="h-24 w-28 shrink-0 rounded-sm object-cover md:h-28 md:w-36"
-                />
-                <div class="min-w-0 flex-1">
-                  <h3 class="font-bold text-slate-900">Toilet Blocks</h3>
-                  <p class="mt-1 text-sm text-slate-600">
-                    Precast toilet units assembled on site.
-                  </p>
-                  <p class="mt-2 text-xs text-slate-500">
-                    <strong class="text-slate-700">Applications:</strong> Sites,
-                    schools, public facilities
-                  </p>
-                  <a
-                    href="contact.html#enquiry"
-                    class="mt-2 inline-flex items-center gap-2 text-xs font-bold text-blue-700 hover:text-blue-900"
-                  >
-                    Enquire <i class="fa-solid fa-arrow-right"></i>
-                  </a>
-                </div>
-              </article>
-
-              <!-- 08 Custom Products -->
-              <article class="flex gap-3 border-b border-slate-200 py-4">
-                <span class="pt-1 text-xs font-bold text-blue-700">08</span>
-                <img
-                  src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHgJBdSOiyLrcP5-cTdCQXnLcaOX-LYYqipq2q7ZmJMQ&s=10"
-                  alt="Custom precast concrete products"
-                  loading="lazy"
-                  class="h-24 w-28 shrink-0 rounded-sm object-cover md:h-28 md:w-36"
-                />
-                <div class="min-w-0 flex-1">
-                  <h3 class="font-bold text-slate-900">
-                    Custom Precast Products
-                  </h3>
-                  <p class="mt-1 text-sm text-slate-600">
-                    Items made to your drawing or sample, subject to
-                    feasibility.
-                  </p>
-                  <p class="mt-2 text-xs text-slate-500">
-                    <strong class="text-slate-700">Applications:</strong>
-                    Project-specific needs
-                  </p>
-                  <a
-                    href="contact.html#enquiry"
-                    class="mt-2 inline-flex items-center gap-2 text-xs font-bold text-blue-700 hover:text-blue-900"
-                  >
-                    Enquire <i class="fa-solid fa-arrow-right"></i>
-                  </a>
-                </div>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Custom Enquiry Section -->
-      <section class="bg-white py-9 md:py-11">
-        <div class="wrap">
-          <div
-            class="grid gap-7 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-12"
-          >
-            <!-- Image panel -->
-            <div class="relative overflow-hidden" data-reveal="left">
-              <img
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHgJBdSOiyLrcP5-cTdCQXnLcaOX-LYYqipq2q7ZmJMQ&s=10"
-                alt="Illustrative precast concrete blocks"
-                class="h-56 w-full object-cover md:h-64"
-                loading="lazy"
-              />
-              <div
-                class="absolute bottom-0 left-0 right-0 flex items-center justify-between bg-[#102b4b]/90 px-4 py-3 text-xs text-white"
-              >
-                <span class="font-semibold uppercase tracking-wider"
-                  >Custom Precast</span
-                >
-                <span class="text-blue-200">Made to project requirements</span>
-              </div>
-            </div>
-
-            <!-- Content -->
-            <div data-reveal>
-              <p class="eyebrow">Custom Enquiry</p>
-              <h2 class="title mt-2">Need a Different Shape or Size?</h2>
-              <p class="mt-3 max-w-xl text-sm leading-6 text-slate-600">
-                Share the details below so our team can review your requirements
-                and check feasibility.
-              </p>
-
-              <ul class="mt-5 grid gap-x-6 sm:grid-cols-2">
-                <li
-                  class="flex items-center gap-3 border-t border-slate-200 py-3 text-sm font-medium text-slate-800"
-                >
-                  <span class="text-xs font-bold text-blue-700">01</span>
-                  Drawing or sketch
-                </li>
-                <li
-                  class="flex items-center gap-3 border-t border-slate-200 py-3 text-sm font-medium text-slate-800"
-                >
-                  <span class="text-xs font-bold text-blue-700">02</span>
-                  Dimensions
-                </li>
-                <li
-                  class="flex items-center gap-3 border-t border-slate-200 py-3 text-sm font-medium text-slate-800"
-                >
-                  <span class="text-xs font-bold text-blue-700">03</span>
-                  Quantity
-                </li>
-                <li
-                  class="flex items-center gap-3 border-t border-slate-200 py-3 text-sm font-medium text-slate-800"
-                >
-                  <span class="text-xs font-bold text-blue-700">04</span>
-                  Delivery location
-                </li>
-                <li
-                  class="flex items-center gap-3 border-t border-slate-200 py-3 text-sm font-medium text-slate-800"
-                >
-                  <span class="text-xs font-bold text-blue-700">05</span>
-                  Intended use
-                </li>
-                <li
-                  class="flex items-center gap-3 border-t border-slate-200 py-3 text-sm font-medium text-slate-800"
-                >
-                  <span class="text-xs font-bold text-blue-700">06</span>
-                  Required date
-                </li>
-              </ul>
-
-              <a
-                class="btn btn-primary mt-5 inline-flex"
-                href="contact.html#enquiry"
-              >
-                Custom Product Enquiry
-                <i class="fa-solid fa-arrow-right ml-2"></i>
+            <div class="mt-5 flex flex-wrap gap-3">
+              <a class="btn btn-white" href="contact.html#enquiry">
+                Product Enquiry <i class="fa-solid fa-arrow-right ml-2"></i>
+              </a>
+              <a class="btn btn-blue" href="tel:+919001947003">
+                <i class="fa-solid fa-phone mr-2"></i> Call Now
               </a>
             </div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="py-6">
-        <div class="wrap">
-          <div
-            class="relative overflow-hidden navy-bg rounded-[2rem] px-7 py-9 lg:px-12 flex flex-col xl:flex-row xl:items-center gap-6 shadow-xl"
-            data-reveal
-          >
-            <img
-              src="../assets/images/general/cta-skyline.jpg"
-              alt=""
-              class="absolute right-0 bottom-0 h-full w-2/3 object-cover opacity-40 [mask-image:linear-gradient(90deg,transparent,#000_40%)]"
-              loading="lazy"
-            />
-            <div class="relative flex-1">
-              <h2 class="text-2xl font-extrabold">Planning a Precast Order?</h2>
-              <p class="text-blue-100 mt-1">
-                Tell us the items and quantities.
-              </p>
+    <!-- =========================================
+         15 PRODUCT CARDS
+         ========================================= -->
+    <section id="product-categories" class="py-10 md:py-12 diagonal-bg">
+      <div class="wrap">
+        <div class="mb-7 flex flex-col gap-3 border-b border-slate-200 pb-5 md:flex-row md:items-end md:justify-between"
+          data-reveal>
+          <div>
+            <p class="eyebrow eyebrow-lines">G-FORCE GROUP</p>
+            <h2 class="title mt-2">PRECAST CEMENT PRODUCTS</h2>
+          </div>
+          <p class="max-w-sm text-sm leading-6 text-slate-600">
+            Quality precast concrete &amp; RCC products for residential, commercial,
+            industrial &amp; infrastructure applications. Select a card to view full product details.
+          </p>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
+
+          <!-- 01 Fly Ash Bricks -->
+          <article class="p-card">
+            <div class="p-card__media">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqIPTKD-7Wek2noAhuS3Lat_Dtc-yWERUSFnEaODkILg&s=10"
+                alt="Fly Ash Bricks" loading="lazy" />
+              <span class="p-card__icon"><i class="fa-solid fa-cubes"></i></span>
             </div>
-            <div class="relative flex flex-wrap gap-3">
-              <a class="btn btn-white" href="contact.html#enquiry"
-                >Product Enquiry <i class="fa-solid fa-arrow-right"></i></a
-              ><a class="btn btn-blue" href="tel:+919001947003"
-                ><i class="fa-solid fa-phone"></i> Call Now</a
-              ><a
-                class="btn btn-wa"
-                href="https://wa.me/919001947003"
-                target="_blank"
-                rel="noopener"
-                ><i class="fa-brands fa-whatsapp"></i> WhatsApp Us</a
-              >
+            <div class="p-card__body">
+              <h3 class="p-card__title">Fly Ash Bricks</h3>
+              <span class="p-card__spec">All Sizes</span>
+              <p class="p-card__desc">Fly ash-based construction bricks for masonry, walls and partitions in homes and
+                industrial buildings.</p>
+              <button type="button" class="p-card__btn" data-product="fly-ash-bricks">
+                <span>View Details</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 02 Interlocking Paver Blocks -->
+          <article class="p-card">
+            <div class="p-card__media">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1Gx12wkYAvh1qrfcA32z8TDj6XybC9bB6NkGUQRMPAw&s=10"
+                alt="Interlocking Paver Blocks" loading="lazy" />
+              <span class="p-card__icon"><i class="fa-solid fa-border-all"></i></span>
+            </div>
+            <div class="p-card__body">
+              <h3 class="p-card__title">Interlocking Paver Blocks</h3>
+              <span class="p-card__spec">Different Shapes &amp; Thickness</span>
+              <p class="p-card__desc">Interlocking concrete pavers for driveways, parking, walkways and industrial
+                paving.</p>
+              <button type="button" class="p-card__btn" data-product="paver-blocks">
+                <span>View Details</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 03 Precast Compound Wall -->
+          <article class="p-card">
+            <div class="p-card__media">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOO_H2nejcH1E-RH8YP4FQF6LoF4eadmMYhTdId2y-jg&s=10"
+                alt="Precast Compound Wall" loading="lazy" />
+              <span class="p-card__icon"><i class="fa-solid fa-grip-lines"></i></span>
+            </div>
+            <div class="p-card__body">
+              <h3 class="p-card__title">Precast Compound Wall</h3>
+              <span class="p-card__spec">Customized Sizes</span>
+              <p class="p-card__desc">Panel-and-post boundary wall systems for plots, factories and campuses.</p>
+              <button type="button" class="p-card__btn" data-product="compound-wall">
+                <span>View Details</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 04 RCC Fencing Poles -->
+          <article class="p-card">
+            <div class="p-card__media">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoEnuaa8gjYx5wCu7Cbp3Qak5Klx_btWKuaVSOFnlGXA&s=10"
+                alt="RCC Fencing Poles" loading="lazy" />
+              <span class="p-card__icon"><i class="fa-solid fa-bars"></i></span>
+            </div>
+            <div class="p-card__body">
+              <h3 class="p-card__title">RCC Fencing Poles</h3>
+              <span class="p-card__spec">Different Sizes</span>
+              <p class="p-card__desc">Reinforced concrete poles for agricultural, industrial and boundary fencing.</p>
+              <button type="button" class="p-card__btn" data-product="fencing-poles">
+                <span>View Details</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 05 RCC Marking Poles -->
+          <article class="p-card">
+            <div class="p-card__media">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoEnuaa8gjYx5wCu7Cbp3Qak5Klx_btWKuaVSOFnlGXA&s=10"
+                alt="RCC Marking Poles" loading="lazy" />
+              <span class="p-card__icon"><i class="fa-solid fa-map-pin"></i></span>
+            </div>
+            <div class="p-card__body">
+              <h3 class="p-card__title">RCC Marking Poles</h3>
+              <span class="p-card__spec">Customized Sizes</span>
+              <p class="p-card__desc">Identification and demarcation poles for land boundaries, plots and
+                infrastructure.</p>
+              <button type="button" class="p-card__btn" data-product="marking-poles">
+                <span>View Details</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 06 RCC Garden Benches -->
+          <article class="p-card">
+            <div class="p-card__media">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSa9LUMGa0oWmfd9po_tgCevMwnhG4bXpfmWEySrhTZsg&s=10"
+                alt="RCC Garden Benches" loading="lazy" />
+              <span class="p-card__icon"><i class="fa-solid fa-chair"></i></span>
+            </div>
+            <div class="p-card__body">
+              <h3 class="p-card__title">RCC Garden Benches</h3>
+              <span class="p-card__spec">Different Designs</span>
+              <p class="p-card__desc">Precast RCC benches for gardens, parks, institutions and public seating areas.</p>
+              <button type="button" class="p-card__btn" data-product="garden-benches">
+                <span>View Details</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 07 RCC Chamber with Cover -->
+          <article class="p-card">
+            <div class="p-card__media">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgAhMzho0ppTziGbu6rEfbbM4er28KZ6NWLn_k9OgkGg&s=10"
+                alt="RCC Chamber with Cover" loading="lazy" />
+              <span class="p-card__icon"><i class="fa-solid fa-square"></i></span>
+            </div>
+            <div class="p-card__body">
+              <h3 class="p-card__title">RCC Chamber with Cover</h3>
+              <span class="p-card__spec">Square &amp; Round</span>
+              <p class="p-card__desc">Precast chambers with matching covers for drainage, cabling and utility access.
+              </p>
+              <button type="button" class="p-card__btn" data-product="chamber-cover">
+                <span>View Details</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 08 Precast Ready-made Toilet Blocks -->
+          <article class="p-card">
+            <div class="p-card__media">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT84VIj8mMgRYzKUACJ2VC9HwlWwRZBXpVufICdAyXRfA&s=10"
+                alt="Precast Ready-made Toilet Blocks" loading="lazy" />
+              <span class="p-card__icon"><i class="fa-solid fa-restroom"></i></span>
+            </div>
+            <div class="p-card__body">
+              <h3 class="p-card__title">Precast Ready-made Toilet Blocks</h3>
+              <span class="p-card__spec">Customized Sizes</span>
+              <p class="p-card__desc">Precast toilet units for construction sites, schools and public facilities.</p>
+              <button type="button" class="p-card__btn" data-product="toilet-blocks">
+                <span>View Details</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 09 RCC Drain Covers -->
+          <article class="p-card">
+            <div class="p-card__media">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgAhMzho0ppTziGbu6rEfbbM4er28KZ6NWLn_k9OgkGg&s=10"
+                alt="RCC Drain Covers" loading="lazy" />
+              <span class="p-card__icon"><i class="fa-solid fa-water"></i></span>
+            </div>
+            <div class="p-card__body">
+              <h3 class="p-card__title">RCC Drain Covers</h3>
+              <span class="p-card__spec">Various Sizes</span>
+              <p class="p-card__desc">Precast RCC drain covers for residential, industrial and infrastructure drainage.
+              </p>
+              <button type="button" class="p-card__btn" data-product="drain-covers">
+                <span>View Details</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 10 Precast RCC Slabs -->
+          <article class="p-card">
+            <div class="p-card__media">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHgJBdSOiyLrcP5-cTdCQXnLcaOX-LYYqipq2q7ZmJMQ&s=10"
+                alt="Precast RCC Slabs" loading="lazy" />
+              <span class="p-card__icon"><i class="fa-solid fa-square-full"></i></span>
+            </div>
+            <div class="p-card__body">
+              <h3 class="p-card__title">Precast RCC Slabs</h3>
+              <span class="p-card__spec">Customized Sizes</span>
+              <p class="p-card__desc">Precast reinforced concrete slabs for construction, drainage and utility covering.
+              </p>
+              <button type="button" class="p-card__btn" data-product="rcc-slabs">
+                <span>View Details</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 11 RCC Hume Pipes -->
+          <article class="p-card">
+            <div class="p-card__media">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHgJBdSOiyLrcP5-cTdCQXnLcaOX-LYYqipq2q7ZmJMQ&s=10"
+                alt="RCC Hume Pipes" loading="lazy" />
+              <span class="p-card__icon"><i class="fa-solid fa-circle-notch"></i></span>
+            </div>
+            <div class="p-card__body">
+              <h3 class="p-card__title">RCC Hume Pipes</h3>
+              <span class="p-card__spec">Various Diameters</span>
+              <p class="p-card__desc">Reinforced cement concrete pipes for stormwater, culverts and underground
+                drainage.</p>
+              <button type="button" class="p-card__btn" data-product="hume-pipes">
+                <span>View Details</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 12 RCC Kerb Stones -->
+          <article class="p-card">
+            <div class="p-card__media">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1Gx12wkYAvh1qrfcA32z8TDj6XybC9bB6NkGUQRMPAw&s=10"
+                alt="RCC Kerb Stones" loading="lazy" />
+              <span class="p-card__icon"><i class="fa-solid fa-road"></i></span>
+            </div>
+            <div class="p-card__body">
+              <h3 class="p-card__title">RCC Kerb Stones</h3>
+              <span class="p-card__spec">Various Profiles</span>
+              <p class="p-card__desc">Precast RCC kerb stones for road edging, footpaths and pavement boundaries.</p>
+              <button type="button" class="p-card__btn" data-product="kerb-stones">
+                <span>View Details</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 13 Precast Drainage Channels -->
+          <article class="p-card">
+            <div class="p-card__media">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgAhMzho0ppTziGbu6rEfbbM4er28KZ6NWLn_k9OgkGg&s=10"
+                alt="Precast Drainage Channels" loading="lazy" />
+              <span class="p-card__icon"><i class="fa-solid fa-water-ladder"></i></span>
+            </div>
+            <div class="p-card__body">
+              <h3 class="p-card__title">Precast Drainage Channels</h3>
+              <span class="p-card__spec">Various Sizes</span>
+              <p class="p-card__desc">Precast concrete drainage channels for surface water, stormwater and industrial
+                drainage.</p>
+              <button type="button" class="p-card__btn" data-product="drainage-channels">
+                <span>View Details</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 14 RCC Boundary Wall Products -->
+          <article class="p-card">
+            <div class="p-card__media">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOO_H2nejcH1E-RH8YP4FQF6LoF4eadmMYhTdId2y-jg&s=10"
+                alt="RCC Boundary Wall Products" loading="lazy" />
+              <span class="p-card__icon"><i class="fa-solid fa-border-top-left"></i></span>
+            </div>
+            <div class="p-card__body">
+              <h3 class="p-card__title">RCC Boundary Wall Products</h3>
+              <span class="p-card__spec">Customized Sizes</span>
+              <p class="p-card__desc">Precast RCC wall panels and supporting elements for residential, industrial and
+                institutional boundaries.</p>
+              <button type="button" class="p-card__btn" data-product="boundary-wall">
+                <span>View Details</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 15 Precast Concrete Manholes -->
+          <article class="p-card">
+            <div class="p-card__media">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgAhMzho0ppTziGbu6rEfbbM4er28KZ6NWLn_k9OgkGg&s=10"
+                alt="Precast Concrete Manholes" loading="lazy" />
+              <span class="p-card__icon"><i class="fa-solid fa-circle-dot"></i></span>
+            </div>
+            <div class="p-card__body">
+              <h3 class="p-card__title">Precast Concrete Manholes</h3>
+              <span class="p-card__spec">Various Sizes</span>
+              <p class="p-card__desc">Precast manholes for sewerage networks, drainage systems and utility inspection
+                points.</p>
+              <button type="button" class="p-card__btn" data-product="manholes">
+                <span>View Details</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         CUSTOM ENQUIRY SECTION (preserved)
+         ========================================= -->
+    <section class="bg-white py-9 md:py-11">
+      <div class="wrap">
+        <div class="grid gap-7 lg:grid-cols-[0.85fr_1.15fr] lg:items-center lg:gap-12">
+          <div class="relative overflow-hidden" data-reveal="left">
+            <img
+              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHgJBdSOiyLrcP5-cTdCQXnLcaOX-LYYqipq2q7ZmJMQ&s=10"
+              alt="Illustrative precast concrete blocks" class="h-56 w-full object-cover md:h-64" loading="lazy" />
+            <div
+              class="absolute bottom-0 left-0 right-0 flex items-center justify-between bg-[#102b4b]/90 px-4 py-3 text-xs text-white">
+              <span class="font-semibold uppercase tracking-wider">Custom Precast</span>
+              <span class="text-blue-200">Made to project requirements</span>
             </div>
           </div>
+
+          <div data-reveal>
+            <p class="eyebrow">Custom Enquiry</p>
+            <h2 class="title mt-2">Need a Different Shape or Size?</h2>
+            <p class="mt-3 max-w-xl text-sm leading-6 text-slate-600">
+              Share the details below so our team can review your requirements
+              and check feasibility.
+            </p>
+
+            <ul class="mt-5 grid gap-x-6 sm:grid-cols-2">
+              <li class="flex items-center gap-3 border-t border-slate-200 py-3 text-sm font-medium text-slate-800">
+                <span class="text-xs font-bold text-blue-700">01</span> Drawing or sketch
+              </li>
+              <li class="flex items-center gap-3 border-t border-slate-200 py-3 text-sm font-medium text-slate-800">
+                <span class="text-xs font-bold text-blue-700">02</span> Dimensions
+              </li>
+              <li class="flex items-center gap-3 border-t border-slate-200 py-3 text-sm font-medium text-slate-800">
+                <span class="text-xs font-bold text-blue-700">03</span> Quantity
+              </li>
+              <li class="flex items-center gap-3 border-t border-slate-200 py-3 text-sm font-medium text-slate-800">
+                <span class="text-xs font-bold text-blue-700">04</span> Delivery location
+              </li>
+              <li class="flex items-center gap-3 border-t border-slate-200 py-3 text-sm font-medium text-slate-800">
+                <span class="text-xs font-bold text-blue-700">05</span> Intended use
+              </li>
+              <li class="flex items-center gap-3 border-t border-slate-200 py-3 text-sm font-medium text-slate-800">
+                <span class="text-xs font-bold text-blue-700">06</span> Required date
+              </li>
+            </ul>
+
+            <a class="btn btn-primary mt-5 inline-flex" href="contact.html#enquiry">
+              Custom Product Enquiry
+              <i class="fa-solid fa-arrow-right ml-2"></i>
+            </a>
+          </div>
         </div>
-      </section>
-    </main>
+      </div>
+    </section>
 
-    <footer id="site-footer"></footer>
+    <!-- =========================================
+         CTA (preserved)
+         ========================================= -->
+    <section class="py-6">
+      <div class="wrap">
+        <div
+          class="relative overflow-hidden navy-bg rounded-[2rem] px-7 py-9 lg:px-12 flex flex-col xl:flex-row xl:items-center gap-6 shadow-xl"
+          data-reveal>
+          <img src="../assets/images/general/cta-skyline.jpg" alt=""
+            class="absolute right-0 bottom-0 h-full w-2/3 object-cover opacity-40 [mask-image:linear-gradient(90deg,transparent,#000_40%)]"
+            loading="lazy" />
+          <div class="relative flex-1">
+            <h2 class="text-2xl font-extrabold">Planning a Precast Order?</h2>
+            <p class="text-blue-100 mt-1">Tell us the items and quantities.</p>
+          </div>
+          <div class="relative flex flex-wrap gap-3">
+            <a class="btn btn-white" href="contact.html#enquiry">Product Enquiry <i
+                class="fa-solid fa-arrow-right"></i></a>
+            <a class="btn btn-blue" href="tel:+919001947003"><i class="fa-solid fa-phone"></i> Call Now</a>
+            <a class="btn btn-wa" href="https://wa.me/919001947003" target="_blank" rel="noopener"><i
+                class="fa-brands fa-whatsapp"></i> WhatsApp Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
-    <script src="../js/contact-form.js"></script>
-    <script src="../components/header/header.js"></script>
-    <script src="../components/footer/footer.js"></script>
-    <script src="../js/components.js"></script>
-    <script src="../js/animations.js"></script>
-    <script src="../js/main.js"></script>
-  </body>
+  <footer id="site-footer"></footer>
+
+  <!-- =========================================
+       SINGLE OVERLAY (populated by JS)
+       ========================================= -->
+  <div class="p-overlay" id="productOverlay" role="dialog" aria-modal="true" aria-labelledby="productOverlayTitle"
+    aria-hidden="true">
+    <div class="p-overlay__backdrop" data-close></div>
+    <div class="p-overlay__panel" role="document">
+      <header class="p-overlay__header">
+        <span class="p-overlay__eyebrow">G-FORCE GROUP</span>
+        <h3 id="productOverlayTitle">Product Details</h3>
+        <span class="p-overlay__spec" id="productOverlaySpec"></span>
+        <button type="button" class="p-overlay__close" data-close aria-label="Close product details">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </header>
+      <div class="p-overlay__body" id="productOverlayBody"></div>
+      <footer class="p-overlay__footer">
+        <a class="btn btn-blue" href="contact.html#enquiry">Send Enquiry <i class="fa-solid fa-arrow-right"></i></a>
+        <button type="button" class="btn btn-white" data-close>Close</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- =========================================
+       PRODUCT DATA (15 categories)
+       ========================================= -->
+  <script>
+    const PRODUCT_DATA = {
+      "fly-ash-bricks": {
+        title: "Fly Ash Bricks",
+        spec: "All Sizes",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqIPTKD-7Wek2noAhuS3Lat_Dtc-yWERUSFnEaODkILg&s=10",
+        description: "Fly ash-based construction bricks — a masonry unit made using fly ash, suitable for wall construction and partition work in residential and commercial buildings.",
+        specs: [
+          "All standard brick sizes available",
+          "Customized sizes on enquiry",
+          "Available in standard packaging on enquiry"
+        ],
+        features: [
+          "Fly ash-based composition",
+          "Uniform shape and finish",
+          "Suitable for load-bearing and partition walls",
+          "Consistent dimensions for faster masonry"
+        ],
+        applications: [
+          "Residential building walls",
+          "Commercial and industrial walls",
+          "Internal partitions",
+          "General masonry and infill work"
+        ]
+      },
+      "paver-blocks": {
+        title: "Interlocking Paver Blocks",
+        spec: "Different Shapes &amp; Thickness",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1Gx12wkYAvh1qrfcA32z8TDj6XybC9bB6NkGUQRMPAw&s=10",
+        description: "Interlocking concrete paver blocks for outdoor flooring, driveways, parking areas and walkways. Available in different shapes and thickness options.",
+        specs: [
+          "Multiple shapes available",
+          "Different thickness options",
+          "Various colours and finishes on enquiry"
+        ],
+        features: [
+          "Interlocking design for stable surfaces",
+          "Durable concrete construction",
+          "Easy to install and replace",
+          "Suitable for heavy-use outdoor areas"
+        ],
+        applications: [
+          "Driveways and parking areas",
+          "Footpaths and walkways",
+          "Industrial and commercial paving",
+          "Yards and outdoor flooring"
+        ]
+      },
+      "compound-wall": {
+        title: "Precast Compound Wall",
+        spec: "Customized Sizes",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOO_H2nejcH1E-RH8YP4FQF6LoF4eadmMYhTdId2y-jg&s=10",
+        description: "Precast concrete compound wall systems using panels and posts for quick boundary construction across residential, industrial and institutional sites.",
+        specs: [
+          "Customized panel sizes",
+          "Customized post heights and spacing",
+          "Various panel profiles on enquiry"
+        ],
+        features: [
+          "Fast installation with panel-and-post system",
+          "Uniform finish and appearance",
+          "Durable concrete construction",
+          "Reduces on-site masonry work"
+        ],
+        applications: [
+          "Residential boundary walls",
+          "Industrial compound walls",
+          "Commercial and institutional boundaries",
+          "Site boundary and security applications"
+        ]
+      },
+      "fencing-poles": {
+        title: "RCC Fencing Poles",
+        spec: "Different Sizes",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoEnuaa8gjYx5wCu7Cbp3Qak5Klx_btWKuaVSOFnlGXA&s=10",
+        description: "Reinforced cement concrete fencing poles for agricultural, industrial and commercial fencing and land demarcation.",
+        specs: [
+          "Different length options",
+          "Different cross-section sizes",
+          "Customized sizes on enquiry"
+        ],
+        features: [
+          "Reinforced concrete construction",
+          "Weather-resistant outdoor use",
+          "Suitable for wire and mesh fencing",
+          "Durable and low-maintenance"
+        ],
+        applications: [
+          "Agricultural fencing",
+          "Industrial and commercial boundary fencing",
+          "Land and plot demarcation",
+          "Support for fencing systems"
+        ]
+      },
+      "marking-poles": {
+        title: "RCC Marking Poles",
+        spec: "Customized Sizes",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRoEnuaa8gjYx5wCu7Cbp3Qak5Klx_btWKuaVSOFnlGXA&s=10",
+        description: "RCC marking and identification poles for land boundaries, plot identification and infrastructure marking applications.",
+        specs: [
+          "Customized heights",
+          "Customized cross-sections",
+          "Painted or plain finishes on enquiry"
+        ],
+        features: [
+          "Sturdy concrete construction",
+          "Suitable for outdoor marking use",
+          "Customizable dimensions",
+          "Weather-resistant"
+        ],
+        applications: [
+          "Land boundary marking",
+          "Plot and site identification",
+          "Infrastructure and utility marking",
+          "Roadside and project site marking"
+        ]
+      },
+      "garden-benches": {
+        title: "RCC Garden Benches",
+        spec: "Different Designs",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSa9LUMGa0oWmfd9po_tgCevMwnhG4bXpfmWEySrhTZsg&s=10",
+        description: "Precast RCC garden benches for outdoor seating in gardens, parks, institutions and public recreational spaces.",
+        specs: [
+          "Different bench designs",
+          "Customized dimensions on enquiry",
+          "Optional surface finishes"
+        ],
+        features: [
+          "Durable reinforced concrete",
+          "Weather-resistant outdoor use",
+          "Low-maintenance seating",
+          "Stable and long-lasting"
+        ],
+        applications: [
+          "Gardens and landscapes",
+          "Public parks and recreational spaces",
+          "Residential and commercial outdoor areas",
+          "Institutional and public seating"
+        ]
+      },
+      "chamber-cover": {
+        title: "RCC Chamber with Cover",
+        spec: "Square &amp; Round",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgAhMzho0ppTziGbu6rEfbbM4er28KZ6NWLn_k9OgkGg&s=10",
+        description: "Precast RCC chambers with matching covers in square and round configurations for access and inspection points.",
+        specs: [
+          "Square chamber options",
+          "Round chamber options",
+          "Matching covers supplied"
+        ],
+        features: [
+          "Precast construction for quick installation",
+          "Matching cover and chamber set",
+          "Durable reinforced concrete",
+          "Suitable for underground access points"
+        ],
+        applications: [
+          "Drainage and sewerage access",
+          "Cabling and utility chambers",
+          "Inspection points",
+          "Residential, commercial and infrastructure projects"
+        ]
+      },
+      "toilet-blocks": {
+        title: "Precast Ready-made Toilet Blocks",
+        spec: "Customized Sizes",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT84VIj8mMgRYzKUACJ2VC9HwlWwRZBXpVufICdAyXRfA&s=10",
+        description: "Ready-made precast toilet blocks that can be assembled on site, suited to temporary and permanent facility requirements.",
+        specs: [
+          "Customized sizes",
+          "Single and multi-unit configurations",
+          "Customized internal fittings on enquiry"
+        ],
+        features: [
+          "Precast modular construction",
+          "Quick site assembly",
+          "Customizable configurations",
+          "Suitable for temporary and permanent use"
+        ],
+        applications: [
+          "Construction site facilities",
+          "Temporary and permanent toilet facilities",
+          "Industrial and commercial facilities",
+          "Institutional and public facilities"
+        ]
+      },
+      "drain-covers": {
+        title: "RCC Drain Covers",
+        spec: "Various Sizes",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgAhMzho0ppTziGbu6rEfbbM4er28KZ6NWLn_k9OgkGg&s=10",
+        description: "Precast RCC drain covers for residential, industrial and infrastructure drainage systems, available in various sizes.",
+        specs: [
+          "Various standard sizes",
+          "Customized sizes on enquiry",
+          "Optional surface finish"
+        ],
+        features: [
+          "Reinforced concrete construction",
+          "Suitable for vehicle and pedestrian areas (as supplied)",
+          "Durable and weather-resistant",
+          "Consistent dimensions"
+        ],
+        applications: [
+          "Residential drainage systems",
+          "Industrial drainage",
+          "Commercial and infrastructure projects",
+          "Access and drainage covering"
+        ]
+      },
+      "rcc-slabs": {
+        title: "Precast RCC Slabs",
+        spec: "Customized Sizes",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHgJBdSOiyLrcP5-cTdCQXnLcaOX-LYYqipq2q7ZmJMQ&s=10",
+        description: "Precast reinforced concrete slabs for construction, drainage and utility covering applications where suitable.",
+        specs: [
+          "Customized lengths and widths",
+          "Customized thickness",
+          "Various reinforcement options on enquiry"
+        ],
+        features: [
+          "Precast reinforced concrete",
+          "Consistent quality from controlled casting",
+          "Quick installation",
+          "Suitable for a range of covering applications"
+        ],
+        applications: [
+          "Construction and infrastructure applications",
+          "Drain and utility covering",
+          "Building and structural applications where suitable",
+          "Site works"
+        ]
+      },
+      "hume-pipes": {
+        title: "RCC Hume Pipes",
+        spec: "Various Diameters",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHgJBdSOiyLrcP5-cTdCQXnLcaOX-LYYqipq2q7ZmJMQ&s=10",
+        description: "Reinforced cement concrete Hume pipes for stormwater drainage, culverts and underground water drainage systems.",
+        specs: [
+          "Various diameter options",
+          "Standard pipe lengths",
+          "Customized options on enquiry"
+        ],
+        features: [
+          "Reinforced concrete construction",
+          "Suitable for underground installation",
+          "Durable and long-lasting",
+          "Consistent internal bore"
+        ],
+        applications: [
+          "Stormwater drainage",
+          "Culverts and cross-drainage",
+          "Underground water drainage systems",
+          "Infrastructure and civil engineering projects"
+        ]
+      },
+      "kerb-stones": {
+        title: "RCC Kerb Stones",
+        spec: "Various Profiles",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1Gx12wkYAvh1qrfcA32z8TDj6XybC9bB6NkGUQRMPAw&s=10",
+        description: "Precast RCC kerb stones for road edging, footpath boundaries and pavement edge applications.",
+        specs: [
+          "Various profiles",
+          "Standard and customized lengths",
+          "Customized sections on enquiry"
+        ],
+        features: [
+          "Precast concrete construction",
+          "Uniform shape and finish",
+          "Suitable for roadside edging",
+          "Durable and weather-resistant"
+        ],
+        applications: [
+          "Roadside edging",
+          "Footpath and pavement boundaries",
+          "Parking areas",
+          "Landscape and road infrastructure projects"
+        ]
+      },
+      "drainage-channels": {
+        title: "Precast Drainage Channels",
+        spec: "Various Sizes",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgAhMzho0ppTziGbu6rEfbbM4er28KZ6NWLn_k9OgkGg&s=10",
+        description: "Precast concrete drainage channels for surface water, stormwater management and industrial drainage applications.",
+        specs: [
+          "Various channel widths and depths",
+          "Standard and customized lengths",
+          "Optional grating/covers on enquiry"
+        ],
+        features: [
+          "Precast concrete construction",
+          "Consistent channel profile",
+          "Quick installation",
+          "Suitable for surface water management"
+        ],
+        applications: [
+          "Surface water drainage",
+          "Stormwater management",
+          "Industrial and commercial drainage",
+          "Infrastructure and site development projects"
+        ]
+      },
+      "boundary-wall": {
+        title: "RCC Boundary Wall Products",
+        spec: "Customized Sizes",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOO_H2nejcH1E-RH8YP4FQF6LoF4eadmMYhTdId2y-jg&s=10",
+        description: "Precast RCC boundary wall components — panels and supporting elements — for residential, industrial and institutional boundary construction.",
+        specs: [
+          "Customized panel sizes",
+          "Customized post and pillar options",
+          "Various panel profiles on enquiry"
+        ],
+        features: [
+          "Precast concrete components",
+          "Consistent finish and quality",
+          "Quick on-site assembly",
+          "Durable boundary solution"
+        ],
+        applications: [
+          "Residential and industrial boundaries",
+          "Commercial and institutional sites",
+          "Land and property demarcation",
+          "Site boundary applications"
+        ]
+      },
+      "manholes": {
+        title: "Precast Concrete Manholes",
+        spec: "Various Sizes",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgAhMzho0ppTziGbu6rEfbbM4er28KZ6NWLn_k9OgkGg&s=10",
+        description: "Precast concrete manholes for underground drainage systems, sewerage networks and utility inspection points.",
+        specs: [
+          "Various diameter options",
+          "Various depth options",
+          "Matching covers on enquiry"
+        ],
+        features: [
+          "Precast concrete construction",
+          "Consistent quality from controlled casting",
+          "Quick installation",
+          "Suitable for underground access and inspection"
+        ],
+        applications: [
+          "Underground drainage systems",
+          "Sewerage networks",
+          "Utility inspection and access points",
+          "Municipal and infrastructure projects"
+        ]
+      }
+    };
+
+    (function () {
+      const overlay = document.getElementById('productOverlay');
+      const titleEl = document.getElementById('productOverlayTitle');
+      const specEl = document.getElementById('productOverlaySpec');
+      const bodyEl = document.getElementById('productOverlayBody');
+      const openBtns = document.querySelectorAll('[data-product]');
+      const closeEls = overlay.querySelectorAll('[data-close]');
+      let lastFocused = null;
+
+      function renderList(items) {
+        return '<ul>' + items.map(item =>
+          `<li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>${item}</span></li>`
+        ).join('') + '</ul>';
+      }
+
+      function openOverlay(key) {
+        const data = PRODUCT_DATA[key];
+        if (!data) return;
+
+        titleEl.textContent = data.title;
+        specEl.innerHTML = data.spec;
+
+        bodyEl.innerHTML = `
+          <img class="p-overlay__img" src="${data.image}" alt="${data.title}" loading="lazy">
+          <div class="p-overlay__section">
+            <h4>Product Description</h4>
+            <p>${data.description}</p>
+          </div>
+          <div class="p-overlay__section">
+            <h4>Available Specifications</h4>
+            ${renderList(data.specs)}
+          </div>
+          <div class="p-overlay__section">
+            <h4>Key Features</h4>
+            ${renderList(data.features)}
+          </div>
+          <div class="p-overlay__section">
+            <h4>Applications &amp; Usage Areas</h4>
+            ${renderList(data.applications)}
+          </div>
+        `;
+
+        lastFocused = document.activeElement;
+        overlay.classList.add('is-open');
+        overlay.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('p-lock');
+
+        const closeBtn = overlay.querySelector('.p-overlay__close');
+        if (closeBtn) closeBtn.focus();
+
+        bodyEl.scrollTop = 0;
+      }
+
+      function closeOverlay() {
+        overlay.classList.remove('is-open');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('p-lock');
+        if (lastFocused && typeof lastFocused.focus === 'function') {
+          lastFocused.focus();
+        }
+      }
+
+      openBtns.forEach(btn => {
+        btn.addEventListener('click', () => openOverlay(btn.dataset.product));
+      });
+
+      closeEls.forEach(el => {
+        el.addEventListener('click', closeOverlay);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.classList.contains('is-open')) {
+          closeOverlay();
+        }
+      });
+
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeOverlay();
+      });
+
+      overlay.addEventListener('keydown', (e) => {
+        if (e.key !== 'Tab') return;
+        const focusables = overlay.querySelectorAll('a[href], button:not([disabled])');
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault(); last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault(); first.focus();
+        }
+      });
+    })();
+  </script>
+
+  <script src="../js/contact-form.js"></script>
+  <script src="../components/header/header.js"></script>
+  <script src="../components/footer/footer.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/animations.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+
 </html>

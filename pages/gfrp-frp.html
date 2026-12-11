@@ -5,18 +5,388 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Composite &amp; Advanced Materials (GFRP / FRP) | G-FORCE – Shirsath Engineering Services Pvt. Ltd.</title>
-  <meta name="description" content="GFRP rebar, FRP manhole covers, profiles and sheets.">
+  <meta name="description" content="GFRP rebar, PUF panels, Aerocon panels, porta cabins, roofing sheets, AAC blocks, adhesives, dry mortar and interior design materials from G-FORCE GROUP.">
   <link rel="icon" href="../assets/images/logo/logo-mark.png">
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,700;0,800;1,800&display=swap">
+
+  <!-- Google Fonts: Website Typography (matches homepage) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Allerta+Stencil&family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fjalla+One&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <style type="text/tailwindcss">@theme { --color-navy: #0b2a55; --color-brand: #1766c2; }</style>
+
+  <style type="text/tailwindcss">
+    @theme {
+      --color-navy: #0b2a55;
+      --color-brand: #1766c2;
+    }
+  </style>
+
+  <!-- Website CSS -->
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/animations.css">
   <link rel="stylesheet" href="../css/responsive.css">
   <link rel="stylesheet" href="../components/header/header.css">
   <link rel="stylesheet" href="../components/footer/footer.css">
+
+  <!-- =========================================
+       GLOBAL TYPOGRAPHY (matches homepage)
+       ========================================= -->
+  <style>
+    html, body, body * {
+      font-family: 'Fira Sans', sans-serif;
+    }
+    .brand-name,
+    #site-header .brand-name {
+      font-family: 'Allerta Stencil', sans-serif !important;
+      font-weight: 400;
+    }
+    .hero h1,
+    .hero h1 .hero-heading,
+    .hero-heading {
+      font-family: 'Fjalla One', sans-serif !important;
+      font-weight: 400;
+    }
+    .hero h1 .hero-brand,
+    .hero-brand {
+      font-family: 'Allerta Stencil', sans-serif !important;
+      font-weight: 900 !important;
+      font-style: italic !important;
+    }
+    i[class^="fa-"], i[class*=" fa-"] {
+      font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands" !important;
+    }
+    i.fa-brands {
+      font-family: "Font Awesome 6 Brands" !important;
+    }
+  </style>
+
+  <!-- =========================================
+       PRODUCT CARD + OVERLAY STYLES
+       ========================================= -->
+  <style>
+    /* ---- Product card grid ---- */
+    .p-card {
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .p-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px -12px rgba(11, 42, 85, .25);
+      border-color: #bfdbfe;
+    }
+    .p-card__media {
+      position: relative;
+      height: 9.5rem;
+      overflow: hidden;
+      background: #f1f5f9;
+    }
+    .p-card__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .p-card:hover .p-card__media img {
+      transform: scale(1.06);
+    }
+    .p-card__media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11, 35, 69, .45), transparent 60%);
+    }
+    .p-card__icon {
+      position: absolute;
+      left: .75rem;
+      bottom: .75rem;
+      z-index: 2;
+      width: 2.35rem;
+      height: 2.35rem;
+      display: grid;
+      place-items: center;
+      background: #fff;
+      color: #2563eb;
+      border-radius: .5rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, .15);
+      font-size: .9rem;
+    }
+    .p-card__body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 1rem;
+    }
+    .p-card__title {
+      font-weight: 700;
+      color: #0B2345;
+      font-size: .95rem;
+      line-height: 1.35;
+      margin-bottom: .35rem;
+    }
+    .p-card__spec {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: .68rem;
+      font-weight: 600;
+      color: #1d4ed8;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: .18rem .5rem;
+      border-radius: 999px;
+      margin-bottom: .55rem;
+    }
+    .p-card__desc {
+      font-size: .8rem;
+      line-height: 1.55;
+      color: #64748b;
+      flex: 1;
+    }
+    .p-card__btn {
+      margin-top: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      width: 100%;
+      padding: .55rem .85rem;
+      background: #0B2345;
+      color: #fff;
+      font-size: .75rem;
+      font-weight: 600;
+      border-radius: .4rem;
+      border: none;
+      cursor: pointer;
+      transition: background .2s ease;
+    }
+    .p-card__btn:hover,
+    .p-card__btn:focus-visible {
+      background: #2563eb;
+      outline: none;
+    }
+    .p-card__btn i {
+      font-size: .65rem;
+      transition: transform .2s ease;
+    }
+    .p-card__btn:hover i {
+      transform: translateX(3px);
+    }
+
+    /* ---- Overlay / Modal ---- */
+    .p-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .p-overlay.is-open {
+      display: flex;
+    }
+    .p-overlay__backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(7, 23, 43, .72);
+      backdrop-filter: blur(3px);
+      opacity: 0;
+      transition: opacity .25s ease;
+    }
+    .p-overlay.is-open .p-overlay__backdrop {
+      opacity: 1;
+    }
+    .p-overlay__panel {
+      position: relative;
+      z-index: 2;
+      background: #fff;
+      width: 100%;
+      max-width: 680px;
+      max-height: min(90vh, 760px);
+      border-radius: 1rem;
+      box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .45);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(14px) scale(.98);
+      opacity: 0;
+      transition: transform .28s cubic-bezier(.22, .8, .3, 1), opacity .22s ease;
+    }
+    .p-overlay.is-open .p-overlay__panel {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    .p-overlay__header {
+      position: relative;
+      padding: 1.15rem 3.2rem 1.05rem 1.25rem;
+      background: linear-gradient(135deg, #0B2345, #194B70);
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .p-overlay__header .p-overlay__eyebrow {
+      display: inline-block;
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #fdba74;
+      margin-bottom: .35rem;
+    }
+    .p-overlay__header h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0;
+    }
+    .p-overlay__header .p-overlay__spec {
+      margin-top: .5rem;
+      display: inline-block;
+      font-size: .72rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, .15);
+      border: 1px solid rgba(255, 255, 255, .25);
+      padding: .22rem .6rem;
+      border-radius: 999px;
+      color: #dbeafe;
+    }
+    .p-overlay__close {
+      position: absolute;
+      top: .85rem;
+      right: .85rem;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .35);
+      background: rgba(255, 255, 255, .1);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: .95rem;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .p-overlay__close:hover,
+    .p-overlay__close:focus-visible {
+      background: rgba(255, 255, 255, .25);
+      transform: rotate(90deg);
+      outline: none;
+    }
+    .p-overlay__body {
+      padding: 1.25rem;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+    }
+    .p-overlay__img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: .6rem;
+      margin-bottom: 1rem;
+      background: #f1f5f9;
+    }
+    .p-overlay__section {
+      margin-bottom: 1rem;
+    }
+    .p-overlay__section:last-child {
+      margin-bottom: 0;
+    }
+    .p-overlay__section h4 {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #2563eb;
+      margin-bottom: .4rem;
+    }
+    .p-overlay__section p {
+      font-size: .88rem;
+      line-height: 1.55;
+      color: #334155;
+      margin: 0;
+    }
+    .p-overlay__section ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: .4rem;
+    }
+    .p-overlay__section li {
+      display: flex;
+      align-items: flex-start;
+      gap: .55rem;
+      font-size: .85rem;
+      line-height: 1.45;
+      color: #334155;
+    }
+    .p-overlay__section li i {
+      color: #2563eb;
+      font-size: .65rem;
+      margin-top: .32rem;
+      flex-shrink: 0;
+    }
+    .p-overlay__footer {
+      padding: .85rem 1.25rem;
+      border-top: 1px solid #e2e8f0;
+      background: #f8fafc;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+    .p-overlay__footer .btn {
+      font-size: .78rem;
+      padding: .55rem .95rem;
+    }
+
+    /* Prevent background scroll when overlay open */
+    body.p-lock {
+      overflow: hidden;
+    }
+
+    /* Small-screen tweaks */
+    @media (max-width: 640px) {
+      .p-overlay {
+        padding: .5rem;
+      }
+      .p-overlay__panel {
+        max-height: 94vh;
+        border-radius: .75rem;
+      }
+      .p-overlay__header {
+        padding: .95rem 2.9rem .9rem 1rem;
+      }
+      .p-overlay__header h3 {
+        font-size: 1rem;
+      }
+      .p-overlay__body {
+        padding: 1rem;
+      }
+      .p-overlay__img {
+        height: 150px;
+      }
+      .p-overlay__footer {
+        padding: .75rem 1rem;
+      }
+      .p-overlay__footer .btn {
+        flex: 1;
+        justify-content: center;
+      }
+    }
+  </style>
 </head>
 
 <body data-page="gfrp-frp">
@@ -25,12 +395,12 @@
 
   <main id="main">
 
-    <!-- Hero Section -->
-
+    <!-- =========================================
+         HERO SECTION
+         ========================================= -->
     <section class="relative isolate overflow-hidden bg-[#0b1f3a] text-white">
       <div class="grid md:min-h-[340px] md:grid-cols-[1fr_44%] lg:grid-cols-[1fr_48%]">
 
-        <!-- Text content -->
         <div class="relative flex flex-col justify-center px-5 py-8 md:px-8 lg:px-14">
           <div class="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-sky-300 via-blue-500 to-[#0b1f3a]"></div>
 
@@ -44,7 +414,8 @@
             Composite &amp; Advanced Materials
           </p>
 
-          <h1 class="max-w-2xl text-3xl font-extrabold leading-tight md:text-4xl lg:text-5xl">
+          <!-- Fjalla One hero heading (matches homepage pattern) -->
+          <h1 class="hero-heading max-w-2xl text-3xl leading-tight md:text-4xl lg:text-5xl">
             GFRP, FRP &amp;
             <span class="text-sky-200">Advanced Materials</span>
           </h1>
@@ -64,182 +435,199 @@
           </div>
         </div>
 
-        <!-- Banner image -->
         <div class="relative min-h-[190px] overflow-hidden md:min-h-full">
           <img
             src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQj4gicQ0j0OX_5_9gEn2AwWHoTKc6kNzuiU_N3sDfVmw&s=10"
             alt="G-FORCE composite, GFRP and advanced construction materials"
             class="absolute inset-0 h-full w-full object-cover object-center" />
-
-          <!-- Blend image into the navy content area -->
           <div class="absolute inset-0 bg-gradient-to-r from-[#0b1f3a]/45 via-transparent to-transparent"></div>
-
-          <!-- Image edge accent -->
           <div class="absolute bottom-0 right-0 h-12 w-12 border-b-4 border-r-4 border-sky-400"></div>
         </div>
       </div>
     </section>
 
-
-    <!-- Product Catalogue Section -->
-    <section class="diagonal-bg py-10 md:py-12">
+    <!-- =========================================
+         9 PRODUCT CATEGORIES (new main grid)
+         ========================================= -->
+    <section id="product-categories" class="diagonal-bg py-10 md:py-12">
       <div class="wrap">
         <div class="mb-7 flex flex-col gap-3 border-b border-slate-200 pb-5 md:flex-row md:items-end md:justify-between"
           data-reveal>
           <div>
-            <p class="eyebrow eyebrow-lines">Product Catalogue</p>
-            <h2 class="title mt-2">GFRP / FRP Range</h2>
+            <p class="eyebrow eyebrow-lines">G-FORCE GROUP</p>
+            <h2 class="title mt-2">GFRP, FRP &amp; ADVANCED CONSTRUCTION MATERIALS</h2>
           </div>
           <p class="max-w-sm text-sm leading-6 text-slate-600">
-            Sizes, grades and availability are shared on enquiry.
+            Nine core product categories for advanced construction and industrial
+            applications. Select a card to view full product details, specifications and applications.
           </p>
         </div>
 
-        <div class="grid gap-x-8 lg:grid-cols-2" data-stagger>
-          <!-- Product 01 -->
-          <article class="group flex gap-4 border-b border-slate-200 py-5">
-            <div class="relative h-24 w-28 shrink-0 overflow-hidden bg-slate-100 sm:h-28 sm:w-36">
-              <img
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTK9_CSg3gZTsKpI_pI3nYFCVdxexLRsZatPhBbokQprg&s=10"
-                alt="Illustrative image for GFRP Rebar"
-                class="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy">
-              <span class="absolute bottom-1 left-1 bg-[#102b4b]/85 px-2 py-1 text-[9px] font-semibold text-white">
-                Illustrative
-              </span>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3" data-stagger>
+
+          <!-- 1: GFRP Rebar -->
+          <article class="p-card">
+            <div class="p-card__media">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTK9_CSg3gZTsKpI_pI3nYFCVdxexLRsZatPhBbokQprg&s=10"
+                alt="GFRP Rebar" loading="lazy">
+              <span class="p-card__icon"><i class="fa-solid fa-bars-staggered"></i></span>
             </div>
-            <div class="min-w-0 flex-1">
-              <p class="text-[10px] font-bold tracking-[0.18em] text-blue-700">01 / REINFORCEMENT</p>
-              <h3 class="mt-1 font-bold text-[#102b4b]">GFRP Rebar</h3>
-              <p class="mt-1 text-sm leading-5 text-slate-600">
-                Glass fibre reinforced polymer bars, an alternative to steel reinforcement where the design permits.
-              </p>
-              <p class="mt-2 text-xs leading-5 text-slate-500">
-                <strong class="text-slate-700">Applications:</strong> Concrete reinforcement in corrosion-prone
-                locations
-              </p>
-              <a href="contact.html#enquiry"
-                class="mt-3 inline-flex items-center gap-2 text-xs font-bold text-blue-700 hover:text-blue-900">
-                Enquire about this <i class="fa-solid fa-arrow-right"></i>
-              </a>
+            <div class="p-card__body">
+              <h3 class="p-card__title">GFRP Rebar</h3>
+              <span class="p-card__spec">6, 8, 10, 12, 16 &amp; 20 mm Dia</span>
+              <p class="p-card__desc">Corrosion-resistant glass fibre reinforced polymer reinforcement bars for concrete and infrastructure.</p>
+              <button type="button" class="p-card__btn" data-product="gfrp-rebar">
+                <span>View Details</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
             </div>
           </article>
 
-          <!-- Product 02 -->
-          <article class="group flex gap-4 border-b border-slate-200 py-5">
-            <div class="relative h-24 w-28 shrink-0 overflow-hidden bg-slate-100 sm:h-28 sm:w-36">
-              <img
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTb7WqxdswHTvr2LQZ6mCzkXo0DLWjHKZq7LCrj1wWR_Q&s=10"
-                alt="Illustrative image for GFRP Rebar"
-                class="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy">
-              <span class="absolute bottom-1 left-1 bg-[#102b4b]/85 px-2 py-1 text-[9px] font-semibold text-white">
-                Illustrative
-              </span>
+          <!-- 2: PUF Panels -->
+          <article class="p-card">
+            <div class="p-card__media">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ26gj33ek7IF-kqUOYpm-5LEneONFvKVQQ3q6vajospEtolCp3ULJUgQkd&s=10"
+                alt="PUF Panels" loading="lazy">
+              <span class="p-card__icon"><i class="fa-solid fa-layer-group"></i></span>
             </div>
-            <div class="min-w-0 flex-1">
-              <p class="text-[10px] font-bold tracking-[0.18em] text-blue-700">02 / ACCESS COVERS</p>
-              <h3 class="mt-1 font-bold text-[#102b4b]">FRP Manhole Covers</h3>
-              <p class="mt-1 text-sm leading-5 text-slate-600">
-                Composite covers and frames for access chambers.
-              </p>
-              <p class="mt-2 text-xs leading-5 text-slate-500">
-                <strong class="text-slate-700">Applications:</strong> Drainage, utilities, plant premises
-              </p>
-              <a href="contact.html#enquiry"
-                class="mt-3 inline-flex items-center gap-2 text-xs font-bold text-blue-700 hover:text-blue-900">
-                Enquire about this <i class="fa-solid fa-arrow-right"></i>
-              </a>
+            <div class="p-card__body">
+              <h3 class="p-card__title">PUF Panels</h3>
+              <span class="p-card__spec">Various Thickness &amp; Sizes</span>
+              <p class="p-card__desc">Polyurethane foam insulated panels for thermal insulation, roofing and cold storage.</p>
+              <button type="button" class="p-card__btn" data-product="puf-panels">
+                <span>View Details</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
             </div>
           </article>
 
-          <!-- Product 03 -->
-          <article class="group flex gap-4 border-b border-slate-200 py-5">
-            <div class="relative h-24 w-28 shrink-0 overflow-hidden bg-slate-100 sm:h-28 sm:w-36">
-              <img
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQn2biXbEZAkLDdzcd49DzSdI4UZF1pRhd3FzyMs3LooQ&s=10"
-                alt="Illustrative image for GFRP Rebar"
-                class="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy">
-              <span class="absolute bottom-1 left-1 bg-[#102b4b]/85 px-2 py-1 text-[9px] font-semibold text-white">
-                Illustrative
-              </span>
+          <!-- 3: Aerocon Panels -->
+          <article class="p-card">
+            <div class="p-card__media">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5-17Ov2oZlKckeqP8dr8Md2OyqCSlNgpTiGlnwmvNGQ&s=10"
+                alt="Aerocon Panels" loading="lazy">
+              <span class="p-card__icon"><i class="fa-solid fa-border-all"></i></span>
             </div>
-            <div class="min-w-0 flex-1">
-              <p class="text-[10px] font-bold tracking-[0.18em] text-blue-700">03 / STRUCTURAL SECTIONS</p>
-              <h3 class="mt-1 font-bold text-[#102b4b]">FRP Profiles</h3>
-              <p class="mt-1 text-sm leading-5 text-slate-600">
-                Composite sections such as angles, channels and tubes.
-              </p>
-              <p class="mt-2 text-xs leading-5 text-slate-500">
-                <strong class="text-slate-700">Applications:</strong> Platforms, supports, handrails
-              </p>
-              <a href="contact.html#enquiry"
-                class="mt-3 inline-flex items-center gap-2 text-xs font-bold text-blue-700 hover:text-blue-900">
-                Enquire about this <i class="fa-solid fa-arrow-right"></i>
-              </a>
+            <div class="p-card__body">
+              <h3 class="p-card__title">Aerocon Panels</h3>
+              <span class="p-card__spec">Various Sizes</span>
+              <p class="p-card__desc">Lightweight autoclaved aerated concrete panels for partitions and wall systems.</p>
+              <button type="button" class="p-card__btn" data-product="aerocon-panels">
+                <span>View Details</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
             </div>
           </article>
 
-          <!-- Product 04 -->
-          <article class="group flex gap-4 border-b border-slate-200 py-5">
-            <div class="relative h-24 w-28 shrink-0 overflow-hidden bg-slate-100 sm:h-28 sm:w-36">
-              <img
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSSyU_gMayF88QSdo_8pI5G8Ssyl5fEHF0D11dOSSJK5w&s=10"
-                alt="Illustrative image for GFRP Rebar"
-                class="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy">
-              <span class="absolute bottom-1 left-1 bg-[#102b4b]/85 px-2 py-1 text-[9px] font-semibold text-white">
-                Illustrative
-              </span>
+          <!-- 4: Porta Cabins -->
+          <article class="p-card">
+            <div class="p-card__media">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGfoh1yYuPrXL54DJmRf4aB7B6vfu3fIJEWh3OIsx-AA&s=10"
+                alt="Porta Cabins" loading="lazy">
+              <span class="p-card__icon"><i class="fa-solid fa-house-chimney"></i></span>
             </div>
-            <div class="min-w-0 flex-1">
-              <p class="text-[10px] font-bold tracking-[0.18em] text-blue-700">04 / SHEETS & PANELS</p>
-              <h3 class="mt-1 font-bold text-[#102b4b]">FRP Sheets</h3>
-              <p class="mt-1 text-sm leading-5 text-slate-600">
-                Flat composite sheets for lining and covering.
-              </p>
-              <p class="mt-2 text-xs leading-5 text-slate-500">
-                <strong class="text-slate-700">Applications:</strong> Panels, lining, enclosures
-              </p>
-              <a href="contact.html#enquiry"
-                class="mt-3 inline-flex items-center gap-2 text-xs font-bold text-blue-700 hover:text-blue-900">
-                Enquire about this <i class="fa-solid fa-arrow-right"></i>
-              </a>
+            <div class="p-card__body">
+              <h3 class="p-card__title">Porta Cabins</h3>
+              <span class="p-card__spec">Customized Sizes</span>
+              <p class="p-card__desc">Portable site offices, security cabins and accommodation units in customized configurations.</p>
+              <button type="button" class="p-card__btn" data-product="porta-cabins">
+                <span>View Details</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
             </div>
           </article>
 
-          <!-- Product 05 -->
-          <article class="group flex gap-4 border-b border-slate-200 py-5 lg:col-span-2 lg:max-w-[calc(50%-1rem)]">
-            <div class="relative h-24 w-28 shrink-0 overflow-hidden bg-slate-100 sm:h-28 sm:w-36">
-              <img
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQUhd1C715jWoq3UllUBYdgoiNJvyQS2Zcp6Caz2VaDxg&s=10"
-                alt="Illustrative image for GFRP Rebar"
-                class="h-full w-full object-cover transition duration-500 group-hover:scale-105" loading="lazy">
-              <span class="absolute bottom-1 left-1 bg-[#102b4b]/85 px-2 py-1 text-[9px] font-semibold text-white">
-                Illustrative
-              </span>
+          <!-- 5: Roofing Sheets -->
+          <article class="p-card">
+            <div class="p-card__media">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdIHajjFAW4ZoSr4WBGAn9jqKW_2-1yUmUjlvmQt_dvg&s=10"
+                alt="Roofing Sheets" loading="lazy">
+              <span class="p-card__icon"><i class="fa-solid fa-house-chimney-window"></i></span>
             </div>
-            <div class="min-w-0 flex-1">
-              <p class="text-[10px] font-bold tracking-[0.18em] text-blue-700">05 / ROOFING</p>
-              <h3 class="mt-1 font-bold text-[#102b4b]">Corrugated Sheets</h3>
-              <p class="mt-1 text-sm leading-5 text-slate-600">
-                Profiled sheets for covering and daylighting.
-              </p>
-              <p class="mt-2 text-xs leading-5 text-slate-500">
-                <strong class="text-slate-700">Applications:</strong> Industrial sheds, canopies
-              </p>
-              <a href="contact.html#enquiry"
-                class="mt-3 inline-flex items-center gap-2 text-xs font-bold text-blue-700 hover:text-blue-900">
-                Enquire about this <i class="fa-solid fa-arrow-right"></i>
-              </a>
+            <div class="p-card__body">
+              <h3 class="p-card__title">Roofing Sheets</h3>
+              <span class="p-card__spec">UPVC, Cement, Stone Coated, etc.</span>
+              <p class="p-card__desc">UPVC, cement and stone-coated roofing sheets for industrial and commercial roofing.</p>
+              <button type="button" class="p-card__btn" data-product="roofing-sheets">
+                <span>View Details</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
             </div>
           </article>
+
+          <!-- 6: AAC Blocks -->
+          <article class="p-card">
+            <div class="p-card__media">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHgJBdSOiyLrcP5-cTdCQXnLcaOX-LYYqipq2q7ZmJMQ&s=10"
+                alt="AAC Blocks" loading="lazy">
+              <span class="p-card__icon"><i class="fa-solid fa-cubes-stacked"></i></span>
+            </div>
+            <div class="p-card__body">
+              <h3 class="p-card__title">AAC Blocks</h3>
+              <span class="p-card__spec">All Sizes</span>
+              <p class="p-card__desc">Autoclaved aerated concrete blocks for lightweight, insulated wall construction.</p>
+              <button type="button" class="p-card__btn" data-product="aac-blocks">
+                <span>View Details</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 7: Adhesives & Admixtures -->
+          <article class="p-card">
+            <div class="p-card__media">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRU7Vo_ccO9hbgBN1vfiF6gqmgAIbIGvODdaH-9PiC1ig&s=10"
+                alt="Adhesives and Admixtures" loading="lazy">
+              <span class="p-card__icon"><i class="fa-solid fa-flask"></i></span>
+            </div>
+            <div class="p-card__body">
+              <h3 class="p-card__title">Adhesives &amp; Admixtures</h3>
+              <span class="p-card__spec">Construction Grade</span>
+              <p class="p-card__desc">Construction-grade adhesives and concrete admixtures for bonding and performance.</p>
+              <button type="button" class="p-card__btn" data-product="adhesives">
+                <span>View Details</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 8: Dry Mortar & Premix Plaster -->
+          <article class="p-card">
+            <div class="p-card__media">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQY5f1_UOpT7pZwsclv94FVMZpiN_6OThbRPb16RwWp8g&s=10"
+                alt="Dry Mortar and Premix Plaster" loading="lazy">
+              <span class="p-card__icon"><i class="fa-solid fa-trowel"></i></span>
+            </div>
+            <div class="p-card__body">
+              <h3 class="p-card__title">Dry Mortar &amp; Premix Plaster</h3>
+              <span class="p-card__spec">Various Types</span>
+              <p class="p-card__desc">Ready-to-use dry mortar and premix plaster solutions for wall finishing.</p>
+              <button type="button" class="p-card__btn" data-product="dry-mortar">
+                <span>View Details</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 9: Interior Design Materials -->
+          <article class="p-card">
+            <div class="p-card__media">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRc630pBZlFgmAorn_puPFrHBxdQ23OxpR5Qyselb619Q&s=10"
+                alt="Interior Design Materials" loading="lazy">
+              <span class="p-card__icon"><i class="fa-solid fa-couch"></i></span>
+            </div>
+            <div class="p-card__body">
+              <h3 class="p-card__title">Interior Design Materials</h3>
+              <span class="p-card__spec">Various Products</span>
+              <p class="p-card__desc">Decorative and functional interior finishing materials for walls, ceilings and surfaces.</p>
+              <button type="button" class="p-card__btn" data-product="interior-materials">
+                <span>View Details</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
         </div>
       </div>
     </section>
 
-    <!-- Benefits & Features Section -->
+    <!-- =========================================
+         BENEFITS & FEATURES (preserved exactly)
+         ========================================= -->
     <section class="bg-white py-10 md:py-12">
       <div class="wrap">
         <div class="grid gap-7 lg:grid-cols-[0.8fr_1.7fr] lg:gap-12">
-          <!-- Section heading -->
           <div data-reveal>
             <p class="eyebrow eyebrow-lines">Benefits &amp; Features</p>
             <h2 class="title mt-2">General Properties of FRP</h2>
@@ -249,7 +637,6 @@
             </p>
           </div>
 
-          <!-- Properties -->
           <div class="grid gap-x-8 sm:grid-cols-2" data-stagger>
             <article class="flex gap-4 border-t border-slate-200 py-4">
               <span class="flex h-10 w-10 shrink-0 items-center justify-center bg-blue-50 text-blue-700">
@@ -277,8 +664,7 @@
               </span>
               <div>
                 <h3 class="font-bold text-[#102b4b]">Electrical Behaviour</h3>
-                <p class="mt-1 text-sm leading-5 text-slate-600">Glass fibre composites are generally non-conductive.
-                </p>
+                <p class="mt-1 text-sm leading-5 text-slate-600">Glass fibre composites are generally non-conductive.</p>
               </div>
             </article>
 
@@ -296,13 +682,12 @@
       </div>
     </section>
 
-
-    <!-- Relevant Industries Section -->
+    <!-- =========================================
+         RELEVANT INDUSTRIES (preserved)
+         ========================================= -->
     <section class="py-10 md:py-12 diagonal-bg">
       <div class="wrap">
         <div class="grid gap-6 lg:grid-cols-[0.7fr_1.8fr] lg:items-center lg:gap-12">
-
-          <!-- Section heading -->
           <div data-reveal>
             <p class="eyebrow eyebrow-lines">Relevant Industries</p>
             <h2 class="title mt-2">Where These Are Considered</h2>
@@ -311,69 +696,68 @@
             </p>
           </div>
 
-          <!-- Industry list -->
           <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-t border-slate-200" data-stagger>
             <li class="flex items-center gap-3 border-b border-slate-200 py-4 sm:pr-5">
               <span class="text-xs font-bold tracking-wider text-blue-700">01</span>
               <i class="fa-solid fa-industry w-5 text-center text-slate-500"></i>
               <span class="text-sm font-semibold text-slate-800">Industrial plants</span>
             </li>
-
             <li class="flex items-center gap-3 border-b border-slate-200 py-4 sm:pr-5">
               <span class="text-xs font-bold tracking-wider text-blue-700">02</span>
               <i class="fa-solid fa-flask w-5 text-center text-slate-500"></i>
               <span class="text-sm font-semibold text-slate-800">Chemical areas</span>
             </li>
-
             <li class="flex items-center gap-3 border-b border-slate-200 py-4 sm:pr-5">
               <span class="text-xs font-bold tracking-wider text-blue-700">03</span>
               <i class="fa-solid fa-faucet-drip w-5 text-center text-slate-500"></i>
               <span class="text-sm font-semibold text-slate-800">Water &amp; wastewater</span>
             </li>
-
             <li class="flex items-center gap-3 border-b border-slate-200 py-4 sm:pr-5">
               <span class="text-xs font-bold tracking-wider text-blue-700">04</span>
               <i class="fa-solid fa-road w-5 text-center text-slate-500"></i>
               <span class="text-sm font-semibold text-slate-800">Infrastructure</span>
             </li>
-
             <li class="flex items-center gap-3 border-b border-slate-200 py-4 sm:pr-5">
               <span class="text-xs font-bold tracking-wider text-blue-700">05</span>
               <i class="fa-solid fa-city w-5 text-center text-slate-500"></i>
               <span class="text-sm font-semibold text-slate-800">Real estate</span>
             </li>
-
             <li class="flex items-center gap-3 border-b border-slate-200 py-4 sm:pr-5">
               <span class="text-xs font-bold tracking-wider text-blue-700">06</span>
               <i class="fa-solid fa-wheat-awn w-5 text-center text-slate-500"></i>
               <span class="text-sm font-semibold text-slate-800">Agriculture</span>
             </li>
           </ul>
-
         </div>
       </div>
     </section>
 
-    <!-- Technical Coordination Section -->
+    <!-- =========================================
+         TECHNICAL COORDINATION (preserved)
+         ========================================= -->
     <section class="py-14 bg-white">
       <div class="wrap">
         <div class="grid gap-10 lg:grid-cols-2 items-center">
-          <div class="zoom rounded-2xl shadow-xl " data-reveal="left"><img
-              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdIHajjFAW4ZoSr4WBGAn9jqKW_2-1yUmUjlvmQt_dvg&s=10"
-              alt="Illustrative technical drawings" class="split-media" loading="lazy"></div>
+          <div class="zoom rounded-2xl shadow-xl" data-reveal="left">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdIHajjFAW4ZoSr4WBGAn9jqKW_2-1yUmUjlvmQt_dvg&s=10"
+              alt="Illustrative technical drawings" class="split-media" loading="lazy">
+          </div>
           <div data-reveal>
             <p class="eyebrow">Technical Coordination</p>
             <h2 class="title mt-2">Tell Us the Application</h2>
             <div class="mt-4 space-y-3 text-slate-600">
               <p>Share the location, loading requirement, dimensions and quantity. We will coordinate on a suitable
-                product and the technical information needed before you order.</p><a class="btn btn-primary"
-                href="contact.html#enquiry">Product Enquiry <i class="fa-solid fa-arrow-right"></i></a>
+                product and the technical information needed before you order.</p>
+              <a class="btn btn-primary" href="contact.html#enquiry">Product Enquiry <i class="fa-solid fa-arrow-right"></i></a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- =========================================
+         CALL TO ACTION (preserved)
+         ========================================= -->
     <section class="py-6">
       <div class="wrap">
         <div
@@ -386,16 +770,351 @@
             <h2 class="text-2xl font-extrabold">Need GFRP / FRP Products?</h2>
             <p class="text-blue-100 mt-1">Send your quantity and size requirement.</p>
           </div>
-          <div class="relative flex flex-wrap gap-3"><a class="btn btn-white" href="contact.html#enquiry">Product
-              Enquiry <i class="fa-solid fa-arrow-right"></i></a><a class="btn btn-blue" href="tel:+919001947003"><i
-                class="fa-solid fa-phone"></i> Call Now</a><a class="btn btn-wa" href="https://wa.me/919001947003"
-              target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp Us</a></div>
+          <div class="relative flex flex-wrap gap-3">
+            <a class="btn btn-white" href="contact.html#enquiry">Product Enquiry <i class="fa-solid fa-arrow-right"></i></a>
+            <a class="btn btn-blue" href="tel:+919001947003"><i class="fa-solid fa-phone"></i> Call Now</a>
+            <a class="btn btn-wa" href="https://wa.me/919001947003" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp Us</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer id="site-footer"></footer>
+
+  <!-- =========================================
+       SINGLE OVERLAY (populated by JS per product)
+       ========================================= -->
+  <div class="p-overlay" id="productOverlay" role="dialog" aria-modal="true" aria-labelledby="productOverlayTitle" aria-hidden="true">
+    <div class="p-overlay__backdrop" data-close></div>
+    <div class="p-overlay__panel" role="document">
+      <header class="p-overlay__header">
+        <span class="p-overlay__eyebrow">G-FORCE GROUP</span>
+        <h3 id="productOverlayTitle">Product Details</h3>
+        <span class="p-overlay__spec" id="productOverlaySpec"></span>
+        <button type="button" class="p-overlay__close" data-close aria-label="Close product details">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </header>
+      <div class="p-overlay__body" id="productOverlayBody">
+        <!-- populated dynamically -->
+      </div>
+      <footer class="p-overlay__footer">
+        <a class="btn btn-blue" href="contact.html#enquiry">Send Enquiry <i class="fa-solid fa-arrow-right"></i></a>
+        <button type="button" class="btn btn-white" data-close>Close</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- =========================================
+       PRODUCT DATA (9 categories, full details)
+       ========================================= -->
+  <script>
+    const PRODUCT_DATA = {
+      "gfrp-rebar": {
+        title: "GFRP Rebar",
+        spec: "6, 8, 10, 12, 16 & 20 mm Dia",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTK9_CSg3gZTsKpI_pI3nYFCVdxexLRsZatPhBbokQprg&s=10",
+        description: "Glass Fibre Reinforced Polymer (GFRP) reinforcement bars — a corrosion-resistant alternative to steel reinforcement in concrete construction where the design permits.",
+        specs: [
+          "Available diameters: 6 mm, 8 mm, 10 mm, 12 mm, 16 mm and 20 mm",
+          "Polymer matrix with glass fibre reinforcement",
+          "Non-metallic reinforcement for concrete elements"
+        ],
+        features: [
+          "Corrosion-resistant in aggressive and moisture-prone environments",
+          "Lightweight compared to conventional steel reinforcement",
+          "Non-magnetic and generally non-conductive",
+          "Low maintenance — no rust-related painting required"
+        ],
+        applications: [
+          "Concrete reinforcement in coastal and corrosion-prone locations",
+          "Water and wastewater treatment structures",
+          "Chemical and industrial plant civil works",
+          "Infrastructure projects requiring non-metallic reinforcement"
+        ]
+      },
+      "puf-panels": {
+        title: "PUF Panels",
+        spec: "Various Thickness &amp; Sizes",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ26gj33ek7IF-kqUOYpm-5LEneONFvKVQQ3q6vajospEtolCp3ULJUgQkd&s=10",
+        description: "Polyurethane Foam (PUF) insulated sandwich panels for thermal insulation, roofing and wall applications in industrial, commercial and temperature-controlled buildings.",
+        specs: [
+          "Various panel thickness options",
+          "Multiple panel sizes and lengths",
+          "Roof and wall panel configurations"
+        ],
+        features: [
+          "High thermal insulation performance",
+          "Lightweight and quick to install",
+          "Pre-finished surface for roofing and cladding",
+          "Suitable for controlled-environment structures"
+        ],
+        applications: [
+          "Industrial and commercial building roofing and walls",
+          "Cold storage and temperature-controlled facilities",
+          "Warehouses and factory sheds",
+          "Pre-engineered building envelopes"
+        ]
+      },
+      "aerocon-panels": {
+        title: "Aerocon Panels",
+        spec: "Various Sizes",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5-17Ov2oZlKckeqP8dr8Md2OyqCSlNgpTiGlnwmvNGQ&s=10",
+        description: "Autoclaved aerated concrete (AAC) panel systems for lightweight partition and wall construction in residential, commercial and industrial buildings.",
+        specs: [
+          "Multiple panel thickness options",
+          "Various lengths and widths",
+          "Standard and customized panel sizes"
+        ],
+        features: [
+          "Lightweight and easy to handle",
+          "Good thermal and acoustic insulation",
+          "Faster installation than traditional masonry",
+          "Reduces dead load on structures"
+        ],
+        applications: [
+          "Internal and external partition walls",
+          "Commercial and industrial building partitions",
+          "Residential wall construction",
+          "Mezzanine and floor slab applications where suitable"
+        ]
+      },
+      "porta-cabins": {
+        title: "Porta Cabins",
+        spec: "Customized Sizes",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGfoh1yYuPrXL54DJmRf4aB7B6vfu3fIJEWh3OIsx-AA&s=10",
+        description: "Customized portable cabin solutions for site offices, security posts, accommodation and temporary workspace needs.",
+        specs: [
+          "Customized sizes and configurations",
+          "Single and multi-room layouts",
+          "MS frame with insulated panel cladding"
+        ],
+        features: [
+          "Portable and relocatable",
+          "Quick to install and commission",
+          "Customizable layout and finishes",
+          "Suitable for temporary and semi-permanent use"
+        ],
+        applications: [
+          "Construction site offices",
+          "Security and guard cabins",
+          "Portable accommodation units",
+          "Temporary workspace and storage"
+        ]
+      },
+      "roofing-sheets": {
+        title: "Roofing Sheets",
+        spec: "UPVC, Cement Sheets, Stone Coated Sheets, etc.",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdIHajjFAW4ZoSr4WBGAn9jqKW_2-1yUmUjlvmQt_dvg&s=10",
+        description: "A range of roofing sheet options — UPVC, cement sheets and stone-coated sheets — for industrial, commercial and residential roofing applications.",
+        specs: [
+          "UPVC roofing sheets",
+          "Cement roofing sheets",
+          "Stone-coated roofing sheets",
+          "Various profiles and thicknesses available on enquiry"
+        ],
+        features: [
+          "Wide choice of materials and finishes",
+          "Weather-resistant roofing options",
+          "Suitable for pitched and industrial roofing",
+          "Available in multiple colours and profiles (as supplied)"
+        ],
+        applications: [
+          "Industrial sheds and factory roofing",
+          "Commercial building roofs",
+          "Residential roofing",
+          "Canopies and covered walkways"
+        ]
+      },
+      "aac-blocks": {
+        title: "AAC Blocks",
+        spec: "All Sizes",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHgJBdSOiyLrcP5-cTdCQXnLcaOX-LYYqipq2q7ZmJMQ&s=10",
+        description: "Autoclaved Aerated Concrete (AAC) blocks — lightweight masonry units for wall construction in residential, commercial and industrial buildings.",
+        specs: [
+          "All standard block sizes",
+          "Multiple thickness options",
+          "Customized sizes available on enquiry"
+        ],
+        features: [
+          "Lightweight compared to traditional bricks",
+          "Good thermal insulation",
+          "Sound absorption properties",
+          "Faster masonry work with larger block sizes"
+        ],
+        applications: [
+          "Internal and external wall construction",
+          "Residential building walls",
+          "Commercial and industrial walls",
+          "Partition and infill walls"
+        ]
+      },
+      "adhesives": {
+        title: "Adhesives &amp; Admixtures",
+        spec: "Construction Grade",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRU7Vo_ccO9hbgBN1vfiF6gqmgAIbIGvODdaH-9PiC1ig&s=10",
+        description: "Construction-grade adhesives and concrete admixtures for bonding, tile fixing and improved concrete performance.",
+        specs: [
+          "Construction-grade adhesive formulations",
+          "Concrete admixtures",
+          "Tile, block and general-purpose adhesives available on enquiry"
+        ],
+        features: [
+          "Improved bonding strength",
+          "Suitable for a range of construction substrates",
+          "Consistent mix and application",
+          "Available in construction-grade packaging"
+        ],
+        applications: [
+          "Tile and block fixing",
+          "Concrete mixing and admixture dosing",
+          "Bonding and repair applications",
+          "General civil construction uses"
+        ]
+      },
+      "dry-mortar": {
+        title: "Dry Mortar &amp; Premix Plaster",
+        spec: "Various Types",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQY5f1_UOpT7pZwsclv94FVMZpiN_6OThbRPb16RwWp8g&s=10",
+        description: "Ready-to-use dry mortar and premix plaster solutions for wall plastering and construction finishing applications.",
+        specs: [
+          "Various mortar and plaster types",
+          "Ready-to-mix formulations",
+          "Available in standard packaging on enquiry"
+        ],
+        features: [
+          "Consistent mix quality",
+          "Reduces on-site mixing effort",
+          "Suitable for manual and machine application",
+          "Uniform finish and workability"
+        ],
+        applications: [
+          "Internal and external wall plastering",
+          "Ceiling plastering",
+          "Block and brick wall finishing",
+          "Residential and commercial construction"
+        ]
+      },
+      "interior-materials": {
+        title: "Interior Design Materials",
+        spec: "Various Products",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRc630pBZlFgmAorn_puPFrHBxdQ23OxpR5Qyselb619Q&s=10",
+        description: "Decorative and functional interior finishing materials for walls, ceilings and surfaces in residential and commercial interiors.",
+        specs: [
+          "Wall and ceiling materials",
+          "Decorative interior finishes",
+          "Various product types available on enquiry"
+        ],
+        features: [
+          "Wide range of finishes and textures",
+          "Suitable for modern interior applications",
+          "Easy to install and maintain",
+          "Available in multiple designs"
+        ],
+        applications: [
+          "Residential interior finishing",
+          "Commercial office and retail interiors",
+          "Wall and ceiling decoration",
+          "Surface finishing solutions"
+        ]
+      }
+    };
+
+    (function () {
+      const overlay   = document.getElementById('productOverlay');
+      const titleEl   = document.getElementById('productOverlayTitle');
+      const specEl    = document.getElementById('productOverlaySpec');
+      const bodyEl    = document.getElementById('productOverlayBody');
+      const openBtns  = document.querySelectorAll('[data-product]');
+      const closeEls  = overlay.querySelectorAll('[data-close]');
+      let lastFocused = null;
+
+      function renderList(items) {
+        return '<ul>' + items.map(item =>
+          `<li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>${item}</span></li>`
+        ).join('') + '</ul>';
+      }
+
+      function openOverlay(key) {
+        const data = PRODUCT_DATA[key];
+        if (!data) return;
+
+        titleEl.textContent = data.title;
+        specEl.innerHTML = data.spec;
+
+        bodyEl.innerHTML = `
+          <img class="p-overlay__img" src="${data.image}" alt="${data.title}" loading="lazy">
+          <div class="p-overlay__section">
+            <h4>Product Description</h4>
+            <p>${data.description}</p>
+          </div>
+          <div class="p-overlay__section">
+            <h4>Available Specifications &amp; Sizes</h4>
+            ${renderList(data.specs)}
+          </div>
+          <div class="p-overlay__section">
+            <h4>Key Features</h4>
+            ${renderList(data.features)}
+          </div>
+          <div class="p-overlay__section">
+            <h4>Applications &amp; Usage Areas</h4>
+            ${renderList(data.applications)}
+          </div>
+        `;
+
+        lastFocused = document.activeElement;
+        overlay.classList.add('is-open');
+        overlay.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('p-lock');
+
+        const closeBtn = overlay.querySelector('.p-overlay__close');
+        if (closeBtn) closeBtn.focus();
+
+        bodyEl.scrollTop = 0;
+      }
+
+      function closeOverlay() {
+        overlay.classList.remove('is-open');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('p-lock');
+        if (lastFocused && typeof lastFocused.focus === 'function') {
+          lastFocused.focus();
+        }
+      }
+
+      openBtns.forEach(btn => {
+        btn.addEventListener('click', () => openOverlay(btn.dataset.product));
+      });
+
+      closeEls.forEach(el => {
+        el.addEventListener('click', closeOverlay);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.classList.contains('is-open')) {
+          closeOverlay();
+        }
+      });
+
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeOverlay();
+      });
+
+      overlay.addEventListener('keydown', (e) => {
+        if (e.key !== 'Tab') return;
+        const focusables = overlay.querySelectorAll('a[href], button:not([disabled])');
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last  = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault(); last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault(); first.focus();
+        }
+      });
+    })();
+  </script>
 
   <script src="../js/contact-form.js"></script>
   <script src="../components/header/header.js"></script>
