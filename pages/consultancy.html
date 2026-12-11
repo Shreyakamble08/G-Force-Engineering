@@ -5,18 +5,350 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Project Management &amp; Consultancy | G-FORCE – Shirsath Engineering Services Pvt. Ltd.</title>
-  <meta name="description" content="Planning, BOQs, rate analysis, quantity surveying, tender and survey support.">
+  <meta name="description" content="Project planning, DPR, BOQ, estimation, engineering coordination, construction management, site supervision, cost control and PMC services from G-FORCE GROUP.">
   <link rel="icon" href="../assets/images/logo/logo-mark.png">
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,700;0,800;1,800&display=swap">
+
+  <!-- Google Fonts: Website Typography (matches homepage) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Allerta+Stencil&family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fjalla+One&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <style type="text/tailwindcss">@theme { --color-navy: #0b2a55; --color-brand: #1766c2; }</style>
+
+  <style type="text/tailwindcss">
+    @theme {
+      --color-navy: #0b2a55;
+      --color-brand: #1766c2;
+    }
+  </style>
+
+  <!-- Website CSS -->
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/animations.css">
   <link rel="stylesheet" href="../css/responsive.css">
   <link rel="stylesheet" href="../components/header/header.css">
   <link rel="stylesheet" href="../components/footer/footer.css">
+
+  <!-- =========================================
+       GLOBAL TYPOGRAPHY (matches homepage)
+       ========================================= -->
+  <style>
+    html, body, body * {
+      font-family: 'Fira Sans', sans-serif;
+    }
+    .brand-name,
+    #site-header .brand-name {
+      font-family: 'Allerta Stencil', sans-serif !important;
+      font-weight: 400;
+    }
+    .hero h1,
+    .hero h1 .hero-heading,
+    .hero-heading {
+      font-family: 'Fjalla One', sans-serif !important;
+      font-weight: 400;
+    }
+    .hero h1 .hero-brand,
+    .hero-brand {
+      font-family: 'Allerta Stencil', sans-serif !important;
+      font-weight: 900 !important;
+      font-style: italic !important;
+    }
+    i[class^="fa-"], i[class*=" fa-"] {
+      font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands" !important;
+    }
+    i.fa-brands {
+      font-family: "Font Awesome 6 Brands" !important;
+    }
+  </style>
+
+  <!-- =========================================
+       CONSULTANCY CARD + OVERLAY STYLES
+       ========================================= -->
+  <style>
+    .c-card {
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .c-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px -12px rgba(11, 42, 85, .25);
+      border-color: #bfdbfe;
+    }
+    .c-card__media {
+      position: relative;
+      height: 9rem;
+      overflow: hidden;
+      background: #f1f5f9;
+    }
+    .c-card__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .c-card:hover .c-card__media img {
+      transform: scale(1.06);
+    }
+    .c-card__media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11, 35, 69, .55), transparent 60%);
+    }
+    .c-card__icon {
+      position: absolute;
+      left: .75rem;
+      bottom: .75rem;
+      z-index: 2;
+      width: 2.35rem;
+      height: 2.35rem;
+      display: grid;
+      place-items: center;
+      background: #fff;
+      color: #2563eb;
+      border-radius: .5rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, .15);
+      font-size: .9rem;
+    }
+    .c-card__body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 1rem;
+    }
+    .c-card__title {
+      font-weight: 700;
+      color: #0B2345;
+      font-size: .92rem;
+      line-height: 1.35;
+      margin-bottom: .4rem;
+    }
+    .c-card__desc {
+      font-size: .8rem;
+      line-height: 1.55;
+      color: #64748b;
+      flex: 1;
+    }
+    .c-card__btn {
+      margin-top: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      width: 100%;
+      padding: .55rem .85rem;
+      background: #0B2345;
+      color: #fff;
+      font-size: .75rem;
+      font-weight: 600;
+      border-radius: .4rem;
+      border: none;
+      cursor: pointer;
+      transition: background .2s ease;
+    }
+    .c-card__btn:hover,
+    .c-card__btn:focus-visible {
+      background: #2563eb;
+      outline: none;
+    }
+    .c-card__btn i {
+      font-size: .65rem;
+      transition: transform .2s ease;
+    }
+    .c-card__btn:hover i {
+      transform: translateX(3px);
+    }
+
+    .c-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .c-overlay.is-open {
+      display: flex;
+    }
+    .c-overlay__backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(7, 23, 43, .72);
+      backdrop-filter: blur(3px);
+      opacity: 0;
+      transition: opacity .25s ease;
+    }
+    .c-overlay.is-open .c-overlay__backdrop {
+      opacity: 1;
+    }
+    .c-overlay__panel {
+      position: relative;
+      z-index: 2;
+      background: #fff;
+      width: 100%;
+      max-width: 700px;
+      max-height: min(90vh, 780px);
+      border-radius: 1rem;
+      box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .45);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(14px) scale(.98);
+      opacity: 0;
+      transition: transform .28s cubic-bezier(.22, .8, .3, 1), opacity .22s ease;
+    }
+    .c-overlay.is-open .c-overlay__panel {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    .c-overlay__header {
+      position: relative;
+      padding: 1.15rem 3.2rem 1.05rem 1.25rem;
+      background: linear-gradient(135deg, #0B2345, #194B70);
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .c-overlay__header .c-overlay__eyebrow {
+      display: inline-block;
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #fcd34d;
+      margin-bottom: .35rem;
+    }
+    .c-overlay__header h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0;
+    }
+    .c-overlay__close {
+      position: absolute;
+      top: .85rem;
+      right: .85rem;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .35);
+      background: rgba(255, 255, 255, .1);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: .95rem;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .c-overlay__close:hover,
+    .c-overlay__close:focus-visible {
+      background: rgba(255, 255, 255, .25);
+      transform: rotate(90deg);
+      outline: none;
+    }
+    .c-overlay__body {
+      padding: 1.25rem;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+    }
+    .c-overlay__section {
+      margin-bottom: 1.1rem;
+    }
+    .c-overlay__section:last-child {
+      margin-bottom: 0;
+    }
+    .c-overlay__section h4 {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #2563eb;
+      margin-bottom: .5rem;
+    }
+    .c-overlay__section p {
+      font-size: .88rem;
+      line-height: 1.55;
+      color: #334155;
+      margin: 0;
+    }
+    .c-overlay__section ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: .4rem;
+    }
+    .c-overlay__section li {
+      display: flex;
+      align-items: flex-start;
+      gap: .55rem;
+      font-size: .85rem;
+      line-height: 1.45;
+      color: #334155;
+    }
+    .c-overlay__section li i {
+      color: #16a34a;
+      font-size: .65rem;
+      margin-top: .32rem;
+      flex-shrink: 0;
+    }
+    .c-overlay__footer {
+      padding: .85rem 1.25rem;
+      border-top: 1px solid #e2e8f0;
+      background: #f8fafc;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+    .c-overlay__footer .btn {
+      font-size: .78rem;
+      padding: .55rem .95rem;
+    }
+
+    body.c-lock {
+      overflow: hidden;
+    }
+
+    @media (max-width: 640px) {
+      .c-overlay {
+        padding: .5rem;
+      }
+      .c-overlay__panel {
+        max-height: 94vh;
+        border-radius: .75rem;
+      }
+      .c-overlay__header {
+        padding: .95rem 2.9rem .9rem 1rem;
+      }
+      .c-overlay__header h3 {
+        font-size: 1rem;
+      }
+      .c-overlay__body {
+        padding: 1rem;
+      }
+      .c-overlay__footer {
+        padding: .75rem 1rem;
+      }
+      .c-overlay__footer .btn {
+        flex: 1;
+        justify-content: center;
+      }
+    }
+  </style>
 </head>
 
 <body data-page="consultancy">
@@ -25,7 +357,9 @@
 
   <main id="main">
 
-    <!-- Hero Section -->
+    <!-- =========================================
+         HERO (preserved)
+         ========================================= -->
     <section class="page-hero">
       <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcResgXXkJ5UMuPvVhocrJMQNm2_5zjzYO1lllCQxTcgrQ&s"
         alt="" class="drift">
@@ -35,12 +369,13 @@
           <a href="../index.html">Home</a> / Consultancy
         </nav>
 
-        <h1 class="text-3xl md:text-5xl font-extrabold max-w-2xl leading-tight">
+        <!-- Fjalla One hero heading -->
+        <h1 class="hero-heading text-3xl md:text-5xl max-w-2xl leading-tight">
           Project Management &amp; Consultancy
         </h1>
 
         <p class="mt-3 max-w-xl text-blue-100">
-          Clear planning, quantities and documents before and during execution.
+          Professional planning, engineering coordination, construction management and project delivery support.
         </p>
 
         <div class="mt-5 flex flex-wrap gap-3">
@@ -54,105 +389,238 @@
       </div>
     </section>
 
-    <section class="py-7 md:py-9 bg-[#f4f7fb]">
+    <!-- =========================================
+         12 MAIN CONSULTANCY CARDS
+         ========================================= -->
+    <section id="consultancy-services" class="py-10 md:py-12 diagonal-bg">
       <div class="wrap">
-
-        <div class="mb-5" data-reveal>
-          <p class="eyebrow eyebrow-lines">What We Offer</p>
-          <h2 class="title mt-1">Project Management &amp; Consultancy Services</h2>
-          <p class="text-xs text-slate-600 mt-2 max-w-2xl">
-            Technical planning, documentation and professional support throughout the project lifecycle.
+        <div class="mb-7 flex flex-col gap-3 border-b border-slate-200 pb-5 md:flex-row md:items-end md:justify-between"
+          data-reveal>
+          <div>
+            <p class="eyebrow eyebrow-lines">G-FORCE GROUP</p>
+            <h2 class="title mt-2">PROJECT MANAGEMENT &amp; CONSULTANCY SERVICES</h2>
+            <p class="mt-2 text-sm font-semibold text-brand">
+              Professional Planning, Engineering Coordination, Construction Management &amp; Project Delivery Support.
+            </p>
+          </div>
+          <p class="max-w-sm text-sm leading-6 text-slate-600">
+            Twelve core consultancy service categories covering the full project lifecycle.
+            Select a card to view the complete scope.
           </p>
         </div>
 
-        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3" data-stagger>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" data-stagger>
 
-          <article
-            class="flex items-start gap-3 bg-white border border-slate-200 rounded-lg p-4 hover:border-blue-300 transition">
-            <span class="text-[11px] font-bold text-blue-400 mt-1">01</span>
-            <span class="w-9 h-9 shrink-0 rounded-md bg-blue-50 text-[#174b78] flex items-center justify-center">
-              <i class="fa-solid fa-calculator"></i>
-            </span>
-            <div>
-              <h3 class="text-sm font-bold text-[#102b4b]">BOQ &amp; Estimation</h3>
-              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Quantity take-offs, cost estimates and BOQ
-                preparation.</p>
+          <!-- 01 Project Planning & Feasibility Study -->
+          <article class="c-card">
+            <div class="c-card__media">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcResgXXkJ5UMuPvVhocrJMQNm2_5zjzYO1lllCQxTcgrQ&s"
+                alt="Project planning and feasibility study" loading="lazy">
+              <span class="c-card__icon"><i class="fa-solid fa-clipboard-list"></i></span>
+            </div>
+            <div class="c-card__body">
+              <h3 class="c-card__title">Project Planning &amp; Feasibility Study</h3>
+              <p class="c-card__desc">Feasibility, scope definition, WBS and implementation planning for your project.</p>
+              <button type="button" class="c-card__btn" data-service="planning">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
             </div>
           </article>
 
-          <article
-            class="flex items-start gap-3 bg-white border border-slate-200 rounded-lg p-4 hover:border-blue-300 transition">
-            <span class="text-[11px] font-bold text-blue-400 mt-1">02</span>
-            <span class="w-9 h-9 shrink-0 rounded-md bg-blue-50 text-[#174b78] flex items-center justify-center">
-              <i class="fa-solid fa-map-location-dot"></i>
-            </span>
-            <div>
-              <h3 class="text-sm font-bold text-[#102b4b]">Survey &amp; Mapping</h3>
-              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Site measurements, surveys and mapping for
-                planning.</p>
+          <!-- 02 DPR, Estimation & BOQ -->
+          <article class="c-card">
+            <div class="c-card__media">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPrZ08hHG5gFyTxKt--LVlM69poPs5Ia2MgOeEp6z8cA&s=10"
+                alt="DPR, estimation and BOQ preparation" loading="lazy">
+              <span class="c-card__icon"><i class="fa-solid fa-calculator"></i></span>
+            </div>
+            <div class="c-card__body">
+              <h3 class="c-card__title">DPR, Estimation &amp; BOQ Preparation</h3>
+              <p class="c-card__desc">Detailed project reports, cost estimates, BOQs, rate analysis and budget planning.</p>
+              <button type="button" class="c-card__btn" data-service="dpr">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
             </div>
           </article>
 
-          <article
-            class="flex items-start gap-3 bg-white border border-slate-200 rounded-lg p-4 hover:border-blue-300 transition">
-            <span class="text-[11px] font-bold text-blue-400 mt-1">03</span>
-            <span class="w-9 h-9 shrink-0 rounded-md bg-blue-50 text-[#174b78] flex items-center justify-center">
-              <i class="fa-solid fa-file-signature"></i>
-            </span>
-            <div>
-              <h3 class="text-sm font-bold text-[#102b4b]">Tender Documentation</h3>
-              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Tender preparation, specifications and project
-                records.</p>
+          <!-- 03 Architectural & Structural Consultancy -->
+          <article class="c-card">
+            <div class="c-card__media">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdIHajjFAW4ZoSr4WBGAn9jqKW_2-1yUmUjlvmQt_dvg&s=10"
+                alt="Architectural and structural consultancy" loading="lazy">
+              <span class="c-card__icon"><i class="fa-solid fa-compass-drafting"></i></span>
+            </div>
+            <div class="c-card__body">
+              <h3 class="c-card__title">Architectural &amp; Structural Consultancy</h3>
+              <p class="c-card__desc">Coordination of architectural, structural, MEP and working drawings.</p>
+              <button type="button" class="c-card__btn" data-service="arch-struct">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
             </div>
           </article>
 
-          <article
-            class="flex items-start gap-3 bg-white border border-slate-200 rounded-lg p-4 hover:border-blue-300 transition">
-            <span class="text-[11px] font-bold text-blue-400 mt-1">04</span>
-            <span class="w-9 h-9 shrink-0 rounded-md bg-blue-50 text-[#174b78] flex items-center justify-center">
-              <i class="fa-solid fa-diagram-project"></i>
-            </span>
-            <div>
-              <h3 class="text-sm font-bold text-[#102b4b]">Project Management</h3>
-              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Planning, scheduling and project progress
-                coordination.</p>
+          <!-- 04 Construction Project Management -->
+          <article class="c-card">
+            <div class="c-card__media">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGfoh1yYuPrXL54DJmRf4aB7B6vfu3fIJEWh3OIsx-AA&s=10"
+                alt="Construction project management" loading="lazy">
+              <span class="c-card__icon"><i class="fa-solid fa-helmet-safety"></i></span>
+            </div>
+            <div class="c-card__body">
+              <h3 class="c-card__title">Construction Project Management</h3>
+              <p class="c-card__desc">Site mobilisation, contractor coordination, sequencing and schedule follow-up.</p>
+              <button type="button" class="c-card__btn" data-service="construction-pm">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
             </div>
           </article>
 
-          <article
-            class="flex items-start gap-3 bg-white border border-slate-200 rounded-lg p-4 hover:border-blue-300 transition">
-            <span class="text-[11px] font-bold text-blue-400 mt-1">05</span>
-            <span class="w-9 h-9 shrink-0 rounded-md bg-blue-50 text-[#174b78] flex items-center justify-center">
-              <i class="fa-solid fa-helmet-safety"></i>
-            </span>
-            <div>
-              <h3 class="text-sm font-bold text-[#102b4b]">Construction Supervision</h3>
-              <p class="text-xs text-slate-500 mt-1 leading-relaxed">Site monitoring, workmanship and execution quality
-                checks.</p>
+          <!-- 05 Residential & Commercial Projects -->
+          <article class="c-card">
+            <div class="c-card__media">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_e1SEFU1zORLZjk5NuI40pzJwuLnHkudB2J61wdITUA&s=10"
+                alt="Residential and commercial projects" loading="lazy">
+              <span class="c-card__icon"><i class="fa-solid fa-building"></i></span>
+            </div>
+            <div class="c-card__body">
+              <h3 class="c-card__title">Residential &amp; Commercial Projects</h3>
+              <p class="c-card__desc">Management and coordination for residential, commercial and hospitality projects.</p>
+              <button type="button" class="c-card__btn" data-service="resi-comm">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 06 Industrial & Infrastructure Projects -->
+          <article class="c-card">
+            <div class="c-card__media">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRibsNjBvnTT_jCEVDyewGtPzD_z5vh7b_6fVfbjp2DcA&s=10"
+                alt="Industrial and infrastructure projects" loading="lazy">
+              <span class="c-card__icon"><i class="fa-solid fa-industry"></i></span>
+            </div>
+            <div class="c-card__body">
+              <h3 class="c-card__title">Industrial &amp; Infrastructure Projects</h3>
+              <p class="c-card__desc">Factory, warehouse, cold storage, solar and civil infrastructure coordination.</p>
+              <button type="button" class="c-card__btn" data-service="industrial-infra">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 07 PEB Shed & Factory Projects -->
+          <article class="c-card">
+            <div class="c-card__media">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ26gj33ek7IF-kqUOYpm-5LEneONFvKVQQ3q6vajospEtolCp3ULJUgQkd&s=10"
+                alt="PEB shed and factory projects" loading="lazy">
+              <span class="c-card__icon"><i class="fa-solid fa-warehouse"></i></span>
+            </div>
+            <div class="c-card__body">
+              <h3 class="c-card__title">PEB Shed &amp; Factory Projects</h3>
+              <p class="c-card__desc">Design coordination and project management for PEB sheds and factory buildings.</p>
+              <button type="button" class="c-card__btn" data-service="peb">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 08 Site Supervision & Quality Control -->
+          <article class="c-card">
+            <div class="c-card__media">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS5-17Ov2oZlKckeqP8dr8Md2OyqCSlNgpTiGlnwmvNGQ&s=10"
+                alt="Site supervision and quality control" loading="lazy">
+              <span class="c-card__icon"><i class="fa-solid fa-shield-halved"></i></span>
+            </div>
+            <div class="c-card__body">
+              <h3 class="c-card__title">Site Supervision &amp; Quality Control</h3>
+              <p class="c-card__desc">QA/QC planning, inspection, ITP coordination and technical issue resolution.</p>
+              <button type="button" class="c-card__btn" data-service="quality">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 09 Contractor & Material Management -->
+          <article class="c-card">
+            <div class="c-card__media">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQZLC-W1J4F6mAYFueF_MZK60k9JuptzBQVlSF2iBMZ0g&s=10"
+                alt="Contractor and material management" loading="lazy">
+              <span class="c-card__icon"><i class="fa-solid fa-boxes-stacked"></i></span>
+            </div>
+            <div class="c-card__body">
+              <h3 class="c-card__title">Contractor &amp; Material Management</h3>
+              <p class="c-card__desc">Procurement planning, vendor coordination and contract administration support.</p>
+              <button type="button" class="c-card__btn" data-service="procurement">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 10 Billing & Cost Control -->
+          <article class="c-card">
+            <div class="c-card__media">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRU7Vo_ccO9hbgBN1vfiF6gqmgAIbIGvODdaH-9PiC1ig&s=10"
+                alt="Billing and cost control" loading="lazy">
+              <span class="c-card__icon"><i class="fa-solid fa-receipt"></i></span>
+            </div>
+            <div class="c-card__body">
+              <h3 class="c-card__title">Billing &amp; Cost Control</h3>
+              <p class="c-card__desc">Measurement books, RA bills, variation tracking and cost monitoring.</p>
+              <button type="button" class="c-card__btn" data-service="billing">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 11 Turnkey Project Management -->
+          <article class="c-card">
+            <div class="c-card__media">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRc630pBZlFgmAorn_puPFrHBxdQ23OxpR5Qyselb619Q&s=10"
+                alt="Turnkey project management" loading="lazy">
+              <span class="c-card__icon"><i class="fa-solid fa-key"></i></span>
+            </div>
+            <div class="c-card__body">
+              <h3 class="c-card__title">Turnkey Project Management</h3>
+              <p class="c-card__desc">End-to-end management from planning through handover for turnkey projects.</p>
+              <button type="button" class="c-card__btn" data-service="turnkey-pm">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 12 Project Monitoring & Execution -->
+          <article class="c-card">
+            <div class="c-card__media">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRc630pBZlFgmAorn_puPFrHBxdQ23OxpR5Qyselb619Q&s=10"
+                alt="Project monitoring and execution" loading="lazy">
+              <span class="c-card__icon"><i class="fa-solid fa-chart-line"></i></span>
+            </div>
+            <div class="c-card__body">
+              <h3 class="c-card__title">Project Monitoring &amp; Execution</h3>
+              <p class="c-card__desc">Progress tracking, reviews, close-out and defect-liability follow-up.</p>
+              <button type="button" class="c-card__btn" data-service="monitoring">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
             </div>
           </article>
 
         </div>
-
       </div>
     </section>
 
-    <!-- Project Overview Section -->
+    <!-- =========================================
+         PROJECT OVERVIEW (preserved)
+         ========================================= -->
     <section class="py-9 md:py-8 bg-white">
       <div class="wrap">
         <div class="grid lg:grid-cols-[1.05fr_0.95fr] gap-7 lg:gap-10 items-center">
 
-          <!-- LEFT: IMAGE + PROJECT SNAPSHOT -->
           <div class="relative" data-reveal="left">
             <div class="zoom rounded-xl overflow-hidden shadow-lg">
-              <img
-                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPrZ08hHG5gFyTxKt--LVlM69poPs5Ia2MgOeEp6z8cA&s=10"
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSPrZ08hHG5gFyTxKt--LVlM69poPs5Ia2MgOeEp6z8cA&s=10"
                 alt="Engineering drawings and project planning" class="split-media" loading="lazy">
             </div>
 
-            <!-- Floating project information -->
-            <div
-              class="absolute bottom-3 left-3 right-3 sm:right-auto sm:w-[290px] bg-white/95 backdrop-blur-sm rounded-lg shadow-lg p-4">
+            <div class="absolute bottom-3 left-3 right-3 sm:right-auto sm:w-[290px] bg-white/95 backdrop-blur-sm rounded-lg shadow-lg p-4">
               <p class="text-[10px] font-bold uppercase tracking-widest text-blue-700">
                 Sample Project Snapshot
               </p>
@@ -169,7 +637,6 @@
             </div>
           </div>
 
-          <!-- RIGHT: OVERVIEW -->
           <div data-reveal>
             <p class="eyebrow eyebrow-lines">Project Consultancy</p>
 
@@ -189,9 +656,7 @@
               throughout the construction process.
             </p>
 
-            <!-- KEY FOCUS AREAS -->
             <div class="grid grid-cols-2 gap-x-5 gap-y-3 mt-5 border-t border-slate-200 pt-5">
-
               <div class="flex items-start gap-2">
                 <i class="fa-solid fa-ruler-combined text-blue-700 mt-1 text-sm"></i>
                 <div>
@@ -223,7 +688,6 @@
                   <p class="text-[11px] text-slate-500 mt-1">Execution and progress monitoring.</p>
                 </div>
               </div>
-
             </div>
 
             <a href="contact.html#enquiry" class="btn btn-primary mt-6 inline-flex items-center gap-2">
@@ -231,16 +695,264 @@
               <i class="fa-solid fa-arrow-right"></i>
             </a>
           </div>
-
         </div>
       </div>
     </section>
 
+    <!-- =========================================
+         PROJECTS WE MANAGE & COORDINATE (specialised sectors)
+         ========================================= -->
+    <section class="py-10 md:py-12 bg-[#f4f7fb]">
+      <div class="wrap">
+        <div class="mb-7 text-center" data-reveal>
+          <p class="eyebrow eyebrow-lines">Sectors</p>
+          <h2 class="title mt-2">PROJECTS WE MANAGE &amp; COORDINATE</h2>
+          <p class="mt-2 max-w-2xl mx-auto text-sm text-slate-600">
+            Consultancy support across a broad range of project types — residential, commercial,
+            industrial and infrastructure.
+          </p>
+        </div>
 
+        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3" data-stagger>
+          <li class="flex items-start gap-3 bg-white border border-slate-200 rounded-lg p-4 hover:border-blue-300 transition">
+            <span class="w-9 h-9 shrink-0 rounded-md bg-blue-50 text-[#174b78] flex items-center justify-center">
+              <i class="fa-solid fa-house"></i>
+            </span>
+            <span class="text-sm font-semibold text-[#102b4b]">Residential Building Projects</span>
+          </li>
 
+          <li class="flex items-start gap-3 bg-white border border-slate-200 rounded-lg p-4 hover:border-blue-300 transition">
+            <span class="w-9 h-9 shrink-0 rounded-md bg-blue-50 text-[#174b78] flex items-center justify-center">
+              <i class="fa-solid fa-building"></i>
+            </span>
+            <span class="text-sm font-semibold text-[#102b4b]">Commercial Building Projects</span>
+          </li>
+
+          <li class="flex items-start gap-3 bg-white border border-slate-200 rounded-lg p-4 hover:border-blue-300 transition">
+            <span class="w-9 h-9 shrink-0 rounded-md bg-blue-50 text-[#174b78] flex items-center justify-center">
+              <i class="fa-solid fa-industry"></i>
+            </span>
+            <span class="text-sm font-semibold text-[#102b4b]">Industrial Manufacturing Plants</span>
+          </li>
+
+          <li class="flex items-start gap-3 bg-white border border-slate-200 rounded-lg p-4 hover:border-blue-300 transition">
+            <span class="w-9 h-9 shrink-0 rounded-md bg-blue-50 text-[#174b78] flex items-center justify-center">
+              <i class="fa-solid fa-warehouse"></i>
+            </span>
+            <span class="text-sm font-semibold text-[#102b4b]">Factory Buildings &amp; PEB Sheds</span>
+          </li>
+
+          <li class="flex items-start gap-3 bg-white border border-slate-200 rounded-lg p-4 hover:border-blue-300 transition">
+            <span class="w-9 h-9 shrink-0 rounded-md bg-blue-50 text-[#174b78] flex items-center justify-center">
+              <i class="fa-solid fa-boxes-stacked"></i>
+            </span>
+            <span class="text-sm font-semibold text-[#102b4b]">Warehouses &amp; Industrial Facilities</span>
+          </li>
+
+          <li class="flex items-start gap-3 bg-white border border-slate-200 rounded-lg p-4 hover:border-blue-300 transition">
+            <span class="w-9 h-9 shrink-0 rounded-md bg-blue-50 text-[#174b78] flex items-center justify-center">
+              <i class="fa-solid fa-snowflake"></i>
+            </span>
+            <span class="text-sm font-semibold text-[#102b4b]">Cold Storage &amp; PUF Panel Projects</span>
+          </li>
+
+          <li class="flex items-start gap-3 bg-white border border-slate-200 rounded-lg p-4 hover:border-blue-300 transition">
+            <span class="w-9 h-9 shrink-0 rounded-md bg-blue-50 text-[#174b78] flex items-center justify-center">
+              <i class="fa-solid fa-solar-panel"></i>
+            </span>
+            <span class="text-sm font-semibold text-[#102b4b]">Solar Power &amp; Renewable Energy Projects</span>
+          </li>
+
+          <li class="flex items-start gap-3 bg-white border border-slate-200 rounded-lg p-4 hover:border-blue-300 transition">
+            <span class="w-9 h-9 shrink-0 rounded-md bg-blue-50 text-[#174b78] flex items-center justify-center">
+              <i class="fa-solid fa-cubes"></i>
+            </span>
+            <span class="text-sm font-semibold text-[#102b4b]">Precast Cement Manufacturing Projects</span>
+          </li>
+
+          <li class="flex items-start gap-3 bg-white border border-slate-200 rounded-lg p-4 hover:border-blue-300 transition">
+            <span class="w-9 h-9 shrink-0 rounded-md bg-blue-50 text-[#174b78] flex items-center justify-center">
+              <i class="fa-solid fa-layer-group"></i>
+            </span>
+            <span class="text-sm font-semibold text-[#102b4b]">GFRP Manufacturing Projects</span>
+          </li>
+
+          <li class="flex items-start gap-3 bg-white border border-slate-200 rounded-lg p-4 hover:border-blue-300 transition">
+            <span class="w-9 h-9 shrink-0 rounded-md bg-blue-50 text-[#174b78] flex items-center justify-center">
+              <i class="fa-solid fa-hotel"></i>
+            </span>
+            <span class="text-sm font-semibold text-[#102b4b]">Hospitality &amp; Resort Projects</span>
+          </li>
+
+          <li class="flex items-start gap-3 bg-white border border-slate-200 rounded-lg p-4 hover:border-blue-300 transition">
+            <span class="w-9 h-9 shrink-0 rounded-md bg-blue-50 text-[#174b78] flex items-center justify-center">
+              <i class="fa-solid fa-road"></i>
+            </span>
+            <span class="text-sm font-semibold text-[#102b4b]">Road &amp; Infrastructure Projects</span>
+          </li>
+
+          <li class="flex items-start gap-3 bg-white border border-slate-200 rounded-lg p-4 hover:border-blue-300 transition">
+            <span class="w-9 h-9 shrink-0 rounded-md bg-blue-50 text-[#174b78] flex items-center justify-center">
+              <i class="fa-solid fa-water"></i>
+            </span>
+            <span class="text-sm font-semibold text-[#102b4b]">Drainage &amp; Civil Infrastructure Projects</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =========================================
+         OUR PROJECT MANAGEMENT APPROACH (timeline)
+         ========================================= -->
+    <section class="py-10 md:py-12 bg-white">
+      <div class="wrap">
+        <div class="mb-7 text-center" data-reveal>
+          <p class="eyebrow eyebrow-lines">Approach</p>
+          <h2 class="title mt-2">OUR PROJECT MANAGEMENT APPROACH</h2>
+          <p class="mt-2 max-w-2xl mx-auto text-sm text-slate-600">
+            A general methodology that can be adapted to the specific needs of each project.
+          </p>
+        </div>
+
+        <ol class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 xl:grid-cols-8" data-stagger>
+          <li class="relative border border-slate-200 rounded-lg p-4 bg-[#f8fafc]">
+            <span class="text-[11px] font-bold tracking-widest text-blue-600">01</span>
+            <h3 class="text-sm font-bold text-[#102b4b] mt-2">Understanding</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Project understanding &amp; initial assessment.</p>
+          </li>
+
+          <li class="relative border border-slate-200 rounded-lg p-4 bg-[#f8fafc]">
+            <span class="text-[11px] font-bold tracking-widest text-blue-600">02</span>
+            <h3 class="text-sm font-bold text-[#102b4b] mt-2">Feasibility</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Feasibility study &amp; planning.</p>
+          </li>
+
+          <li class="relative border border-slate-200 rounded-lg p-4 bg-[#f8fafc]">
+            <span class="text-[11px] font-bold tracking-widest text-blue-600">03</span>
+            <h3 class="text-sm font-bold text-[#102b4b] mt-2">Design</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Design &amp; engineering coordination.</p>
+          </li>
+
+          <li class="relative border border-slate-200 rounded-lg p-4 bg-[#f8fafc]">
+            <span class="text-[11px] font-bold tracking-widest text-blue-600">04</span>
+            <h3 class="text-sm font-bold text-[#102b4b] mt-2">Estimating</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">DPR, estimation &amp; budgeting.</p>
+          </li>
+
+          <li class="relative border border-slate-200 rounded-lg p-4 bg-[#f8fafc]">
+            <span class="text-[11px] font-bold tracking-widest text-blue-600">05</span>
+            <h3 class="text-sm font-bold text-[#102b4b] mt-2">Procurement</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Procurement &amp; contractor coordination.</p>
+          </li>
+
+          <li class="relative border border-slate-200 rounded-lg p-4 bg-[#f8fafc]">
+            <span class="text-[11px] font-bold tracking-widest text-blue-600">06</span>
+            <h3 class="text-sm font-bold text-[#102b4b] mt-2">Execution</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Site execution &amp; supervision.</p>
+          </li>
+
+          <li class="relative border border-slate-200 rounded-lg p-4 bg-[#f8fafc]">
+            <span class="text-[11px] font-bold tracking-widest text-blue-600">07</span>
+            <h3 class="text-sm font-bold text-[#102b4b] mt-2">Monitoring</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Quality, safety &amp; progress monitoring.</p>
+          </li>
+
+          <li class="relative border border-slate-200 rounded-lg p-4 bg-[#f8fafc]">
+            <span class="text-[11px] font-bold tracking-widest text-blue-600">08</span>
+            <h3 class="text-sm font-bold text-[#102b4b] mt-2">Handover</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Project completion &amp; handover.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- =========================================
+         PMC ENGAGEMENT MODELS
+         ========================================= -->
+    <section class="py-10 md:py-12 bg-[#f4f7fb]">
+      <div class="wrap">
+        <div class="mb-7 text-center" data-reveal>
+          <p class="eyebrow eyebrow-lines">Engagement</p>
+          <h2 class="title mt-2">FLEXIBLE PROJECT MANAGEMENT ENGAGEMENT MODELS</h2>
+          <p class="mt-2 max-w-2xl mx-auto text-sm text-slate-600">
+            The scope of consultancy can be aligned with your project requirements — from full
+            end-to-end PMC to specific-stage or milestone-based engagements.
+          </p>
+        </div>
+
+        <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
+          <article class="bg-white border border-slate-200 rounded-lg p-4">
+            <span class="w-9 h-9 rounded-md bg-blue-50 text-[#174b78] flex items-center justify-center mb-3">
+              <i class="fa-solid fa-diagram-project"></i>
+            </span>
+            <h3 class="text-sm font-bold text-[#102b4b]">End-to-End PMC</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Full project management consultancy from start to close-out.</p>
+          </article>
+
+          <article class="bg-white border border-slate-200 rounded-lg p-4">
+            <span class="w-9 h-9 rounded-md bg-blue-50 text-[#174b78] flex items-center justify-center mb-3">
+              <i class="fa-solid fa-user-tie"></i>
+            </span>
+            <h3 class="text-sm font-bold text-[#102b4b]">Client-Side PMC</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Client-side project management and owner's representation.</p>
+          </article>
+
+          <article class="bg-white border border-slate-200 rounded-lg p-4">
+            <span class="w-9 h-9 rounded-md bg-blue-50 text-[#174b78] flex items-center justify-center mb-3">
+              <i class="fa-solid fa-people-group"></i>
+            </span>
+            <h3 class="text-sm font-bold text-[#102b4b]">Owner's Representation</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Representation of owner interests across the project lifecycle.</p>
+          </article>
+
+          <article class="bg-white border border-slate-200 rounded-lg p-4">
+            <span class="w-9 h-9 rounded-md bg-blue-50 text-[#174b78] flex items-center justify-center mb-3">
+              <i class="fa-solid fa-compass-drafting"></i>
+            </span>
+            <h3 class="text-sm font-bold text-[#102b4b]">Design &amp; Consultant Coordination</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Coordination between design and specialist consultants.</p>
+          </article>
+
+          <article class="bg-white border border-slate-200 rounded-lg p-4">
+            <span class="w-9 h-9 rounded-md bg-blue-50 text-[#174b78] flex items-center justify-center mb-3">
+              <i class="fa-solid fa-helmet-safety"></i>
+            </span>
+            <h3 class="text-sm font-bold text-[#102b4b]">Construction Supervision</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">On-site supervision and construction monitoring.</p>
+          </article>
+
+          <article class="bg-white border border-slate-200 rounded-lg p-4">
+            <span class="w-9 h-9 rounded-md bg-blue-50 text-[#174b78] flex items-center justify-center mb-3">
+              <i class="fa-solid fa-chart-line"></i>
+            </span>
+            <h3 class="text-sm font-bold text-[#102b4b]">Cost, Schedule &amp; Quality Monitoring</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Combined monitoring package for cost, schedule and quality.</p>
+          </article>
+
+          <article class="bg-white border border-slate-200 rounded-lg p-4">
+            <span class="w-9 h-9 rounded-md bg-blue-50 text-[#174b78] flex items-center justify-center mb-3">
+              <i class="fa-solid fa-layer-group"></i>
+            </span>
+            <h3 class="text-sm font-bold text-[#102b4b]">Specific-Stage Consultancy</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Consultancy scoped to a specific project stage.</p>
+          </article>
+
+          <article class="bg-white border border-slate-200 rounded-lg p-4">
+            <span class="w-9 h-9 rounded-md bg-blue-50 text-[#174b78] flex items-center justify-center mb-3">
+              <i class="fa-solid fa-flag-checkered"></i>
+            </span>
+            <h3 class="text-sm font-bold text-[#102b4b]">Milestone-Based Consultancy</h3>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Engagement structured around agreed project milestones.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         WORK PROCESS (preserved)
+         ========================================= -->
     <section class="py-7 md:py-9 bg-white">
       <div class="wrap">
-
         <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-2 mb-5" data-reveal>
           <div>
             <p class="eyebrow eyebrow-lines">Work Process</p>
@@ -252,56 +964,45 @@
         </div>
 
         <ol class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3" data-stagger>
-
           <li class="relative border border-slate-200 rounded-lg p-4 bg-[#f8fafc]">
             <span class="text-[11px] font-bold tracking-widest text-blue-600">01 / BRIEF</span>
             <h3 class="text-sm font-bold text-[#102b4b] mt-2">Understand</h3>
-            <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-              Review objectives, requirements and available documents.
-            </p>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Review objectives, requirements and available documents.</p>
           </li>
 
           <li class="relative border border-slate-200 rounded-lg p-4 bg-[#f8fafc]">
             <span class="text-[11px] font-bold tracking-widest text-blue-600">02 / SURVEY</span>
             <h3 class="text-sm font-bold text-[#102b4b] mt-2">Assess</h3>
-            <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-              Gather site measurements and relevant project information.
-            </p>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Gather site measurements and relevant project information.</p>
           </li>
 
           <li class="relative border border-slate-200 rounded-lg p-4 bg-[#f8fafc]">
             <span class="text-[11px] font-bold tracking-widest text-blue-600">03 / ANALYSE</span>
             <h3 class="text-sm font-bold text-[#102b4b] mt-2">Evaluate</h3>
-            <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-              Review quantities, specifications and estimated costs.
-            </p>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Review quantities, specifications and estimated costs.</p>
           </li>
 
           <li class="relative border border-slate-200 rounded-lg p-4 bg-[#f8fafc]">
             <span class="text-[11px] font-bold tracking-widest text-blue-600">04 / DOCUMENT</span>
             <h3 class="text-sm font-bold text-[#102b4b] mt-2">Prepare</h3>
-            <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-              Organise BOQs, estimates and tender documentation.
-            </p>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Organise BOQs, estimates and tender documentation.</p>
           </li>
 
           <li class="relative border border-slate-200 rounded-lg p-4 bg-[#f8fafc]">
             <span class="text-[11px] font-bold tracking-widest text-blue-600">05 / SUPPORT</span>
             <h3 class="text-sm font-bold text-[#102b4b] mt-2">Coordinate</h3>
-            <p class="text-xs text-slate-500 mt-1 leading-relaxed">
-              Provide coordination and execution-stage support.
-            </p>
+            <p class="text-xs text-slate-500 mt-1 leading-relaxed">Provide coordination and execution-stage support.</p>
           </li>
-
         </ol>
       </div>
     </section>
 
-    <!-- CTA Section -->
+    <!-- =========================================
+         CTA (preserved)
+         ========================================= -->
     <section class="py-6">
       <div class="wrap">
-        <div
-          class="relative overflow-hidden navy-bg rounded-[2rem] px-7 py-9 lg:px-12 flex flex-col xl:flex-row xl:items-center gap-6 shadow-xl"
+        <div class="relative overflow-hidden navy-bg rounded-[2rem] px-7 py-9 lg:px-12 flex flex-col xl:flex-row xl:items-center gap-6 shadow-xl"
           data-reveal>
           <img src="../assets/images/general/cta-skyline.jpg" alt=""
             class="absolute right-0 bottom-0 h-full w-2/3 object-cover opacity-40 [mask-image:linear-gradient(90deg,transparent,#000_40%)]"
@@ -310,17 +1011,447 @@
             <h2 class="text-2xl font-extrabold">Need Estimation or Planning Support?</h2>
             <p class="text-blue-100 mt-1">Share your drawings and scope.</p>
           </div>
-          <div class="relative flex flex-wrap gap-3"><a class="btn btn-white" href="contact.html#enquiry">Request
-              Consultation <i class="fa-solid fa-arrow-right"></i></a><a class="btn btn-blue"
-              href="tel:+919001947003"><i class="fa-solid fa-phone"></i> Call Now</a><a class="btn btn-wa"
-              href="https://wa.me/919001947003" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i>
-              WhatsApp Us</a></div>
+          <div class="relative flex flex-wrap gap-3">
+            <a class="btn btn-white" href="contact.html#enquiry">Request Consultation <i class="fa-solid fa-arrow-right"></i></a>
+            <a class="btn btn-blue" href="tel:+919001947003"><i class="fa-solid fa-phone"></i> Call Now</a>
+            <a class="btn btn-wa" href="https://wa.me/919001947003" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp Us</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer id="site-footer"></footer>
+
+  <!-- =========================================
+       SINGLE OVERLAY (populated by JS)
+       ========================================= -->
+  <div class="c-overlay" id="serviceOverlay" role="dialog" aria-modal="true" aria-labelledby="serviceOverlayTitle" aria-hidden="true">
+    <div class="c-overlay__backdrop" data-close></div>
+    <div class="c-overlay__panel" role="document">
+      <header class="c-overlay__header">
+        <span class="c-overlay__eyebrow">G-FORCE GROUP</span>
+        <h3 id="serviceOverlayTitle">Service Details</h3>
+        <button type="button" class="c-overlay__close" data-close aria-label="Close service details">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </header>
+      <div class="c-overlay__body" id="serviceOverlayBody"></div>
+      <footer class="c-overlay__footer">
+        <a class="btn btn-blue" href="contact.html#enquiry" data-close>Send Enquiry <i class="fa-solid fa-arrow-right"></i></a>
+        <button type="button" class="btn btn-white" data-close>Close</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- =========================================
+       12 SERVICE DATA (all 10 detailed catalogue categories mapped in)
+       ========================================= -->
+  <script>
+    const SERVICE_DATA = {
+      "planning": {
+        title: "Project Planning & Feasibility Study",
+        intro: "Structured planning and feasibility assessment to define scope, strategy and implementation approach before execution begins.",
+        groups: [
+          {
+            heading: "Project Planning & Management",
+            items: [
+              "Project feasibility study and preliminary assessment",
+              "Project scope definition and work breakdown structure (WBS)",
+              "Project execution strategy and implementation planning",
+              "Project scheduling, milestone planning and resource planning",
+              "Project coordination, monitoring and control",
+              "Progress tracking, review meetings and periodic progress reports",
+              "Time, cost and risk management"
+            ]
+          },
+          {
+            heading: "PMC Engagement Models",
+            items: [
+              "End-to-end project management consultancy",
+              "Client-side project management and owner's representation",
+              "Specific-stage or milestone-based consultancy"
+            ]
+          }
+        ]
+      },
+      "dpr": {
+        title: "DPR, Estimation & BOQ Preparation",
+        intro: "Detailed project reports, cost estimates, BOQs and budget planning to support tender preparation and informed decision-making.",
+        groups: [
+          {
+            heading: "DPR, Estimation, BOQ & Cost Control",
+            items: [
+              "Project feasibility and Detailed Project Report (DPR)",
+              "Preliminary and detailed cost estimates",
+              "Bill of Quantities (BOQ) preparation",
+              "Rate analysis and material quantity calculations",
+              "Project budget preparation and cost planning",
+              "Tender BOQ and bid document coordination",
+              "Cost monitoring, variation and extra-item tracking"
+            ]
+          },
+          {
+            heading: "PMC Engagement Models",
+            items: [
+              "Specific-stage or milestone-based consultancy",
+              "Cost, schedule and quality monitoring package"
+            ]
+          }
+        ]
+      },
+      "arch-struct": {
+        title: "Architectural & Structural Consultancy",
+        intro: "Coordination and review of architectural, structural, MEP and working drawings to support design integration across disciplines.",
+        groups: [
+          {
+            heading: "Architectural & Engineering Coordination",
+            items: [
+              "Architectural planning and drawing coordination",
+              "Structural design and drawing coordination",
+              "MEP (Mechanical, Electrical & Plumbing) coordination",
+              "Foundation and geotechnical design coordination",
+              "Industrial shed and PEB design coordination",
+              "Interior, exterior and services drawing coordination",
+              "Working drawing and shop drawing review"
+            ]
+          },
+          {
+            heading: "Specialised Project Sectors",
+            items: [
+              "Industrial manufacturing plant setup",
+              "Factory buildings, PEB sheds and warehouses",
+              "PUF panel and cold-storage projects"
+            ]
+          }
+        ]
+      },
+      "construction-pm": {
+        title: "Construction Project Management",
+        intro: "Site mobilisation, contractor coordination and schedule follow-up to keep construction activities aligned with the agreed plan.",
+        groups: [
+          {
+            heading: "Construction & Site Management",
+            items: [
+              "Residential, commercial and industrial project management",
+              "Factory, warehouse and infrastructure project coordination",
+              "PEB, precast and turnkey project management",
+              "Site mobilisation and execution coordination",
+              "Daily/weekly site progress monitoring",
+              "Contractor and subcontractor coordination",
+              "Construction sequencing and schedule follow-up"
+            ]
+          },
+          {
+            heading: "PMC Engagement Models",
+            items: [
+              "End-to-end project management consultancy",
+              "Construction supervision and monitoring",
+              "Specific-stage or milestone-based consultancy"
+            ]
+          }
+        ]
+      },
+      "resi-comm": {
+        title: "Residential & Commercial Projects",
+        intro: "Project management and coordination for residential, commercial and hospitality projects across the full lifecycle.",
+        groups: [
+          {
+            heading: "Construction & Site Management",
+            items: [
+              "Residential, commercial and industrial project management",
+              "Site mobilisation and execution coordination",
+              "Daily/weekly site progress monitoring",
+              "Contractor and subcontractor coordination",
+              "Construction sequencing and schedule follow-up"
+            ]
+          },
+          {
+            heading: "Specialised Project Sectors",
+            items: [
+              "Residential, commercial and hospitality projects",
+              "PUF panel and cold-storage projects",
+              "Solar power and renewable-energy projects"
+            ]
+          }
+        ]
+      },
+      "industrial-infra": {
+        title: "Industrial & Infrastructure Projects",
+        intro: "Coordination and management support for industrial plants, warehouses, cold storage and civil infrastructure projects.",
+        groups: [
+          {
+            heading: "Construction & Site Management",
+            items: [
+              "Factory, warehouse and infrastructure project coordination",
+              "PEB, precast and turnkey project management",
+              "Site mobilisation and execution coordination",
+              "Daily/weekly site progress monitoring"
+            ]
+          },
+          {
+            heading: "Specialised Project Sectors",
+            items: [
+              "Industrial manufacturing plant setup",
+              "Factory buildings, PEB sheds and warehouses",
+              "PUF panel and cold-storage projects",
+              "Solar power and renewable-energy projects",
+              "Precast cement product and GFRP manufacturing projects",
+              "Road, drainage and other civil infrastructure projects"
+            ]
+          }
+        ]
+      },
+      "peb": {
+        title: "PEB Shed & Factory Projects",
+        intro: "Design coordination and project management for pre-engineered buildings (PEB), factory sheds and industrial structures.",
+        groups: [
+          {
+            heading: "Architectural & Engineering Coordination",
+            items: [
+              "Industrial shed and PEB design coordination",
+              "Structural design and drawing coordination",
+              "MEP coordination",
+              "Working drawing and shop drawing review"
+            ]
+          },
+          {
+            heading: "Specialised Project Sectors",
+            items: [
+              "Factory buildings, PEB sheds and warehouses",
+              "Industrial manufacturing plant setup",
+              "PUF panel and cold-storage projects"
+            ]
+          }
+        ]
+      },
+      "quality": {
+        title: "Site Supervision & Quality Control",
+        intro: "Quality assurance, inspection and technical control to support workmanship, material and structural compliance.",
+        groups: [
+          {
+            heading: "Quality, Safety & Technical Control",
+            items: [
+              "Quality assurance and quality control (QA/QC) planning",
+              "Inspection and test plan (ITP) coordination",
+              "Material and workmanship inspection",
+              "Concrete, reinforcement and structural work inspection",
+              "Non-conformance and corrective-action tracking",
+              "Site safety coordination and compliance follow-up",
+              "Technical issue identification and resolution coordination"
+            ]
+          },
+          {
+            heading: "PMC Engagement Models",
+            items: [
+              "Construction supervision and monitoring",
+              "Cost, schedule and quality monitoring package"
+            ]
+          }
+        ]
+      },
+      "procurement": {
+        title: "Contractor & Material Management",
+        intro: "Procurement planning, vendor coordination and contract administration support across the project lifecycle.",
+        groups: [
+          {
+            heading: "Procurement & Contract Management",
+            items: [
+              "Procurement schedule and material planning",
+              "Vendor and supplier identification and coordination",
+              "Contractor selection support and work-order documentation",
+              "Purchase order and delivery tracking",
+              "Material receipt, consumption and reconciliation monitoring",
+              "Contract administration and scope coordination",
+              "Labour and equipment resource coordination"
+            ]
+          },
+          {
+            heading: "PMC Engagement Models",
+            items: [
+              "End-to-end project management consultancy",
+              "Specific-stage or milestone-based consultancy"
+            ]
+          }
+        ]
+      },
+      "billing": {
+        title: "Billing & Cost Control",
+        intro: "Measurement, billing review and document control to support accurate cost tracking and variation management.",
+        groups: [
+          {
+            heading: "Billing, Measurement & Document Control",
+            items: [
+              "Measurement Book (MB) and quantity verification",
+              "Running Account (RA) bill review and certification support",
+              "Final bill checking and reconciliation",
+              "Material reconciliation and consumption statements",
+              "Extra-item and deviation statement preparation",
+              "Site instructions, minutes and correspondence records",
+              "Project reports, drawings and document control"
+            ]
+          },
+          {
+            heading: "DPR, Estimation, BOQ & Cost Control",
+            items: [
+              "Cost monitoring, variation and extra-item tracking",
+              "Project budget preparation and cost planning",
+              "Rate analysis and material quantity calculations"
+            ]
+          }
+        ]
+      },
+      "turnkey-pm": {
+        title: "Turnkey Project Management",
+        intro: "End-to-end project management for turnkey projects — from planning and procurement through execution, completion and handover.",
+        groups: [
+          {
+            heading: "Construction & Site Management",
+            items: [
+              "PEB, precast and turnkey project management",
+              "Site mobilisation and execution coordination",
+              "Contractor and subcontractor coordination",
+              "Construction sequencing and schedule follow-up"
+            ]
+          },
+          {
+            heading: "Project Handover & Close-Out",
+            items: [
+              "Completion inspections and snag-list coordination",
+              "Testing and commissioning coordination",
+              "As-built drawing and asset-document coordination",
+              "Operation and maintenance (O&M) manual coordination",
+              "Completion and handover documentation",
+              "Final account and project close-out report",
+              "Defect-liability-period follow-up coordination"
+            ]
+          },
+          {
+            heading: "PMC Engagement Models",
+            items: [
+              "End-to-end project management consultancy",
+              "Design and consultant coordination",
+              "Client-side project management and owner's representation"
+            ]
+          }
+        ]
+      },
+      "monitoring": {
+        title: "Project Monitoring & Execution",
+        intro: "Progress tracking, review and close-out support to help projects stay aligned with their plan and documentation.",
+        groups: [
+          {
+            heading: "Project Planning & Management",
+            items: [
+              "Project coordination, monitoring and control",
+              "Progress tracking, review meetings and periodic progress reports",
+              "Time, cost and risk management",
+              "Project scheduling, milestone planning and resource planning"
+            ]
+          },
+          {
+            heading: "Project Handover & Close-Out",
+            items: [
+              "Completion inspections and snag-list coordination",
+              "Testing and commissioning coordination",
+              "As-built drawing and asset-document coordination",
+              "Completion and handover documentation",
+              "Final account and project close-out report",
+              "Defect-liability-period follow-up coordination"
+            ]
+          },
+          {
+            heading: "PMC Engagement Models",
+            items: [
+              "Cost, schedule and quality monitoring package",
+              "Milestone-based consultancy",
+              "Specific-stage consultancy"
+            ]
+          }
+        ]
+      }
+    };
+
+    (function () {
+      const overlay   = document.getElementById('serviceOverlay');
+      const titleEl   = document.getElementById('serviceOverlayTitle');
+      const bodyEl    = document.getElementById('serviceOverlayBody');
+      const openBtns  = document.querySelectorAll('[data-service]');
+      const closeEls  = overlay.querySelectorAll('[data-close]');
+      let lastFocused = null;
+
+      function renderList(items) {
+        return '<ul>' + items.map(item =>
+          `<li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>${item}</span></li>`
+        ).join('') + '</ul>';
+      }
+
+      function openOverlay(key) {
+        const data = SERVICE_DATA[key];
+        if (!data) return;
+
+        titleEl.textContent = data.title;
+
+        let html = `<div class="c-overlay__section"><p>${data.intro}</p></div>`;
+        data.groups.forEach(group => {
+          html += `<div class="c-overlay__section">
+            <h4>${group.heading}</h4>
+            ${renderList(group.items)}
+          </div>`;
+        });
+        bodyEl.innerHTML = html;
+
+        lastFocused = document.activeElement;
+        overlay.classList.add('is-open');
+        overlay.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('c-lock');
+
+        const closeBtn = overlay.querySelector('.c-overlay__close');
+        if (closeBtn) closeBtn.focus();
+        bodyEl.scrollTop = 0;
+      }
+
+      function closeOverlay() {
+        overlay.classList.remove('is-open');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('c-lock');
+        if (lastFocused && typeof lastFocused.focus === 'function') {
+          lastFocused.focus();
+        }
+      }
+
+      openBtns.forEach(btn => {
+        btn.addEventListener('click', () => openOverlay(btn.dataset.service));
+      });
+
+      closeEls.forEach(el => {
+        el.addEventListener('click', closeOverlay);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.classList.contains('is-open')) {
+          closeOverlay();
+        }
+      });
+
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeOverlay();
+      });
+
+      overlay.addEventListener('keydown', (e) => {
+        if (e.key !== 'Tab') return;
+        const focusables = overlay.querySelectorAll('a[href], button:not([disabled])');
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last  = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault(); last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault(); first.focus();
+        }
+      });
+    })();
+  </script>
 
   <script src="../js/contact-form.js"></script>
   <script src="../components/header/header.js"></script>

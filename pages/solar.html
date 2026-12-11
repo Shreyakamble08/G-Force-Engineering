@@ -5,19 +5,363 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Solar Systems | G-FORCE – Shirsath Engineering Services Pvt. Ltd.</title>
-  <meta name="description" content="Residential, commercial and industrial solar solutions.">
+  <meta name="description" content="Residential, commercial and industrial solar solutions. Solar EPC, rooftop installation, agriculture pumps, government scheme consultancy, AMC and dealership from G-FORCE SOLAR SYSTEM'S.">
   <link rel="icon" href="../assets/images/logo/logo-mark.png">
-  <link rel="stylesheet"
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,700;0,800;1,800&display=swap">
+
+  <!-- Google Fonts: Website Typography (matches homepage) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Allerta+Stencil&family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fjalla+One&display=swap"
+    rel="stylesheet">
+
+  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- Tailwind CSS -->
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-  <style type="text/tailwindcss">@theme { --color-navy: #0b2a55; --color-brand: #1766c2; }</style>
+
+  <style type="text/tailwindcss">
+    @theme {
+      --color-navy: #0b2a55;
+      --color-brand: #1766c2;
+    }
+  </style>
+
+  <!-- Website CSS -->
   <link rel="stylesheet" href="../css/style.css">
   <link rel="stylesheet" href="../css/animations.css">
   <link rel="stylesheet" href="../css/responsive.css">
   <link rel="stylesheet" href="../components/header/header.css">
   <link rel="stylesheet" href="../components/footer/footer.css">
 
+  <!-- =========================================
+       GLOBAL TYPOGRAPHY (matches homepage)
+       ========================================= -->
+  <style>
+    html, body, body * {
+      font-family: 'Fira Sans', sans-serif;
+    }
+    .brand-name,
+    #site-header .brand-name {
+      font-family: 'Allerta Stencil', sans-serif !important;
+      font-weight: 400;
+    }
+    .hero h1,
+    .hero h1 .hero-heading,
+    .hero-heading {
+      font-family: 'Fjalla One', sans-serif !important;
+      font-weight: 400;
+    }
+    .hero h1 .hero-brand,
+    .hero-brand {
+      font-family: 'Allerta Stencil', sans-serif !important;
+      font-weight: 900 !important;
+      font-style: italic !important;
+    }
+    i[class^="fa-"], i[class*=" fa-"] {
+      font-family: "Font Awesome 6 Free", "Font Awesome 6 Brands" !important;
+    }
+    i.fa-brands {
+      font-family: "Font Awesome 6 Brands" !important;
+    }
+  </style>
+
+  <!-- =========================================
+       SOLAR CARD + OVERLAY STYLES
+       ========================================= -->
+  <style>
+    /* ---- Solar service card grid ---- */
+    .s-card {
+      display: flex;
+      flex-direction: column;
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .s-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px -12px rgba(11, 42, 85, .25);
+      border-color: #bfdbfe;
+    }
+    .s-card__media {
+      position: relative;
+      height: 9rem;
+      overflow: hidden;
+      background: #f1f5f9;
+    }
+    .s-card__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .s-card:hover .s-card__media img {
+      transform: scale(1.06);
+    }
+    .s-card__media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11, 35, 69, .55), transparent 60%);
+    }
+    .s-card__icon {
+      position: absolute;
+      left: .75rem;
+      bottom: .75rem;
+      z-index: 2;
+      width: 2.35rem;
+      height: 2.35rem;
+      display: grid;
+      place-items: center;
+      background: #fff;
+      color: #2563eb;
+      border-radius: .5rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, .15);
+      font-size: .9rem;
+    }
+    .s-card__body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 1rem;
+    }
+    .s-card__title {
+      font-weight: 700;
+      color: #0B2345;
+      font-size: .92rem;
+      line-height: 1.35;
+      margin-bottom: .35rem;
+    }
+    .s-card__desc {
+      font-size: .8rem;
+      line-height: 1.55;
+      color: #64748b;
+      flex: 1;
+    }
+    .s-card__btn {
+      margin-top: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem;
+      width: 100%;
+      padding: .55rem .85rem;
+      background: #0B2345;
+      color: #fff;
+      font-size: .75rem;
+      font-weight: 600;
+      border-radius: .4rem;
+      border: none;
+      cursor: pointer;
+      transition: background .2s ease;
+    }
+    .s-card__btn:hover,
+    .s-card__btn:focus-visible {
+      background: #2563eb;
+      outline: none;
+    }
+    .s-card__btn i {
+      font-size: .65rem;
+      transition: transform .2s ease;
+    }
+    .s-card__btn:hover i {
+      transform: translateX(3px);
+    }
+
+    /* ---- Overlay / Modal ---- */
+    .s-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+    .s-overlay.is-open {
+      display: flex;
+    }
+    .s-overlay__backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(7, 23, 43, .72);
+      backdrop-filter: blur(3px);
+      opacity: 0;
+      transition: opacity .25s ease;
+    }
+    .s-overlay.is-open .s-overlay__backdrop {
+      opacity: 1;
+    }
+    .s-overlay__panel {
+      position: relative;
+      z-index: 2;
+      background: #fff;
+      width: 100%;
+      max-width: 680px;
+      max-height: min(90vh, 760px);
+      border-radius: 1rem;
+      box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .45);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transform: translateY(14px) scale(.98);
+      opacity: 0;
+      transition: transform .28s cubic-bezier(.22, .8, .3, 1), opacity .22s ease;
+    }
+    .s-overlay.is-open .s-overlay__panel {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+    .s-overlay__header {
+      position: relative;
+      padding: 1.15rem 3.2rem 1.05rem 1.25rem;
+      background: linear-gradient(135deg, #0B2345, #194B70);
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .s-overlay__header .s-overlay__eyebrow {
+      display: inline-block;
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: #fcd34d;
+      margin-bottom: .35rem;
+    }
+    .s-overlay__header h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      line-height: 1.3;
+      margin: 0;
+    }
+    .s-overlay__close {
+      position: absolute;
+      top: .85rem;
+      right: .85rem;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .35);
+      background: rgba(255, 255, 255, .1);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: .95rem;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .s-overlay__close:hover,
+    .s-overlay__close:focus-visible {
+      background: rgba(255, 255, 255, .25);
+      transform: rotate(90deg);
+      outline: none;
+    }
+    .s-overlay__body {
+      padding: 1.25rem;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      flex: 1;
+    }
+    .s-overlay__section {
+      margin-bottom: 1.1rem;
+    }
+    .s-overlay__section:last-child {
+      margin-bottom: 0;
+    }
+    .s-overlay__section h4 {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: #2563eb;
+      margin-bottom: .5rem;
+    }
+    .s-overlay__section p {
+      font-size: .88rem;
+      line-height: 1.55;
+      color: #334155;
+      margin: 0;
+    }
+    .s-overlay__section ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: .4rem;
+    }
+    .s-overlay__section li {
+      display: flex;
+      align-items: flex-start;
+      gap: .55rem;
+      font-size: .85rem;
+      line-height: 1.45;
+      color: #334155;
+    }
+    .s-overlay__section li i {
+      color: #16a34a;
+      font-size: .65rem;
+      margin-top: .32rem;
+      flex-shrink: 0;
+    }
+    .s-overlay__subhead {
+      font-size: .78rem;
+      font-weight: 700;
+      color: #0B2345;
+      margin: .85rem 0 .35rem;
+      padding-bottom: .25rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .s-overlay__subhead:first-child {
+      margin-top: 0;
+    }
+    .s-overlay__footer {
+      padding: .85rem 1.25rem;
+      border-top: 1px solid #e2e8f0;
+      background: #f8fafc;
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      justify-content: flex-end;
+      flex-shrink: 0;
+    }
+    .s-overlay__footer .btn {
+      font-size: .78rem;
+      padding: .55rem .95rem;
+    }
+
+    body.s-lock {
+      overflow: hidden;
+    }
+
+    @media (max-width: 640px) {
+      .s-overlay {
+        padding: .5rem;
+      }
+      .s-overlay__panel {
+        max-height: 94vh;
+        border-radius: .75rem;
+      }
+      .s-overlay__header {
+        padding: .95rem 2.9rem .9rem 1rem;
+      }
+      .s-overlay__header h3 {
+        font-size: 1rem;
+      }
+      .s-overlay__body {
+        padding: 1rem;
+      }
+      .s-overlay__footer {
+        padding: .75rem 1rem;
+      }
+      .s-overlay__footer .btn {
+        flex: 1;
+        justify-content: center;
+      }
+    }
+  </style>
 </head>
 
 <body data-page="solar">
@@ -26,24 +370,19 @@
 
   <main id="main">
 
-    <!-- Hero Section -->
+    <!-- =========================================
+         HERO SECTION (preserved)
+         ========================================= -->
     <section class="page-hero relative isolate min-h-[340px] overflow-hidden text-white md:min-h-[460px]">
-
-      <!-- Background Image -->
       <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSByDQWzX6E1FDSkexsB84ID65O3blJrxULuCarV9f97Q&s=10"
         alt="Solar systems" class="drift absolute inset-0 h-full w-full object-cover">
 
-      <!-- Black / Charcoal Gradient -->
       <div class="pointer-events-none absolute inset-0 z-[1]"
         style="background:linear-gradient(90deg,rgb(8, 8, 8) 0%,rgba(18, 18, 18, 0.84) 38%,rgba(25,25,25,0.40) 68%,rgba(0,0,0,0.10) 100%);">
       </div>
-
-      <!-- Overall Image Shading -->
       <div class="pointer-events-none absolute inset-0 z-[1] bg-black/15"></div>
 
-      <!-- Content -->
       <div class="wrap relative z-[2] flex min-h-[340px] flex-col justify-center py-12 md:min-h-[460px] md:py-14">
-
         <nav aria-label="Breadcrumb" class="mb-5 text-xs text-gray-300">
           <a href="../index.html" class="transition hover:text-white">Home</a>
           <span class="mx-2 opacity-60">/</span>
@@ -55,12 +394,14 @@
             Solar Energy
           </p>
 
-          <h1 class="mt-3 text-3xl font-extrabold leading-tight text-white md:text-5xl">
-            Solar Systems
+          <!-- Fjalla One hero heading -->
+          <h1 class="hero-heading mt-3 text-3xl leading-tight text-white md:text-5xl">
+            G-FORCE SOLAR SYSTEM'S
           </h1>
 
           <p class="mt-4 max-w-xl text-sm leading-relaxed text-gray-200 md:text-base">
-            Solar solutions for homes, businesses and industry.
+            Residential, commercial and industrial solar solutions — from rooftop systems and
+            EPC projects to government scheme consultancy, AMC and dealership.
           </p>
         </div>
 
@@ -68,7 +409,6 @@
           <a class="btn btn-white" href="#solar-enquiry">
             Solar Consultation <i class="fa-solid fa-arrow-right ml-2"></i>
           </a>
-
           <a class="btn btn-blue" href="tel:+919001947003">
             <i class="fa-solid fa-phone mr-2"></i> Call Now
           </a>
@@ -76,36 +416,275 @@
       </div>
     </section>
 
+    <!-- =========================================
+         14 MAIN SOLAR SERVICE CARDS
+         ========================================= -->
+    <section id="solar-services" class="py-10 md:py-12 diagonal-bg">
+      <div class="wrap">
+        <div class="mb-7 flex flex-col gap-3 border-b border-slate-200 pb-5 md:flex-row md:items-end md:justify-between"
+          data-reveal>
+          <div>
+            <p class="eyebrow eyebrow-lines">G-FORCE GROUP</p>
+            <h2 class="title mt-2">G-FORCE SOLAR SYSTEM'S</h2>
+            <p class="mt-2 text-sm font-semibold text-brand">Residential, Commercial &amp; Industrial Solar Solutions</p>
+          </div>
+          <p class="max-w-sm text-sm leading-6 text-slate-600">
+            Fourteen core solar service categories covering installation, products, EPC, government
+            schemes, agriculture, maintenance, consultancy and dealership. Select a card to view the full scope.
+          </p>
+        </div>
 
-    <!-- Solar Solutions | Light Editorial Layout with Images -->
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" data-stagger>
+
+          <!-- 01 Residential, Commercial & Industrial Solar -->
+          <article class="s-card">
+            <div class="s-card__media">
+              <img src="https://en.evn.com.vn/userfile/User/huongbtt/images/2026/6/40-20260702103546586_6%20243ND.png"
+                alt="Residential, commercial and industrial solar" loading="lazy">
+              <span class="s-card__icon"><i class="fa-solid fa-solar-panel"></i></span>
+            </div>
+            <div class="s-card__body">
+              <h3 class="s-card__title">Residential, Commercial &amp; Industrial Solar</h3>
+              <p class="s-card__desc">Rooftop and ground-mounted solar systems for homes, businesses and factories.</p>
+              <button type="button" class="s-card__btn" data-service="resi-com-ind">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 02 On-Grid, Off-Grid & Hybrid -->
+          <article class="s-card">
+            <div class="s-card__media">
+              <img src="https://www.solar-radiance.co.id/uploads/ngc_global_posts/20250928150613_675-1.jpg"
+                alt="On-grid, off-grid and hybrid solar systems" loading="lazy">
+              <span class="s-card__icon"><i class="fa-solid fa-plug-circle-bolt"></i></span>
+            </div>
+            <div class="s-card__body">
+              <h3 class="s-card__title">On-Grid, Off-Grid &amp; Hybrid Solar Systems</h3>
+              <p class="s-card__desc">Grid-connected, standalone and hybrid solar configurations to suit your site.</p>
+              <button type="button" class="s-card__btn" data-service="grid-types">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 03 Solar Panels, Inverters & Batteries -->
+          <article class="s-card">
+            <div class="s-card__media">
+              <img src="https://www.helmholtz-berlin.de/media/media/zentrum/unsere-forschung/teaserboxen-bilder/hzb-photovoltaics.png"
+                alt="Solar panels, inverters and batteries" loading="lazy">
+              <span class="s-card__icon"><i class="fa-solid fa-battery-full"></i></span>
+            </div>
+            <div class="s-card__body">
+              <h3 class="s-card__title">Solar Panels, Inverters &amp; Batteries</h3>
+              <p class="s-card__desc">PV modules, inverters, batteries, mounting structures and balance-of-system equipment.</p>
+              <button type="button" class="s-card__btn" data-service="products">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 04 Complete Solar EPC Projects -->
+          <article class="s-card">
+            <div class="s-card__media">
+              <img src="https://avenuemail.in/tata-steel-sets-up-1-73-mwp-solar-power-project-at-jamshedpur-plant/DCIM100MEDIADJI_0016.JPG"
+                alt="Complete solar EPC projects" loading="lazy">
+              <span class="s-card__icon"><i class="fa-solid fa-helmet-safety"></i></span>
+            </div>
+            <div class="s-card__body">
+              <h3 class="s-card__title">Complete Solar EPC Projects</h3>
+              <p class="s-card__desc">End-to-end engineering, procurement and construction for solar power plants.</p>
+              <button type="button" class="s-card__btn" data-service="epc">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 05 Solar Rooftop Installation -->
+          <article class="s-card">
+            <div class="s-card__media">
+              <img src="https://en.evn.com.vn/userfile/User/huongbtt/images/2026/6/40-20260702103546586_6%20243ND.png"
+                alt="Solar rooftop installation" loading="lazy">
+              <span class="s-card__icon"><i class="fa-solid fa-house-chimney-window"></i></span>
+            </div>
+            <div class="s-card__body">
+              <h3 class="s-card__title">Solar Rooftop Installation</h3>
+              <p class="s-card__desc">Rooftop solar installation for residential, commercial and industrial buildings.</p>
+              <button type="button" class="s-card__btn" data-service="rooftop">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 06 Solar Agriculture Pumps -->
+          <article class="s-card">
+            <div class="s-card__media">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrd_iX5XkQy_56D9XSNsvH7oE9JZy9ZM0sEV_7_ym25kKS8qsa5xpGzr8&s=10"
+                alt="Solar agriculture pumps" loading="lazy">
+              <span class="s-card__icon"><i class="fa-solid fa-faucet-drip"></i></span>
+            </div>
+            <div class="s-card__body">
+              <h3 class="s-card__title">Solar Agriculture Pumps</h3>
+              <p class="s-card__desc">Solar water pumps, irrigation systems and farm electrification solutions.</p>
+              <button type="button" class="s-card__btn" data-service="agri-pumps">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 07 PM Surya Ghar Scheme Consultancy -->
+          <article class="s-card">
+            <div class="s-card__media">
+              <img src="https://cdn.solar-eshop.cz/files/photos/1600-1200/a/a1726525ba5c49441dd960a4cd64a23d0f056f67.jpg"
+                alt="PM Surya Ghar scheme consultancy" loading="lazy">
+              <span class="s-card__icon"><i class="fa-solid fa-file-signature"></i></span>
+            </div>
+            <div class="s-card__body">
+              <h3 class="s-card__title">PM Surya Ghar Scheme Consultancy</h3>
+              <p class="s-card__desc">Consultancy and documentation assistance for the PM Surya Ghar Muft Bijli Yojana.</p>
+              <button type="button" class="s-card__btn" data-service="surya-ghar">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 08 PM-KUSUM Scheme Consultancy -->
+          <article class="s-card">
+            <div class="s-card__media">
+              <img src="https://cafefcdn.com/thumb_w/640/203337114487263232/2025/3/27/avatar1743050365865-17430503667361601943979.jpg"
+                alt="PM-KUSUM scheme consultancy" loading="lazy">
+              <span class="s-card__icon"><i class="fa-solid fa-wheat-awn"></i></span>
+            </div>
+            <div class="s-card__body">
+              <h3 class="s-card__title">PM-KUSUM Scheme Consultancy</h3>
+              <p class="s-card__desc">Consultancy for PM-KUSUM solar pump and agriculture solar projects.</p>
+              <button type="button" class="s-card__btn" data-service="kusum">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 09 Solar Street Lights & Outdoor -->
+          <article class="s-card">
+            <div class="s-card__media">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSByDQWzX6E1FDSkexsB84ID65O3blJrxULuCarV9f97Q&s=10"
+                alt="Solar street lights and outdoor solutions" loading="lazy">
+              <span class="s-card__icon"><i class="fa-solid fa-lightbulb"></i></span>
+            </div>
+            <div class="s-card__body">
+              <h3 class="s-card__title">Solar Street Lights &amp; Outdoor Solutions</h3>
+              <p class="s-card__desc">Solar street lights, high mast, garden and flood lighting for outdoor areas.</p>
+              <button type="button" class="s-card__btn" data-service="street-lights">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 10 Solar Battery & Energy Storage -->
+          <article class="s-card">
+            <div class="s-card__media">
+              <img src="https://cafefcdn.com/thumb_w/640/203337114487263232/2025/3/27/avatar1743050365865-17430503667361601943979.jpg"
+                alt="Solar battery and energy storage" loading="lazy">
+              <span class="s-card__icon"><i class="fa-solid fa-car-battery"></i></span>
+            </div>
+            <div class="s-card__body">
+              <h3 class="s-card__title">Solar Battery &amp; Energy Storage</h3>
+              <p class="s-card__desc">Lithium and lead-acid storage systems for residential, commercial and industrial backup.</p>
+              <button type="button" class="s-card__btn" data-service="battery-storage">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 11 Solar Project Design & Estimation -->
+          <article class="s-card">
+            <div class="s-card__media">
+              <img src="https://www.solar-radiance.co.id/uploads/ngc_global_posts/20250928150613_675-1.jpg"
+                alt="Solar project design and estimation" loading="lazy">
+              <span class="s-card__icon"><i class="fa-solid fa-compass-drafting"></i></span>
+            </div>
+            <div class="s-card__body">
+              <h3 class="s-card__title">Solar Project Design &amp; Estimation</h3>
+              <p class="s-card__desc">Site survey, feasibility, system design, cost estimation and ROI analysis.</p>
+              <button type="button" class="s-card__btn" data-service="design-estimation">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 12 Net Metering & Subsidy Assistance -->
+          <article class="s-card">
+            <div class="s-card__media">
+              <img src="https://cdn.solar-eshop.cz/files/photos/1600-1200/a/a1726525ba5c49441dd960a4cd64a23d0f056f67.jpg"
+                alt="Net metering and subsidy assistance" loading="lazy">
+              <span class="s-card__icon"><i class="fa-solid fa-file-invoice-dollar"></i></span>
+            </div>
+            <div class="s-card__body">
+              <h3 class="s-card__title">Net Metering &amp; Subsidy Assistance</h3>
+              <p class="s-card__desc">Net metering applications, DISCOM coordination and subsidy documentation support.</p>
+              <button type="button" class="s-card__btn" data-service="net-metering">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 13 Solar AMC & Maintenance -->
+          <article class="s-card">
+            <div class="s-card__media">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQrd_iX5XkQy_56D9XSNsvH7oE9JZy9ZM0sEV_7_ym25kKS8qsa5xpGzr8&s=10"
+                alt="Solar AMC and maintenance" loading="lazy">
+              <span class="s-card__icon"><i class="fa-solid fa-screwdriver-wrench"></i></span>
+            </div>
+            <div class="s-card__body">
+              <h3 class="s-card__title">Solar AMC &amp; Maintenance</h3>
+              <p class="s-card__desc">Installation, cleaning, preventive maintenance, AMC and performance monitoring.</p>
+              <button type="button" class="s-card__btn" data-service="amc">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- 14 Solar Dealership & Distribution -->
+          <article class="s-card">
+            <div class="s-card__media">
+              <img src="https://www.helmholtz-berlin.de/media/media/zentrum/unsere-forschung/teaserboxen-bilder/hzb-photovoltaics.png"
+                alt="Solar dealership and distribution" loading="lazy">
+              <span class="s-card__icon"><i class="fa-solid fa-handshake"></i></span>
+            </div>
+            <div class="s-card__body">
+              <h3 class="s-card__title">Solar Dealership &amp; Distribution</h3>
+              <p class="s-card__desc">Dealership, distribution, wholesale supply and franchise opportunities for solar products.</p>
+              <button type="button" class="s-card__btn" data-service="dealership">
+                <span>View Services</span><i class="fa-solid fa-arrow-right"></i>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================
+         SOLAR SOLUTIONS EDITORIAL (preserved)
+         ========================================= -->
     <section class="relative overflow-hidden bg-[#edf4fb] py-8 md:py-8">
       <div class="wrap">
         <div class="grid gap-8 lg:grid-cols-[0.8fr_1.7fr] lg:gap-12">
 
-          <!-- LEFT INTRO PANEL -->
           <div class="relative flex flex-col justify-between overflow-hidden bg-[#102b4b] p-7 text-white md:p-9"
             data-reveal>
-
-            <div class="pointer-events-none absolute -right-16 top-10 h-64 w-64 rounded-full border border-blue-300/15">
-            </div>
-            <div class="pointer-events-none absolute -right-8 top-20 h-48 w-48 rounded-full border border-blue-300/15">
-            </div>
-            <div
-              class="pointer-events-none absolute bottom-0 right-0 h-40 w-40 bg-gradient-to-tl from-blue-500/20 to-transparent">
-            </div>
+            <div class="pointer-events-none absolute -right-16 top-10 h-64 w-64 rounded-full border border-blue-300/15"></div>
+            <div class="pointer-events-none absolute -right-8 top-20 h-48 w-48 rounded-full border border-blue-300/15"></div>
+            <div class="pointer-events-none absolute bottom-0 right-0 h-40 w-40 bg-gradient-to-tl from-blue-500/20 to-transparent"></div>
 
             <div class="relative">
               <div class="mb-8 flex items-center gap-3">
                 <span class="h-[2px] w-8 bg-cyan-400"></span>
-                <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-blue-200">
-                  Solar Capabilities
-                </span>
+                <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-blue-200">Solar Capabilities</span>
               </div>
 
               <h2 class="max-w-sm text-3xl font-extrabold leading-[1.2] tracking-tight md:text-4xl">
-                Powering A
-                <span class="text-cyan-300">Smarter</span>
-                Tomorrow.
+                Powering A <span class="text-cyan-300">Smarter</span> Tomorrow.
               </h2>
 
               <p class="mt-5 max-w-sm text-sm leading-7 text-blue-100/80">
@@ -118,9 +697,7 @@
               <div class="flex items-center justify-between">
                 <div>
                   <p class="text-3xl font-extrabold text-white">06</p>
-                  <p class="mt-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-blue-200">
-                    Solution Categories
-                  </p>
+                  <p class="mt-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-blue-200">Solution Categories</p>
                 </div>
                 <div class="grid h-12 w-12 place-items-center rounded-full border border-cyan-300/30 text-cyan-300">
                   <i class="fa-solid fa-sun text-xl"></i>
@@ -129,18 +706,13 @@
             </div>
           </div>
 
-          <!-- RIGHT IMAGE SOLUTIONS -->
           <div class="grid grid-cols-1 gap-x-7 sm:grid-cols-2" data-stagger>
-
-            <!-- 01 Residential Solar -->
-            <a href="#solar-enquiry"
-              class="group flex items-center gap-4 border-b border-blue-200/80 py-4 transition hover:border-blue-500">
+            <a href="#solar-enquiry" class="group flex items-center gap-4 border-b border-blue-200/80 py-4 transition hover:border-blue-500">
               <div class="relative h-[88px] w-[112px] shrink-0 overflow-hidden bg-blue-100">
                 <img src="https://en.evn.com.vn/userfile/User/huongbtt/images/2026/6/40-20260702103546586_6%20243ND.png"
                   alt="Residential rooftop solar installation" loading="lazy"
                   class="h-full w-full object-cover transition duration-500 group-hover:scale-110">
-                <span
-                  class="absolute bottom-0 left-0 bg-[#102b4b]/90 px-2 py-1 text-[9px] font-bold text-white">01</span>
+                <span class="absolute bottom-0 left-0 bg-[#102b4b]/90 px-2 py-1 text-[9px] font-bold text-white">01</span>
               </div>
               <div class="min-w-0 flex-1">
                 <p class="text-[9px] font-bold uppercase tracking-[0.15em] text-blue-600">Solutions</p>
@@ -152,15 +724,12 @@
               </div>
             </a>
 
-            <!-- 02 Commercial Solar -->
-            <a href="#solar-enquiry"
-              class="group flex items-center gap-4 border-b border-blue-200/80 py-4 transition hover:border-blue-500">
+            <a href="#solar-enquiry" class="group flex items-center gap-4 border-b border-blue-200/80 py-4 transition hover:border-blue-500">
               <div class="relative h-[88px] w-[112px] shrink-0 overflow-hidden bg-blue-100">
                 <img src="https://www.solar-radiance.co.id/uploads/ngc_global_posts/20250928150613_675-1.jpg"
                   alt="Commercial rooftop solar installation" loading="lazy"
                   class="h-full w-full object-cover transition duration-500 group-hover:scale-110">
-                <span
-                  class="absolute bottom-0 left-0 bg-[#102b4b]/90 px-2 py-1 text-[9px] font-bold text-white">02</span>
+                <span class="absolute bottom-0 left-0 bg-[#102b4b]/90 px-2 py-1 text-[9px] font-bold text-white">02</span>
               </div>
               <div class="min-w-0 flex-1">
                 <p class="text-[9px] font-bold uppercase tracking-[0.15em] text-blue-600">Solutions</p>
@@ -172,16 +741,12 @@
               </div>
             </a>
 
-            <!-- 03 Industrial Solar -->
-            <a href="#solar-enquiry"
-              class="group flex items-center gap-4 border-b border-blue-200/80 py-4 transition hover:border-blue-500">
+            <a href="#solar-enquiry" class="group flex items-center gap-4 border-b border-blue-200/80 py-4 transition hover:border-blue-500">
               <div class="relative h-[88px] w-[112px] shrink-0 overflow-hidden bg-blue-100">
-                <img
-                  src="https://avenuemail.in/tata-steel-sets-up-1-73-mwp-solar-power-project-at-jamshedpur-plant/DCIM100MEDIADJI_0016.JPG"
+                <img src="https://avenuemail.in/tata-steel-sets-up-1-73-mwp-solar-power-project-at-jamshedpur-plant/DCIM100MEDIADJI_0016.JPG"
                   alt="Industrial rooftop solar power plant" loading="lazy"
                   class="h-full w-full object-cover transition duration-500 group-hover:scale-110">
-                <span
-                  class="absolute bottom-0 left-0 bg-[#102b4b]/90 px-2 py-1 text-[9px] font-bold text-white">03</span>
+                <span class="absolute bottom-0 left-0 bg-[#102b4b]/90 px-2 py-1 text-[9px] font-bold text-white">03</span>
               </div>
               <div class="min-w-0 flex-1">
                 <p class="text-[9px] font-bold uppercase tracking-[0.15em] text-blue-600">Solutions</p>
@@ -193,16 +758,12 @@
               </div>
             </a>
 
-            <!-- 04 Solar Panels -->
-            <a href="#solar-enquiry"
-              class="group flex items-center gap-4 border-b border-blue-200/80 py-4 transition hover:border-blue-500">
+            <a href="#solar-enquiry" class="group flex items-center gap-4 border-b border-blue-200/80 py-4 transition hover:border-blue-500">
               <div class="relative h-[88px] w-[112px] shrink-0 overflow-hidden bg-blue-100">
-                <img
-                  src="https://www.helmholtz-berlin.de/media/media/zentrum/unsere-forschung/teaserboxen-bilder/hzb-photovoltaics.png"
+                <img src="https://www.helmholtz-berlin.de/media/media/zentrum/unsere-forschung/teaserboxen-bilder/hzb-photovoltaics.png"
                   alt="Close-up of photovoltaic solar panels" loading="lazy"
                   class="h-full w-full object-cover transition duration-500 group-hover:scale-110">
-                <span
-                  class="absolute bottom-0 left-0 bg-[#102b4b]/90 px-2 py-1 text-[9px] font-bold text-white">04</span>
+                <span class="absolute bottom-0 left-0 bg-[#102b4b]/90 px-2 py-1 text-[9px] font-bold text-white">04</span>
               </div>
               <div class="min-w-0 flex-1">
                 <p class="text-[9px] font-bold uppercase tracking-[0.15em] text-blue-600">Components</p>
@@ -214,16 +775,12 @@
               </div>
             </a>
 
-            <!-- 05 Inverters -->
-            <a href="#solar-enquiry"
-              class="group flex items-center gap-4 border-b border-blue-200/80 py-4 transition hover:border-blue-500">
+            <a href="#solar-enquiry" class="group flex items-center gap-4 border-b border-blue-200/80 py-4 transition hover:border-blue-500">
               <div class="relative h-[88px] w-[112px] shrink-0 overflow-hidden bg-blue-100">
-                <img
-                  src="https://cdn.solar-eshop.cz/files/photos/1600-1200/a/a1726525ba5c49441dd960a4cd64a23d0f056f67.jpg"
+                <img src="https://cdn.solar-eshop.cz/files/photos/1600-1200/a/a1726525ba5c49441dd960a4cd64a23d0f056f67.jpg"
                   alt="Solar inverter installation" loading="lazy"
                   class="h-full w-full object-cover transition duration-500 group-hover:scale-110">
-                <span
-                  class="absolute bottom-0 left-0 bg-[#102b4b]/90 px-2 py-1 text-[9px] font-bold text-white">05</span>
+                <span class="absolute bottom-0 left-0 bg-[#102b4b]/90 px-2 py-1 text-[9px] font-bold text-white">05</span>
               </div>
               <div class="min-w-0 flex-1">
                 <p class="text-[9px] font-bold uppercase tracking-[0.15em] text-blue-600">Components</p>
@@ -235,16 +792,12 @@
               </div>
             </a>
 
-            <!-- 06 Batteries -->
-            <a href="#solar-enquiry"
-              class="group flex items-center gap-4 border-b border-blue-200/80 py-4 transition hover:border-blue-500">
+            <a href="#solar-enquiry" class="group flex items-center gap-4 border-b border-blue-200/80 py-4 transition hover:border-blue-500">
               <div class="relative h-[88px] w-[112px] shrink-0 overflow-hidden bg-blue-100">
-                <img
-                  src="https://cafefcdn.com/thumb_w/640/203337114487263232/2025/3/27/avatar1743050365865-17430503667361601943979.jpg"
+                <img src="https://cafefcdn.com/thumb_w/640/203337114487263232/2025/3/27/avatar1743050365865-17430503667361601943979.jpg"
                   alt="Solar battery energy storage system" loading="lazy"
                   class="h-full w-full object-cover transition duration-500 group-hover:scale-110">
-                <span
-                  class="absolute bottom-0 left-0 bg-[#102b4b]/90 px-2 py-1 text-[9px] font-bold text-white">06</span>
+                <span class="absolute bottom-0 left-0 bg-[#102b4b]/90 px-2 py-1 text-[9px] font-bold text-white">06</span>
               </div>
               <div class="min-w-0 flex-1">
                 <p class="text-[9px] font-bold uppercase tracking-[0.15em] text-blue-600">Components</p>
@@ -255,102 +808,76 @@
                 </span>
               </div>
             </a>
-
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Solutions by Customer Type -->
-
-    <!-- Why Go Solar - Compact Layout -->
+    <!-- =========================================
+         WHY GO SOLAR (preserved)
+         ========================================= -->
     <section class="py-8 md:py-10 diagonal-bg">
       <div class="wrap">
-
-        <!-- Heading -->
         <div class="mb-6 text-center" data-reveal>
           <p class="eyebrow eyebrow-lines">Benefits</p>
           <h2 class="title mt-1">Why Go Solar</h2>
         </div>
 
-        <!-- Benefits Grid -->
         <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4" data-stagger>
-
-          <!-- Benefit 01 -->
-          <article
-            class="group flex items-center gap-3 border border-blue-100 bg-white px-4 py-4 transition hover:border-blue-300 hover:shadow-md">
-            <span
-              class="grid h-11 w-11 shrink-0 place-items-center bg-blue-50 text-blue-700 transition group-hover:bg-[#102b4b] group-hover:text-white">
+          <article class="group flex items-center gap-3 border border-blue-100 bg-white px-4 py-4 transition hover:border-blue-300 hover:shadow-md">
+            <span class="grid h-11 w-11 shrink-0 place-items-center bg-blue-50 text-blue-700 transition group-hover:bg-[#102b4b] group-hover:text-white">
               <i class="fa-solid fa-indian-rupee-sign text-lg"></i>
             </span>
             <div>
               <h3 class="text-sm font-bold text-[#102b4b]">Lower Grid Use</h3>
-              <p class="mt-1 text-xs leading-relaxed text-slate-600">
-                Can reduce electricity bought from the grid.
-              </p>
+              <p class="mt-1 text-xs leading-relaxed text-slate-600">Can reduce electricity bought from the grid.</p>
             </div>
           </article>
 
-          <!-- Benefit 02 -->
-          <article
-            class="group flex items-center gap-3 border border-blue-100 bg-white px-4 py-4 transition hover:border-blue-300 hover:shadow-md">
-            <span
-              class="grid h-11 w-11 shrink-0 place-items-center bg-blue-50 text-blue-700 transition group-hover:bg-[#102b4b] group-hover:text-white">
+          <article class="group flex items-center gap-3 border border-blue-100 bg-white px-4 py-4 transition hover:border-blue-300 hover:shadow-md">
+            <span class="grid h-11 w-11 shrink-0 place-items-center bg-blue-50 text-blue-700 transition group-hover:bg-[#102b4b] group-hover:text-white">
               <i class="fa-solid fa-leaf text-lg"></i>
             </span>
             <div>
               <h3 class="text-sm font-bold text-[#102b4b]">Cleaner Energy</h3>
-              <p class="mt-1 text-xs leading-relaxed text-slate-600">
-                Generates power without burning fuel on site.
-              </p>
+              <p class="mt-1 text-xs leading-relaxed text-slate-600">Generates power without burning fuel on site.</p>
             </div>
           </article>
 
-          <!-- Benefit 03 -->
-          <article
-            class="group flex items-center gap-3 border border-blue-100 bg-white px-4 py-4 transition hover:border-blue-300 hover:shadow-md">
-            <span
-              class="grid h-11 w-11 shrink-0 place-items-center bg-blue-50 text-blue-700 transition group-hover:bg-[#102b4b] group-hover:text-white">
+          <article class="group flex items-center gap-3 border border-blue-100 bg-white px-4 py-4 transition hover:border-blue-300 hover:shadow-md">
+            <span class="grid h-11 w-11 shrink-0 place-items-center bg-blue-50 text-blue-700 transition group-hover:bg-[#102b4b] group-hover:text-white">
               <i class="fa-solid fa-maximize text-lg"></i>
             </span>
             <div>
               <h3 class="text-sm font-bold text-[#102b4b]">Uses Idle Space</h3>
-              <p class="mt-1 text-xs leading-relaxed text-slate-600">
-                Puts roofs and spare land to work.
-              </p>
+              <p class="mt-1 text-xs leading-relaxed text-slate-600">Puts roofs and spare land to work.</p>
             </div>
           </article>
 
-          <!-- Benefit 04 -->
-          <article
-            class="group flex items-center gap-3 border border-blue-100 bg-white px-4 py-4 transition hover:border-blue-300 hover:shadow-md">
-            <span
-              class="grid h-11 w-11 shrink-0 place-items-center bg-blue-50 text-blue-700 transition group-hover:bg-[#102b4b] group-hover:text-white">
+          <article class="group flex items-center gap-3 border border-blue-100 bg-white px-4 py-4 transition hover:border-blue-300 hover:shadow-md">
+            <span class="grid h-11 w-11 shrink-0 place-items-center bg-blue-50 text-blue-700 transition group-hover:bg-[#102b4b] group-hover:text-white">
               <i class="fa-solid fa-chart-line text-lg"></i>
             </span>
             <div>
               <h3 class="text-sm font-bold text-[#102b4b]">Long-Term Planning</h3>
-              <p class="mt-1 text-xs leading-relaxed text-slate-600">
-                Helps manage energy costs over the years.
-              </p>
+              <p class="mt-1 text-xs leading-relaxed text-slate-600">Helps manage energy costs over the years.</p>
             </div>
           </article>
-
         </div>
 
         <p class="mt-3 text-center text-[10px] text-slate-500">
           Actual savings and output depend on the site, system, usage and applicable rules.
         </p>
-
       </div>
     </section>
 
-
+    <!-- =========================================
+         ENQUIRY FORM + INFO PANEL (preserved)
+         ========================================= -->
     <section id="solar-enquiry" class="py-7 md:py-9 bg-white">
       <div class="wrap">
         <div class="grid lg:grid-cols-[1.3fr_0.85fr] gap-5 items-stretch">
 
-          <!-- LEFT: ENQUIRY FORM -->
           <div data-reveal>
             <div class="mb-4">
               <p class="eyebrow eyebrow-lines">Project Enquiry</p>
@@ -361,11 +888,9 @@
             </div>
 
             <form id="solarWhatsAppForm" class="card p-4 md:p-5 grid gap-3 sm:grid-cols-2">
-
               <label class="text-xs font-semibold">
                 Name *
-                <input class="field mt-1" name="name" type="text" placeholder="Enter your name" autocomplete="name"
-                  required>
+                <input class="field mt-1" name="name" type="text" placeholder="Enter your name" autocomplete="name" required>
               </label>
 
               <label class="text-xs font-semibold">
@@ -376,8 +901,7 @@
 
               <label class="text-xs font-semibold">
                 Email *
-                <input class="field mt-1" name="email" type="email" placeholder="Enter email address"
-                  autocomplete="email" required>
+                <input class="field mt-1" name="email" type="email" placeholder="Enter email address" autocomplete="email" required>
               </label>
 
               <label class="text-xs font-semibold">
@@ -415,17 +939,12 @@
                   <a class="underline" href="privacy.html">Privacy Policy</a>
                 </p>
 
-                <p id="solarFormStatus" class="text-xs text-red-600 mt-2" role="status" aria-live="polite">
-                </p>
+                <p id="solarFormStatus" class="text-xs text-red-600 mt-2" role="status" aria-live="polite"></p>
               </div>
-
             </form>
           </div>
 
-          <!-- RIGHT: SOLAR INFORMATION PANEL -->
-          <aside class="relative overflow-hidden navy-bg rounded-xl p-5 md:p-6 flex flex-col justify-between"
-            data-reveal>
-
+          <aside class="relative overflow-hidden navy-bg rounded-xl p-5 md:p-6 flex flex-col justify-between" data-reveal>
             <div class="absolute -right-16 -top-16 w-56 h-56 rounded-full border border-white/10"></div>
             <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full border border-white/10"></div>
 
@@ -443,7 +962,6 @@
               </p>
 
               <div class="mt-6 space-y-3">
-
                 <div class="flex items-center gap-3 border-b border-white/15 pb-3">
                   <span class="w-9 h-9 shrink-0 bg-white/10 rounded-lg flex items-center justify-center text-blue-200">
                     <i class="fa-solid fa-house"></i>
@@ -483,27 +1001,21 @@
                     <p class="text-[11px] text-blue-100">Panels, inverters and battery systems.</p>
                   </div>
                 </div>
-
               </div>
             </div>
 
             <div class="relative z-10 mt-6 pt-4 border-t border-white/20">
-              <p class="text-[10px] uppercase tracking-widest text-blue-200 mb-3">
-                Speak With Our Team
-              </p>
-
+              <p class="text-[10px] uppercase tracking-widest text-blue-200 mb-3">Speak With Our Team</p>
               <a href="tel:+919001947003" class="flex items-center gap-3 text-white hover:text-blue-200 transition">
                 <i class="fa-solid fa-phone text-sm"></i>
                 <span class="text-sm font-semibold">+91 9001947003</span>
               </a>
-
               <a href="https://wa.me/919001947003" target="_blank" rel="noopener"
                 class="flex items-center gap-3 text-white hover:text-blue-200 transition mt-3">
                 <i class="fa-brands fa-whatsapp text-base"></i>
                 <span class="text-sm font-semibold">Chat on WhatsApp</span>
               </a>
             </div>
-
           </aside>
         </div>
       </div>
@@ -513,9 +1025,548 @@
 
   <footer id="site-footer"></footer>
 
+  <!-- =========================================
+       SINGLE OVERLAY (populated by JS)
+       ========================================= -->
+  <div class="s-overlay" id="serviceOverlay" role="dialog" aria-modal="true" aria-labelledby="serviceOverlayTitle" aria-hidden="true">
+    <div class="s-overlay__backdrop" data-close></div>
+    <div class="s-overlay__panel" role="document">
+      <header class="s-overlay__header">
+        <span class="s-overlay__eyebrow">G-FORCE SOLAR SYSTEM'S</span>
+        <h3 id="serviceOverlayTitle">Service Details</h3>
+        <button type="button" class="s-overlay__close" data-close aria-label="Close service details">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </header>
+      <div class="s-overlay__body" id="serviceOverlayBody"></div>
+      <footer class="s-overlay__footer">
+        <a class="btn btn-blue" href="#solar-enquiry" data-close>Send Enquiry <i class="fa-solid fa-arrow-right"></i></a>
+        <button type="button" class="btn btn-white" data-close>Close</button>
+      </footer>
+    </div>
+  </div>
 
-
+  <!-- =========================================
+       14 SERVICE DATA (full 12-catalogue content mapped in)
+       ========================================= -->
   <script>
+    const SERVICE_DATA = {
+      "resi-com-ind": {
+        title: "Residential, Commercial & Industrial Solar",
+        intro: "Rooftop and ground-mounted solar systems for homes, businesses and industrial facilities, tailored to your site and energy requirements.",
+        groups: [
+          {
+            heading: "Solar Rooftop Systems",
+            items: [
+              "Residential Rooftop Solar",
+              "Commercial Rooftop Solar",
+              "Industrial Rooftop Solar",
+              "On-Grid Solar System",
+              "Off-Grid Solar System",
+              "Hybrid Solar System",
+              "Grid Connected Solar System",
+              "Solar Net Metering System",
+              "Residential Society Solar Projects",
+              "Institutional Solar Projects"
+            ]
+          },
+          {
+            heading: "Commercial & Industrial Solar Solutions",
+            items: [
+              "Factory Rooftop Solar",
+              "Warehouse Solar Systems",
+              "Shopping Mall Solar Systems",
+              "Hospital, School & College Solar Systems",
+              "Hotel & Resort Solar Systems",
+              "Petrol Pump Solar Systems",
+              "Industrial Energy Solutions",
+              "Commercial Battery Storage",
+              "Industrial Power Backup Solutions"
+            ]
+          }
+        ]
+      },
+      "grid-types": {
+        title: "On-Grid, Off-Grid & Hybrid Solar Systems",
+        intro: "Solar system configurations suited to different grid availability, backup needs and site conditions.",
+        groups: [
+          {
+            heading: "Solar System Types",
+            items: [
+              "On-Grid Solar System",
+              "Off-Grid Solar System",
+              "Hybrid Solar System",
+              "Grid Connected Solar System",
+              "Solar Net Metering System",
+              "Residential Society Solar Projects",
+              "Institutional Solar Projects"
+            ]
+          },
+          {
+            heading: "Advanced & Renewable Energy Solutions",
+            items: [
+              "Solar Carport Systems",
+              "Solar EV Charging Stations",
+              "Solar + Battery Hybrid Systems",
+              "Microgrid Solutions",
+              "Floating Solar Consultancy",
+              "Solar Street Infrastructure",
+              "Energy Efficiency Consultancy",
+              "Renewable Energy Project Consultancy"
+            ]
+          }
+        ]
+      },
+      "products": {
+        title: "Solar Panels, Inverters & Batteries",
+        intro: "Solar products and balance-of-system equipment for residential, commercial and industrial installations.",
+        groups: [
+          {
+            heading: "Solar Products & Equipment",
+            items: [
+              "Solar PV Modules / Panels",
+              "Mono PERC Solar Panels",
+              "TOPCon Solar Panels",
+              "Bifacial Solar Panels",
+              "Solar Inverters",
+              "On-Grid, Off-Grid & Hybrid Inverters",
+              "Solar Batteries & Lithium Battery Systems",
+              "Solar Charge Controllers",
+              "Solar ACDB & DCDB",
+              "Solar Cables & Connectors",
+              "Solar Mounting Structures",
+              "Solar Earthing & Lightning Protection"
+            ]
+          },
+          {
+            heading: "Solar Battery & Energy Storage",
+            items: [
+              "Lithium Battery Storage Systems",
+              "Lead Acid Battery Systems",
+              "Residential Battery Backup",
+              "Commercial Battery Storage",
+              "Industrial Energy Storage",
+              "Battery Bank Installation",
+              "Battery Replacement & Upgradation"
+            ]
+          }
+        ]
+      },
+      "epc": {
+        title: "Complete Solar EPC Projects",
+        intro: "End-to-end engineering, procurement and construction for solar power plants — from design to commissioning.",
+        groups: [
+          {
+            heading: "Solar Power Projects & EPC",
+            items: [
+              "Complete Solar EPC Projects",
+              "Solar Plant Design & Engineering",
+              "Solar Plant Installation & Commissioning",
+              "Industrial & Commercial Solar Power Plants",
+              "Ground Mounted Solar Projects",
+              "Captive Solar Power Plants",
+              "Open Access Solar Consultancy",
+              "Solar Project Management"
+            ]
+          },
+          {
+            heading: "Advanced & Renewable Energy Solutions",
+            items: [
+              "Solar Carport Systems",
+              "Solar EV Charging Stations",
+              "Solar + Battery Hybrid Systems",
+              "Microgrid Solutions",
+              "Floating Solar Consultancy",
+              "Solar Street Infrastructure",
+              "Energy Efficiency Consultancy",
+              "Renewable Energy Project Consultancy"
+            ]
+          }
+        ]
+      },
+      "rooftop": {
+        title: "Solar Rooftop Installation",
+        intro: "Rooftop solar installation for residential, commercial and industrial buildings, including grid-connected and net-metered systems.",
+        groups: [
+          {
+            heading: "Solar Rooftop Systems",
+            items: [
+              "Residential Rooftop Solar",
+              "Commercial Rooftop Solar",
+              "Industrial Rooftop Solar",
+              "On-Grid Solar System",
+              "Off-Grid Solar System",
+              "Hybrid Solar System",
+              "Grid Connected Solar System",
+              "Solar Net Metering System",
+              "Residential Society Solar Projects",
+              "Institutional Solar Projects"
+            ]
+          },
+          {
+            heading: "Installation & After-Sales",
+            items: [
+              "Solar Panel & Inverter Installation",
+              "Solar Structure Fabrication",
+              "Solar Panel Cleaning",
+              "Preventive Maintenance",
+              "Annual Maintenance Contract (AMC)",
+              "Solar Plant Inspection"
+            ]
+          }
+        ]
+      },
+      "agri-pumps": {
+        title: "Solar Agriculture Pumps",
+        intro: "Solar water pumps, irrigation systems and farm electrification solutions for agricultural use.",
+        groups: [
+          {
+            heading: "Solar Agriculture Solutions",
+            items: [
+              "Solar Water Pumps",
+              "Solar Irrigation Systems",
+              "Solar Farm Solutions",
+              "Solar Fencing Systems",
+              "Solar Street Lights",
+              "Solar Water Heating Systems",
+              "Agricultural Solar Power Plants",
+              "Solar Cold Storage Solutions",
+              "Solar Dryer Systems",
+              "Solar Farm Electrification"
+            ]
+          },
+          {
+            heading: "Government Solar Schemes (Agriculture)",
+            items: [
+              "PM-KUSUM Scheme Consultancy",
+              "Solar Agriculture Pump Projects",
+              "Solar Water Pump Installation",
+              "Government Solar Tender Consultancy",
+              "Subsidy Documentation Assistance",
+              "DISCOM Coordination"
+            ]
+          }
+        ]
+      },
+      "surya-ghar": {
+        title: "PM Surya Ghar Scheme Consultancy",
+        intro: "Consultancy and documentation assistance for the PM Surya Ghar Muft Bijli Yojana and residential rooftop subsidy. All scheme benefits are subject to applicable government rules and eligibility conditions.",
+        groups: [
+          {
+            heading: "Government Solar Schemes",
+            items: [
+              "PM Surya Ghar Muft Bijli Yojana Consultancy",
+              "Residential Rooftop Subsidy Assistance",
+              "Institutional Solar Projects",
+              "Subsidy Documentation Assistance",
+              "DISCOM Coordination",
+              "Net Metering Documentation"
+            ]
+          },
+          {
+            heading: "Solar Consultancy & Documentation",
+            items: [
+              "Solar Site Survey",
+              "Electricity Bill Analysis",
+              "Solar Feasibility Study",
+              "Solar Capacity Calculation",
+              "Solar Project Cost Estimation",
+              "Technical Proposal Preparation",
+              "Solar ROI & Payback Analysis",
+              "Solar Project DPR",
+              "Solar System Design",
+              "Tender & BOQ Preparation",
+              "Net Metering Application Assistance",
+              "Electrical Inspector Coordination"
+            ]
+          }
+        ]
+      },
+      "kusum": {
+        title: "PM-KUSUM Scheme Consultancy",
+        intro: "Consultancy for PM-KUSUM solar pump and agriculture solar projects, including documentation and DISCOM coordination. Eligibility is subject to applicable government rules.",
+        groups: [
+          {
+            heading: "Government Solar Schemes (PM-KUSUM)",
+            items: [
+              "PM-KUSUM Scheme Consultancy",
+              "Solar Agriculture Pump Projects",
+              "Solar Water Pump Installation",
+              "Government Solar Tender Consultancy",
+              "Subsidy Documentation Assistance",
+              "DISCOM Coordination",
+              "Net Metering Documentation"
+            ]
+          },
+          {
+            heading: "Solar Agriculture Solutions",
+            items: [
+              "Solar Water Pumps",
+              "Solar Irrigation Systems",
+              "Solar Farm Solutions",
+              "Solar Fencing Systems",
+              "Agricultural Solar Power Plants",
+              "Solar Farm Electrification"
+            ]
+          }
+        ]
+      },
+      "street-lights": {
+        title: "Solar Street Lights & Outdoor Solutions",
+        intro: "Solar-powered outdoor lighting products for streets, campuses, gardens, signage and outdoor infrastructure.",
+        groups: [
+          {
+            heading: "Solar Street Lighting & Outdoor Products",
+            items: [
+              "Solar Street Lights",
+              "Solar High Mast Lights",
+              "Solar Garden Lights",
+              "Solar Flood Lights",
+              "Solar Traffic Lights",
+              "Solar Home Lighting Systems",
+              "Solar CCTV Power Systems",
+              "Solar Signage Lighting"
+            ]
+          },
+          {
+            heading: "Advanced Outdoor Solar",
+            items: [
+              "Solar Street Infrastructure",
+              "Solar Carport Systems",
+              "Solar EV Charging Stations"
+            ]
+          }
+        ]
+      },
+      "battery-storage": {
+        title: "Solar Battery & Energy Storage",
+        intro: "Battery and energy storage systems for residential, commercial and industrial backup and hybrid applications.",
+        groups: [
+          {
+            heading: "Solar Battery & Energy Storage",
+            items: [
+              "Lithium Battery Storage Systems",
+              "Lead Acid Battery Systems",
+              "Residential Battery Backup",
+              "Commercial Battery Storage",
+              "Industrial Energy Storage",
+              "Battery Bank Installation",
+              "Battery Replacement & Upgradation"
+            ]
+          },
+          {
+            heading: "Hybrid & Storage-Integrated Systems",
+            items: [
+              "Solar + Battery Hybrid Systems",
+              "Microgrid Solutions",
+              "Solar Batteries & Lithium Battery Systems",
+              "Solar Charge Controllers"
+            ]
+          }
+        ]
+      },
+      "design-estimation": {
+        title: "Solar Project Design & Estimation",
+        intro: "Technical consultancy and documentation to help plan, size and estimate a solar project before execution.",
+        groups: [
+          {
+            heading: "Solar Consultancy & Documentation",
+            items: [
+              "Solar Site Survey",
+              "Electricity Bill Analysis",
+              "Solar Feasibility Study",
+              "Solar Capacity Calculation",
+              "Solar Project Cost Estimation",
+              "Technical Proposal Preparation",
+              "Solar ROI & Payback Analysis",
+              "Solar Project DPR",
+              "Solar System Design",
+              "Tender & BOQ Preparation",
+              "Net Metering Application Assistance",
+              "Electrical Inspector Coordination"
+            ]
+          },
+          {
+            heading: "Solar Power Projects & EPC",
+            items: [
+              "Solar Plant Design & Engineering",
+              "Complete Solar EPC Projects",
+              "Open Access Solar Consultancy",
+              "Solar Project Management"
+            ]
+          }
+        ]
+      },
+      "net-metering": {
+        title: "Net Metering & Subsidy Assistance",
+        intro: "Support with net metering applications, subsidy documentation and DISCOM coordination. Approvals and subsidies remain subject to applicable rules and eligibility.",
+        groups: [
+          {
+            heading: "Net Metering & Documentation",
+            items: [
+              "Net Metering Application Assistance",
+              "Net Metering Documentation",
+              "DISCOM Coordination",
+              "Electrical Inspector Coordination",
+              "Solar Net Metering System"
+            ]
+          },
+          {
+            heading: "Subsidy & Scheme Assistance",
+            items: [
+              "Residential Rooftop Subsidy Assistance",
+              "PM Surya Ghar Muft Bijli Yojana Consultancy",
+              "PM-KUSUM Scheme Consultancy",
+              "Subsidy Documentation Assistance",
+              "Government Solar Tender Consultancy"
+            ]
+          }
+        ]
+      },
+      "amc": {
+        title: "Solar AMC & Maintenance",
+        intro: "Installation, maintenance and after-sales support to keep your solar plant operating reliably.",
+        groups: [
+          {
+            heading: "Installation, Maintenance & After-Sales",
+            items: [
+              "Solar Panel & Inverter Installation",
+              "Solar Structure Fabrication",
+              "Solar Panel Cleaning",
+              "Preventive Maintenance",
+              "Annual Maintenance Contract (AMC)",
+              "Solar Plant Inspection",
+              "Inverter Repair & Replacement",
+              "Solar Performance Monitoring",
+              "System Upgradation",
+              "Fault Detection & Troubleshooting",
+              "Solar Plant Performance Audit"
+            ]
+          },
+          {
+            heading: "Post-Installation Support",
+            items: [
+              "Battery Replacement & Upgradation",
+              "Net Metering Application Assistance",
+              "DISCOM Coordination"
+            ]
+          }
+        ]
+      },
+      "dealership": {
+        title: "Solar Dealership & Distribution",
+        intro: "Dealership, distribution and franchise opportunities for solar products and complete product distribution.",
+        groups: [
+          {
+            heading: "Solar Dealership & Distribution",
+            items: [
+              "Solar Panel Dealership",
+              "Solar Inverter Dealership",
+              "Solar Battery Distribution",
+              "Complete Solar Product Distribution",
+              "District Distributorship",
+              "Dealer & Retailer Network Development",
+              "Installer & EPC Partner Network",
+              "Solar Product Wholesale Supply",
+              "Solar Franchise Opportunities",
+              "Solar Brand Marketing & Promotion"
+            ]
+          },
+          {
+            heading: "Product Range Available",
+            items: [
+              "Solar PV Modules / Panels",
+              "Solar Inverters",
+              "Solar Batteries & Lithium Battery Systems",
+              "Solar Mounting Structures",
+              "Solar Cables & Connectors"
+            ]
+          }
+        ]
+      }
+    };
+
+    (function () {
+      const overlay   = document.getElementById('serviceOverlay');
+      const titleEl   = document.getElementById('serviceOverlayTitle');
+      const bodyEl    = document.getElementById('serviceOverlayBody');
+      const openBtns  = document.querySelectorAll('[data-service]');
+      const closeEls  = overlay.querySelectorAll('[data-close]');
+      let lastFocused = null;
+
+      function renderList(items) {
+        return '<ul>' + items.map(item =>
+          `<li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>${item}</span></li>`
+        ).join('') + '</ul>';
+      }
+
+      function openOverlay(key) {
+        const data = SERVICE_DATA[key];
+        if (!data) return;
+
+        titleEl.textContent = data.title;
+
+        let html = `<div class="s-overlay__section"><p>${data.intro}</p></div>`;
+        data.groups.forEach(group => {
+          html += `<div class="s-overlay__section">
+            <h4>${group.heading}</h4>
+            ${renderList(group.items)}
+          </div>`;
+        });
+        bodyEl.innerHTML = html;
+
+        lastFocused = document.activeElement;
+        overlay.classList.add('is-open');
+        overlay.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('s-lock');
+
+        const closeBtn = overlay.querySelector('.s-overlay__close');
+        if (closeBtn) closeBtn.focus();
+        bodyEl.scrollTop = 0;
+      }
+
+      function closeOverlay() {
+        overlay.classList.remove('is-open');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('s-lock');
+        if (lastFocused && typeof lastFocused.focus === 'function') {
+          lastFocused.focus();
+        }
+      }
+
+      openBtns.forEach(btn => {
+        btn.addEventListener('click', () => openOverlay(btn.dataset.service));
+      });
+
+      closeEls.forEach(el => {
+        el.addEventListener('click', closeOverlay);
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && overlay.classList.contains('is-open')) {
+          closeOverlay();
+        }
+      });
+
+      overlay.addEventListener('click', (e) => {
+        if (e.target === overlay) closeOverlay();
+      });
+
+      overlay.addEventListener('keydown', (e) => {
+        if (e.key !== 'Tab') return;
+        const focusables = overlay.querySelectorAll('a[href], button:not([disabled])');
+        if (!focusables.length) return;
+        const first = focusables[0];
+        const last  = focusables[focusables.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault(); last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault(); first.focus();
+        }
+      });
+    })();
+
+    // Preserved WhatsApp form handler
     document.getElementById("solarWhatsAppForm").addEventListener("submit", function (event) {
       event.preventDefault();
 
@@ -569,7 +1620,6 @@ Thank you.`;
       window.open(whatsappURL, "_blank", "noopener,noreferrer");
     });
   </script>
-
 
   <script src="../components/header/header.js"></script>
   <script src="../components/footer/footer.js"></script>
